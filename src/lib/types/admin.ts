@@ -55,7 +55,41 @@ export interface LedgerEntryAttachment {
   createdAt: string;
 }
 
-export interface Property {
+export type PropertyGender = "putra" | "putri" | "campur";
+/** Text written in both languages in the admin. */
+export type LocalizedText = { id: string; en: string };
+export type ParkingOption = "car" | "motorbike" | "both" | "none";
+export type NearbyGroup = "transit" | "offices" | "daily" | "dining";
+/** A place near a property, with travel time (redesign/06 H6, 10 P5). */
+export type NearbyPlace = LocalizedText & {
+  minutes: number | null;
+  mode: "walk" | "drive";
+  group: NearbyGroup;
+};
+/** Website details shared by the admin and public property shapes. */
+export type PropertyWebsiteDetails = {
+  descriptionId?: string | null;
+  descriptionEn?: string | null;
+  nearby?: NearbyPlace[];
+  goodFor?: LocalizedText[];
+  parking?: ParkingOption | null;
+  kitchen?: boolean | null;
+  petsAllowed?: boolean | null;
+  housekeepingId?: string | null;
+  housekeepingEn?: string | null;
+};
+export type BedType = "single" | "double" | "queen" | "king";
+/** Website details of a room type (redesign/12). */
+export type RoomWebsiteDetails = {
+  descriptionEn?: string | null;
+  taglineId?: string | null;
+  taglineEn?: string | null;
+  bedType?: BedType | null;
+  bathroom?: "private" | "shared" | null;
+  features?: LocalizedText[];
+};
+
+export interface Property extends PropertyWebsiteDetails {
   id: string;
   name: string;
   address: string;
@@ -65,6 +99,13 @@ export interface Property {
   renewalConfirmDaysBeforeEnd?: number;
   /** Refundable deposit (Rp) shown on the website; null = not set. */
   depositAmount?: number | null;
+  /** Website content (Indonesian + English). */
+  taglineId?: string | null;
+  taglineEn?: string | null;
+  gender?: PropertyGender | null;
+  mapsUrl?: string | null;
+  facilities?: LocalizedText[];
+  rules?: LocalizedText[];
   propertyAttachments?: PropertyAttachment[];
   createdById: string;
   updatedById: string;
@@ -77,7 +118,7 @@ export interface Property {
   };
 }
 
-export interface UnitType {
+export interface UnitType extends RoomWebsiteDetails {
   id: string;
   name: string;
   description: string | null;

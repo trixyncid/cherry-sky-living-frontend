@@ -1,19 +1,29 @@
 /**
- * Homepage — the landing page: hero + availability search, choose a
- * property, its scroll-video journey, rooms, facilities, then the shared
- * sections. Admin content is loaded (and cached by tag) on the server.
+ * Home (redesign/05). Property data is prefetched on the server so the
+ * hero, cards and SEO all render from the dashboard on first paint.
  */
 
 import { dehydrate } from "@tanstack/react-query";
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
-import { LandingView } from "@/components/landing/LandingView";
+import { HomePage } from "@/components/home/HomePage";
 import { PublicHydration } from "@/components/query/public-hydration";
+import { siteConfig } from "@/config/site";
 import type { PublicProperty } from "@/lib/api/public/properties";
-import { getLandingContent } from "@/lib/landing/get-landing";
 import { createPrefetchQueryClient } from "@/lib/query/get-query-client";
 import { publicKeys } from "@/lib/query/keys";
 import { prefetchPublicProperties } from "@/lib/query/prefetch-public";
+
+async function loadProperties() {
+  const queryClient = createPrefetchQueryClient();
+  await prefetchPublicProperties(queryClient);
+  const rows =
+    queryClient.getQueryData<PublicProperty[]>(publicKeys.properties.all()) ??
+    [];
+  return { queryClient, rows };
+}
+
+const photoOf = (p: PublicProperty) => p.propertyAttachments?.[0]?.url;
 
 export async function generateMetadata({
   params,
@@ -21,45 +31,42 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
   const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: "landing.meta" });
+  const t = await getTranslations({ locale, namespace: "homePage.meta" });
+  const { rows } = await loadProperties();
+  const city = rows[0]?.city ?? "Medan";
+  const hero = rows.map(photoOf).find(Boolean);
   return {
-    title: t("title"),
-    description: t("description"),
-    keywords: t("keywords").split(", "),
+    title: t("title", { city }),
+    description: t("description", { city }),
     alternates: { languages: { id: "/id", en: "/en" } },
     openGraph: {
-      title: t("title"),
-      description: t("description"),
+      title: t("title", { city }),
+      description: t("description", { city }),
       type: "website",
       locale: locale === "en" ? "en_US" : "id_ID",
-      images: [
-        {
-          url: "/assets/cherry-kost.jpeg",
-          width: 1376,
-          height: 768,
-          alt: "Cherry Kost, Medan",
-        },
-      ],
+      ...(hero ? { images: [{ url: hero }] } : {}),
     },
   };
 }
 
-export default async function HomePage() {
-  const queryClient = createPrefetchQueryClient();
-  const [content] = await Promise.all([
-    getLandingContent(),
-    prefetchPublicProperties(queryClient),
-  ]);
+export default async function Page() {
+  const { queryClient, rows } = await loadProperties();
 
-  // One LodgingBusiness per property, from the live catalogue.
-  const rows =
-    queryClient.getQueryData<PublicProperty[]>(publicKeys.properties.all()) ??
-    [];
-  const jsonLd = rows.map((p) => {
-    const extra = content.properties.find((c) =>
-      p.name.toLowerCase().includes(c.match),
-    );
-    return {
+  // Organization + one LodgingBusiness per property, from the dashboard.
+  const jsonLd = [
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      name: siteConfig.brandName,
+      url: process.env.NEXT_PUBLIC_SITE_URL || undefined,
+      contactPoint: {
+        "@type": "ContactPoint",
+        telephone: siteConfig.phoneDisplay,
+        contactType: "customer service",
+        availableLanguage: ["Indonesian", "English"],
+      },
+    },
+    ...rows.map((p) => ({
       "@context": "https://schema.org",
       "@type": "LodgingBusiness",
       name: p.name,
@@ -69,31 +76,20 @@ export default async function HomePage() {
         addressLocality: p.city,
         addressCountry: "ID",
       },
-      ...(extra?.geo
-        ? {
-            geo: {
-              "@type": "GeoCoordinates",
-              latitude: extra.geo.lat,
-              longitude: extra.geo.lng,
-            },
-          }
-        : {}),
-      ...(extra ? { image: extra.exteriorPhoto } : {}),
-    };
-  });
+      ...(photoOf(p) ? { image: photoOf(p) } : {}),
+    })),
+  ];
 
   return (
     <PublicHydration state={dehydrate(queryClient)}>
-      {jsonLd.length > 0 ? (
-        <script
-          type="application/ld+json"
-          // biome-ignore lint/security/noDangerouslySetInnerHtml: JSON-LD built from our own catalogue; "<" is escaped
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
-          }}
-        />
-      ) : null}
-      <LandingView content={content} />
+      <script
+        type="application/ld+json"
+        // biome-ignore lint/security/noDangerouslySetInnerHtml: JSON-LD built from our own catalogue; "<" is escaped
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
+      <HomePage />
     </PublicHydration>
   );
 }

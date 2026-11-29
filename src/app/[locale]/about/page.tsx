@@ -1,14 +1,11 @@
-/**
- * About Page — story, values, live numbers, how it works.
- */
+/** /about (redesign). */
 
 import { dehydrate } from "@tanstack/react-query";
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
+import { AboutPage } from "@/components/about/AboutPage";
 import { PublicHydration } from "@/components/query/public-hydration";
-import { createPrefetchQueryClient } from "@/lib/query/get-query-client";
-import { prefetchPublicProperties } from "@/lib/query/prefetch-public";
-import { AboutView } from "./about-view";
+import { loadCatalogue } from "@/lib/catalogue-server";
 
 export async function generateMetadata({
   params,
@@ -16,19 +13,15 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
   const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: "about.hero" });
-  return {
-    title: `${t("title")} · Cherry Sky Living`,
-    description: t("description"),
-  };
+  const t = await getTranslations({ locale, namespace: "aboutPage.meta" });
+  return { title: t("title"), description: t("description") };
 }
 
-export default async function AboutPage() {
-  const queryClient = createPrefetchQueryClient();
-  await prefetchPublicProperties(queryClient);
+export default async function Page() {
+  const { queryClient } = await loadCatalogue();
   return (
     <PublicHydration state={dehydrate(queryClient)}>
-      <AboutView />
+      <AboutPage />
     </PublicHydration>
   );
 }

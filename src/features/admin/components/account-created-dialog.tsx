@@ -1,6 +1,6 @@
 "use client";
 
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { useState } from "react";
 import { Icon } from "@/components/shared/Icon";
 import { Button } from "@/components/ui/button";
@@ -24,6 +24,7 @@ export function AccountCreatedDialog({
   login,
   password,
   whatsappPhone,
+  portal,
   onDone,
 }: {
   open: boolean;
@@ -33,11 +34,17 @@ export function AccountCreatedDialog({
   password: string;
   /** When set, offers "Kirim lewat WhatsApp" to this number. */
   whatsappPhone?: string;
+  /** Which sign-in page the message links to. */
+  portal: "tenant" | "admin";
   onDone: () => void;
 }) {
   const t = useTranslations("admin.accountCreated");
   const [copied, setCopied] = useState(false);
-  const message = t("message", { name, login, password });
+  const locale = useLocale();
+  // Only rendered after a create, in the browser.
+  const origin = typeof window === "undefined" ? "" : window.location.origin;
+  const url = `${origin}/${locale}/${portal}/login`;
+  const message = t("message", { name, login, password, url });
 
   async function copy() {
     try {

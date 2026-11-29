@@ -391,7 +391,7 @@ export function PettyCashForm({ id }: { id?: string }) {
           ) : null}
         </form>
 
-        <aside className="space-y-4 max-lg:order-first lg:sticky lg:top-4">
+        <aside className="space-y-4 lg:sticky lg:top-4">
           <AdminFormSection
             icon="receipt_long"
             title={tf("receiptsTitle")}

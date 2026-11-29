@@ -214,6 +214,7 @@ export function TenantUserForm() {
       </form>
       <AccountCreatedDialog
         open={created !== null}
+        portal="tenant"
         name={created?.name ?? ""}
         login={created?.login ?? ""}
         password={created?.password ?? ""}

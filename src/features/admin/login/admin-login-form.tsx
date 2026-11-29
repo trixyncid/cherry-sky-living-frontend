@@ -4,10 +4,10 @@ import { useForm } from "@tanstack/react-form";
 import { useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
+import { Button } from "@/components/ds/Button";
 import {
   AdminLoginShell,
   LoginField,
-  LoginSubmit,
   PasswordToggle,
 } from "@/features/admin/login/admin-login-shell";
 import {
@@ -189,12 +189,14 @@ export function AdminLoginForm() {
                   {t(`errors.${errorKey}.description`)}
                 </p>
               ) : null}
-              <LoginSubmit
-                pending={!!isSubmitting}
-                disabled={!canSubmit}
-                label={t("submit")}
-                pendingLabel={t("submitting")}
-              />
+              <Button
+                type="submit"
+                full
+                disabled={!canSubmit || !!isSubmitting}
+                className="mt-2"
+              >
+                {isSubmitting ? t("submitting") : t("submit")}
+              </Button>
             </div>
           )}
         </form.Subscribe>

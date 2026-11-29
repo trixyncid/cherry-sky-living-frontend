@@ -1,3 +1,8 @@
+import type {
+  LocalizedText,
+  PropertyWebsiteDetails,
+  RoomWebsiteDetails,
+} from "./admin";
 /**
  * Core Type Definitions for Cherry Sky Living Platform
  */
@@ -36,6 +41,11 @@ export interface RoomType {
   waitlistEnabled: boolean;
   images: string[];
   description?: string;
+  /** URL part, unique within its property (redesign/12). */
+  slug: string;
+  /** Highest max occupancy among this type's rooms; 0 when unknown. */
+  maxOccupants: number;
+  web: RoomWebsiteDetails;
 }
 
 /**
@@ -96,8 +106,16 @@ export interface Kost {
   whatsappNumber: string;
   /** Refundable deposit (Rp) set by the owner; undefined when not set. */
   deposit?: number;
+  paymentDueDay?: number;
+  lateFeePerDay?: number;
   phone?: string;
   rules?: string[];
+  /** Admin-written website copy, both languages. */
+  tagline?: LocalizedText;
+  localizedRules?: LocalizedText[];
+  mapsUrl?: string;
+  /** Redesign page details from the admin (description, nearby, …). */
+  web: PropertyWebsiteDetails;
   createdAt: Date;
   updatedAt: Date;
 }

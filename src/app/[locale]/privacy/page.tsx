@@ -1,10 +1,8 @@
-/**
- * Privacy page — readable document with sticky table of contents.
- */
+/** /privacy (redesign/23–24): reading layout over the existing text. */
 
 import type { Metadata } from "next";
-import { getTranslations } from "next-intl/server";
-import { LegalView } from "./legal-view";
+import { getMessages, getTranslations } from "next-intl/server";
+import { LegalPage } from "@/components/legal/LegalPage";
 
 export async function generateMetadata({
   params,
@@ -19,6 +17,18 @@ export async function generateMetadata({
   };
 }
 
-export default function Page() {
-  return <LegalView />;
+export default async function Page({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = await params;
+  const messages = (await getMessages({ locale })) as unknown as Record<
+    string,
+    { sections: Record<string, { items?: unknown[] }> }
+  >;
+  const sections = Object.entries(messages.privacy?.sections ?? {}).map(
+    ([key, s]) => ({ key, items: s.items?.length ?? 0 }),
+  );
+  return <LegalPage kind="privacy" sections={sections} />;
 }

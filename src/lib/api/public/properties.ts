@@ -1,5 +1,11 @@
 import { type ApiFetchOptions, apiFetch } from "@/lib/api/client";
 import { ApiError } from "@/lib/api/errors";
+import type {
+  LocalizedText,
+  PropertyGender,
+  PropertyWebsiteDetails,
+  RoomWebsiteDetails,
+} from "@/lib/types/admin";
 
 export interface PublicAttachment {
   id: string;
@@ -19,7 +25,7 @@ export interface PublicUnit {
   status: "vacant" | "occupied";
 }
 
-export interface PublicUnitType {
+export interface PublicUnitType extends RoomWebsiteDetails {
   id: string;
   name: string;
   description: string | null;
@@ -29,13 +35,23 @@ export interface PublicUnitType {
   units: PublicUnit[];
 }
 
-export interface PublicProperty {
+export interface PublicProperty extends PropertyWebsiteDetails {
   id: string;
   name: string;
   address: string;
   city: string;
   /** Refundable deposit (Rp); null when the owner hasn't set one. */
   depositAmount?: number | null;
+  /** Rent due day of the month and late fee per day (shown in terms). */
+  paymentDueDay?: number;
+  lateFeePerDay?: number;
+  /** Website content from the admin (Indonesian + English). */
+  taglineId?: string | null;
+  taglineEn?: string | null;
+  gender?: PropertyGender | null;
+  mapsUrl?: string | null;
+  facilities?: LocalizedText[];
+  rules?: LocalizedText[];
   propertyAttachments?: PublicAttachment[];
   unitTypes: PublicUnitType[];
 }

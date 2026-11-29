@@ -48,7 +48,6 @@ import {
   showApiSuccess,
 } from "@/features/admin/lib/show-api-error";
 import { Segmented } from "@/features/admin/overview/dashboard-widgets";
-import { Link } from "@/i18n/routing";
 import type { LedgerEntry, LedgerEntryType } from "@/lib/types/admin";
 import { cn } from "@/lib/utils";
 
@@ -244,8 +243,6 @@ export function BookkeepingList() {
     startDate || endDate
       ? `${startDate ? formatDate(startDate, locale) : "…"} – ${endDate ? formatDate(endDate, locale) : "…"}`
       : tb("allTime");
-  const flow = summary.income + summary.expense;
-  const incomeShare = flow > 0 ? (summary.income / flow) * 100 : 50;
   const tt = useTranslations("admin.toolbar");
   const propertyToolbar = usePropertyToolbarFilter(
     propertyFilter,
@@ -258,24 +255,78 @@ export function BookkeepingList() {
         title={tp("title")}
         description={tp("description")}
         className="mb-5"
+        secondaryAction={{
+          label: tb("addIncome"),
+          href: `${BASE}/new?type=income`,
+          icon: "add",
+        }}
+        primaryAction={{
+          label: tb("addExpense"),
+          href: `${BASE}/new?type=expense`,
+          icon: "remove",
+        }}
       />
 
-      <div className="mb-5 flex flex-wrap gap-2">
-        <Link
-          href={`${BASE}/new?type=income`}
-          className="inline-flex h-11 items-center gap-2 rounded-md bg-success px-5 text-[15px] font-medium text-white hover:bg-success"
-        >
-          <Icon name="add" size={18} />
-          {tb("addIncome")}
-        </Link>
-        <Link
-          href={`${BASE}/new?type=expense`}
-          className="inline-flex h-11 items-center gap-2 rounded-md bg-brand px-5 text-[15px] font-medium text-white hover:bg-brand-hover"
-        >
-          <Icon name="remove" size={18} />
-          {tb("addExpense")}
-        </Link>
-      </div>
+      {/* Statement: in, out, net for the period, then month by month. */}
+      <section
+        aria-label={tb("netResult")}
+        className={cn(
+          panel,
+          "mb-5 grid gap-6 p-5 sm:p-6 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-10",
+        )}
+      >
+        <div className="flex min-w-0 flex-col">
+          <div className="flex items-center justify-between gap-3">
+            <p className="text-sm text-fg-muted">{tb("netResult")}</p>
+            <span className="rounded-full bg-hover px-3 py-1 text-xs text-fg-2">
+              {periodLabel}
+            </span>
+          </div>
+          <p
+            className={cn(
+              "mt-1 font-[family-name:var(--font-outfit)] text-[clamp(2rem,3.2vw,2.75rem)] leading-none tracking-[-0.03em] tabular-nums",
+              summary.net >= 0 ? "text-fg" : "text-danger",
+            )}
+          >
+            {summary.net < 0 ? "−" : ""}Rp{" "}
+            {formatIdrTable(Math.abs(summary.net))}
+          </p>
+          <dl className="mt-auto grid grid-cols-2 gap-3 pt-6">
+            <div className="rounded-2xl bg-subtle p-4">
+              <dt className="flex items-center gap-1.5 text-sm text-fg-2">
+                <span className="size-2 rounded-full bg-success" />
+                {tp("stats.income")}
+              </dt>
+              <dd className="mt-1 text-lg tabular-nums text-fg">
+                {rupiah(summary.income)}
+              </dd>
+            </div>
+            <div className="rounded-2xl bg-subtle p-4">
+              <dt className="flex items-center gap-1.5 text-sm text-fg-2">
+                <span className="size-2 rounded-full bg-danger" />
+                {tp("stats.expense")}
+              </dt>
+              <dd className="mt-1 text-lg tabular-nums text-fg">
+                {rupiah(summary.expense)}
+              </dd>
+              {summary.expense === 0 ? (
+                <dd className="text-xs text-fg-muted">
+                  {tp("stats.noExpenseYet")}
+                </dd>
+              ) : null}
+            </div>
+          </dl>
+        </div>
+
+        <div className="flex min-w-0 flex-col">
+          <h2 className="text-sm text-fg-muted">{tb("byMonth")}</h2>
+          {months.length === 0 ? (
+            <p className="mt-6 text-sm text-fg-muted">{t("empty")}</p>
+          ) : (
+            <MonthChart months={months} locale={locale} />
+          )}
+        </div>
+      </section>
 
       <AdminToolbar
         search={{
@@ -332,114 +383,6 @@ export function BookkeepingList() {
         ]}
         resultCount={loading ? undefined : total}
       />
-
-      {/* Statement */}
-      <section className="mb-4 grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] [&>*]:min-w-0">
-        <div className={cn(panel, "flex flex-col gap-5 p-5 sm:p-6")}>
-          <div className="flex flex-wrap items-start justify-between gap-3">
-            <div>
-              <p className="text-sm text-fg-muted">{tb("netResult")}</p>
-              <p
-                className={cn(
-                  "mt-1 text-[clamp(2rem,3.2vw,2.75rem)] font-medium leading-none tracking-[-0.035em] tabular-nums",
-                  summary.net >= 0 ? "text-fg" : "text-danger",
-                )}
-              >
-                {summary.net < 0 ? "−" : ""}Rp{" "}
-                {formatIdrTable(Math.abs(summary.net))}
-              </p>
-            </div>
-            <div className="flex flex-col items-end gap-1.5">
-              {summary.expense === 0 ? (
-                <span className="inline-flex items-center gap-1 rounded-full bg-hover px-3 py-1 text-sm font-medium text-fg-2">
-                  {tp("stats.noExpenseYet")}
-                </span>
-              ) : (
-                <span
-                  className={cn(
-                    "inline-flex items-center gap-1 rounded-full px-3 py-1 text-sm font-medium",
-                    summary.net >= 0
-                      ? "bg-success-soft text-success"
-                      : "bg-danger-soft text-danger",
-                  )}
-                >
-                  <Icon
-                    name={summary.net >= 0 ? "trending_up" : "trending_down"}
-                    size={16}
-                  />
-                  {summary.net >= 0 ? tp("stats.profit") : tp("stats.loss")}
-                </span>
-              )}
-              <span className="rounded-full bg-hover px-3 py-1 text-xs text-fg-muted">
-                {periodLabel}
-              </span>
-            </div>
-          </div>
-
-          <div>
-            <div
-              className="flex h-3 overflow-hidden rounded-full bg-hover"
-              aria-hidden
-            >
-              <div
-                className="bg-success transition-[width] duration-700"
-                style={{ width: `${incomeShare}%` }}
-              />
-              <div className="flex-1 bg-danger" />
-            </div>
-            <div className="mt-3 grid grid-cols-2 gap-3">
-              <div className="rounded-2xl bg-success-soft p-3.5">
-                <p className="flex items-center gap-1.5 text-sm text-success">
-                  <Icon name="south_west" size={16} />
-                  {tp("stats.income")}
-                </p>
-                <p className="mt-1 text-xl font-medium tabular-nums text-fg">
-                  {rupiah(summary.income)}
-                </p>
-                <p className="text-xs text-fg-muted">
-                  {tp("stats.incomeHint")}
-                </p>
-              </div>
-              <div className="rounded-2xl bg-brand-tint p-3.5">
-                <p className="flex items-center gap-1.5 text-sm text-danger">
-                  <Icon name="north_east" size={16} />
-                  {tp("stats.expense")}
-                </p>
-                <p className="mt-1 text-xl font-medium tabular-nums text-fg">
-                  {rupiah(summary.expense)}
-                </p>
-                <p className="text-xs text-fg-muted">
-                  {tp("stats.expenseHint")}
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* Monthly cash flow: income above the line, expenses below */}
-        <div className="flex flex-col rounded-lg bg-ink p-5 text-white sm:p-6">
-          <div className="flex items-center justify-between gap-3">
-            <h2 className="text-lg font-medium tracking-tight">
-              {tb("byMonth")}
-            </h2>
-            <span className="flex items-center gap-3 text-xs text-white/70">
-              <span className="flex items-center gap-1.5">
-                <span className="size-2 rounded-full bg-success" />
-                {tp("typeIncome")}
-              </span>
-              <span className="flex items-center gap-1.5">
-                <span className="size-2 rounded-full bg-brand-bright" />
-                {tp("typeExpense")}
-              </span>
-            </span>
-          </div>
-          {months.length === 0 ? (
-            <p className="mt-6 text-sm text-white/60">{t("empty")}</p>
-          ) : (
-            <MonthChart months={months} locale={locale} />
-          )}
-        </div>
-      </section>
 
       {dateRangeError && (
         <p className="mb-4 text-sm text-danger">{dateRangeError}</p>
@@ -637,40 +580,38 @@ function MonthChart({
       .format(new Date(Date.UTC(y ?? 2000, (m ?? 1) - 1, 1)))
       .toUpperCase();
   };
+  const bar = (v: number) => ({ height: `${Math.max(2, (v / max) * 100)}%` });
   return (
-    <div className="mt-4 flex flex-1 items-stretch gap-2 sm:gap-3">
+    <div className="mt-4 flex flex-1 items-end gap-2 sm:gap-4">
       {months.map((m, i) => {
         const net = m.income - m.expense;
         const last = i === months.length - 1;
         return (
           <div
             key={m.month}
-            className="flex min-w-0 flex-1 flex-col items-center"
+            className="flex min-w-0 flex-1 flex-col items-center gap-1.5"
             title={`${label(m.month)} · +${rupiah(m.income)} / −${rupiah(m.expense)}`}
           >
-            <div className="flex h-24 w-full items-end justify-center">
+            <div className="flex h-36 w-full items-end justify-center gap-1">
               <div
                 className={cn(
-                  "w-full max-w-9 rounded-t-lg",
-                  last ? "bg-success" : "bg-success/55",
+                  "w-full max-w-5 rounded-t-[5px] rounded-b-[2px] bg-success",
+                  !last && "opacity-45",
                 )}
-                style={{ height: `${Math.max(3, (m.income / max) * 100)}%` }}
+                style={bar(m.income)}
               />
-            </div>
-            <div className="h-px w-full bg-white/25" />
-            <div className="flex h-16 w-full items-start justify-center">
               <div
                 className={cn(
-                  "w-full max-w-9 rounded-b-lg",
-                  last ? "bg-brand-bright" : "bg-brand-bright/55",
+                  "w-full max-w-5 rounded-t-[5px] rounded-b-[2px] bg-danger",
+                  !last && "opacity-45",
                 )}
-                style={{ height: `${Math.max(3, (m.expense / max) * 100)}%` }}
+                style={bar(m.expense)}
               />
             </div>
             <span
               className={cn(
-                "mt-2 text-xs",
-                last ? "font-semibold text-white" : "text-white/60",
+                "text-xs",
+                last ? "font-medium text-fg" : "text-fg-muted",
               )}
             >
               {label(m.month)}
@@ -679,7 +620,7 @@ function MonthChart({
               className={cn(
                 // Too tight on phones; the bar heights carry the story there.
                 "hidden w-full truncate text-center text-xs tabular-nums sm:block",
-                net >= 0 ? "text-success" : "text-brand-bright",
+                net >= 0 ? "text-success" : "text-danger",
               )}
             >
               {net >= 0 ? "+" : "−"}

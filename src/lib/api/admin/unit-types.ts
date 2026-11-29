@@ -2,6 +2,7 @@ import { apiFetch } from "@/lib/api/client";
 import type {
   ApiDataResponse,
   ApiListResponse,
+  RoomWebsiteDetails,
   UnitType,
 } from "@/lib/types/admin";
 
@@ -22,12 +23,14 @@ export async function getUnitType(id: string): Promise<UnitType> {
   return res.data;
 }
 
-export async function createUnitType(input: {
-  name: string;
-  propertyId: string;
-  description: string;
-  size?: number | null;
-}): Promise<UnitType> {
+export async function createUnitType(
+  input: {
+    name: string;
+    propertyId: string;
+    description: string;
+    size?: number | null;
+  } & RoomWebsiteDetails,
+): Promise<UnitType> {
   const res = await apiFetch<ApiDataResponse<UnitType>>("/admin/unit-types", {
     method: "POST",
     body: input,
@@ -37,11 +40,13 @@ export async function createUnitType(input: {
 
 export async function updateUnitType(
   id: string,
-  input: Partial<{
-    name: string;
-    description: string | null;
-    size: number | null;
-  }>,
+  input: Partial<
+    {
+      name: string;
+      description: string | null;
+      size: number | null;
+    } & RoomWebsiteDetails
+  >,
 ): Promise<UnitType> {
   const res = await apiFetch<ApiDataResponse<UnitType>>(
     `/admin/unit-types/${id}`,

@@ -312,6 +312,7 @@ export function StaffUserForm({ id }: { id?: string }) {
       ) : null}
       <AccountCreatedDialog
         open={created !== null}
+        portal="admin"
         name={created?.name ?? ""}
         login={created?.login ?? ""}
         password={created?.password ?? ""}

@@ -21,7 +21,9 @@ export type AnalyticsEvent =
   | "viewing_booked"
   | "waitlist_join"
   | "journey_progress"
-  | "property_selected";
+  | "property_selected"
+  // Redesign (redesign/03 §4)
+  | "enquiry_drawer_open";
 
 export type AnalyticsParams = Record<
   string,

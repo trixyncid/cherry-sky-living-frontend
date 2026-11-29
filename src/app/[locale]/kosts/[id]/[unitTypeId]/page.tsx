@@ -1,26 +1,25 @@
-/**
- * Kost Room / Unit Type Detail Page
- * - /kosts/{propertyId}/{unitTypeId} → individual unit type detail
- */
+/** Old room address: /kosts/{id}/{unitTypeId} → /residences/{slug}/{room} (redesign/12). */
 
-import { dehydrate } from "@tanstack/react-query";
-import { KostRoutePage } from "@/components/kost/KostRoutePage";
-import { PublicHydration } from "@/components/query/public-hydration";
-import { createPrefetchQueryClient } from "@/lib/query/get-query-client";
-import { prefetchPublicProperty } from "@/lib/query/prefetch-public";
+import { notFound } from "next/navigation";
+import { redirect } from "@/i18n/routing";
+import {
+  loadCatalogue,
+  propertySlug,
+  roomSlugOf,
+} from "@/lib/catalogue-server";
 
-export default async function KostRoomDetailPage({
+export default async function Page({
   params,
 }: {
-  params: Promise<{ id: string; unitTypeId: string }>;
+  params: Promise<{ id: string; unitTypeId: string; locale: string }>;
 }) {
-  const { id: kostId, unitTypeId } = await params;
-  const queryClient = createPrefetchQueryClient();
-  await prefetchPublicProperty(queryClient, kostId);
-
-  return (
-    <PublicHydration state={dehydrate(queryClient)}>
-      <KostRoutePage kostId={kostId} roomTypeId={unitTypeId} />
-    </PublicHydration>
-  );
+  const { id, unitTypeId, locale } = await params;
+  const { rows } = await loadCatalogue();
+  const p = rows.find((r) => r.id === id);
+  if (!p) notFound();
+  const room = roomSlugOf(p, unitTypeId);
+  redirect({
+    href: `/residences/${propertySlug(p)}${room ? `/${room}` : ""}`,
+    locale,
+  });
 }

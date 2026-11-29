@@ -2,6 +2,8 @@
 
 import { useTranslations } from "next-intl";
 import { useMemo, useState } from "react";
+import { buttonClass } from "@/components/ds/Button";
+import { chipClass } from "@/components/ds/Fields";
 import { Icon } from "@/components/shared/Icon";
 import { AdminAlert } from "@/features/admin/components/admin-alert";
 import { AdminPageHeader } from "@/features/admin/components/admin-page-header";
@@ -101,18 +103,14 @@ export function TenantLeaseRenewalsList() {
         </div>
       )}
 
-      <div className="glass-panel mb-4 inline-flex flex-wrap gap-1 rounded-xl p-1">
+      <div className="mb-4 flex flex-wrap gap-2">
         {filters.map((item) => (
           <button
             key={item.key}
             type="button"
             onClick={() => setStatusFilter(item.key)}
-            className={cn(
-              "rounded-lg px-3.5 py-1.5 text-sm font-medium transition-colors",
-              statusFilter === item.key
-                ? "admin-btn-primary shadow-sm"
-                : "text-fg-2 hover:bg-white/70",
-            )}
+            aria-pressed={statusFilter === item.key}
+            className={chipClass(statusFilter === item.key)}
           >
             {item.label}
           </button>
@@ -137,10 +135,9 @@ export function TenantLeaseRenewalsList() {
           <p className="mt-4 text-sm text-fg-muted">{tp("empty")}</p>
           <Link
             href="/tenant/leases"
-            className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-brand hover:underline"
+            className={cn(buttonClass({ variant: "secondary" }), "mt-4")}
           >
             {tp("viewLeases")}
-            <Icon name="arrow_forward" size={16} />
           </Link>
         </div>
       ) : (
@@ -201,9 +198,8 @@ function RenewalCard({ lease }: { lease: Lease }) {
         <div className="mt-4 flex flex-wrap gap-2">
           <Link
             href={`/tenant/leases/${lease.id}`}
-            className="glass-control inline-flex h-9 items-center gap-1 rounded-md px-3.5 text-sm font-medium text-fg-2 transition-colors hover:text-brand"
+            className={buttonClass({ variant: "soft" })}
           >
-            <Icon name="description" size={16} />
             {tp("viewLease")}
           </Link>
         </div>

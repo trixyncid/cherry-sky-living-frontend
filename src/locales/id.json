@@ -99,74 +99,6 @@
     }
   },
   "home": {
-    "properties": {
-      "eyebrow": "Tersedia sekarang",
-      "title": "Temukan kamar Anda di Medan",
-      "description": "Bandingkan CHERRY KOST dan SKYKOST — ketersediaan nyata, harga jelas, dan kamar yang bisa Anda lihat sebelum memutuskan.",
-      "browseAll": "Lihat semua kamar",
-      "roomsOpen": "{count} kamar sedang tersedia"
-    },
-    "intro": {
-      "title": "Tempat untuk menetap — bukan sekadar tidur",
-      "description": "Cherry Sky Living merawat dua hunian untuk mahasiswa dan profesional yang ingin nyaman tanpa ribet menyiapkan semuanya dari nol.",
-      "storyEyebrow": "Hidup di rumah ini",
-      "story": "Kamar sudah berfurnitur agar minggu pertama Anda untuk menjalani hari — bukan belanja kebutuhan dasar. Rumah kami dijaga tetap tenang, aman, dan terawat, dengan tim yang siap dihubungi dari kunjungan sampai kunci.",
-      "photoCherry": "Eksterior hunian CHERRY KOST",
-      "photoSky": "Eksterior hunian SKYKOST",
-      "points": {
-        "furnished": "Kamar berfurnitur untuk kebutuhan harian",
-        "security": "Keamanan 24/7 agar rumah tetap tenang",
-        "support": "Tim mendampingi dari kunjungan hingga pindahan"
-      },
-      "eyebrow": "Tentang kami"
-    },
-    "journey": {
-      "eyebrow": "Cara kerjanya",
-      "title": "Dari pesan pertama hingga pindahan",
-      "description": "Tanpa tebak-tebakan. Empat langkah jelas — dengan manusia di sisi lain WhatsApp.",
-      "step": "Langkah {n}",
-      "visit": {
-        "title": "Jadwalkan kunjungan",
-        "description": "Sampaikan waktu Anda. Kami konfirmasi agar ada staf yang menemani melihat kamar."
-      },
-      "lease": {
-        "title": "Sepakati syaratnya",
-        "description": "Jika kamar cocok, kami konfirmasi ketersediaan, deposit, dan durasi secara tertulis — sebelum ada pembayaran."
-      },
-      "movein": {
-        "title": "Siap menempati",
-        "description": "Datang ke kamar berfurnitur, Wi-Fi, dan tim yang tetap bisa dihubungi setelah Anda pegang kunci."
-      },
-      "titleLead": "Dari pesan pertama",
-      "titleAccent": "hingga kunci di tangan.",
-      "hours": "Survei Sen–Sab · 08:00–17:00 WIB",
-      "choose": {
-        "title": "Pilih kamar",
-        "description": "Lihat ketersediaan langsung dan harga bulanan. Setiap kamar menampilkan apa saja yang sudah termasuk."
-      }
-    },
-    "cta": {
-      "eyebrow": "Siap berkunjung?",
-      "title": "Lihat kamar sebelum memutuskan",
-      "description": "Survey tersedia Senin–Sabtu, 08.00–17.00 WIB. Pilih waktu dan kami temui Anda di lokasi.",
-      "schedule": "Jadwalkan survey",
-      "whatsapp": "Hubungi kami",
-      "liveTitle": "{count, plural, =0 {Jadilah yang pertama untuk kamar berikutnya.} other {# kamar tersedia hari ini.}}",
-      "titleAccent": "Datang dan lihat langsung.",
-      "seeRooms": "Lihat kamar tersedia",
-      "reachOut": "Hubungi kami",
-      "getInTouch": "Hubungi kami",
-      "whatsappLabel": "WhatsApp",
-      "emailLabel": "Email",
-      "hoursLabel": "Jam kunjungan"
-    },
-    "neighborhood": {
-      "eyebrow": "Lokasi",
-      "title": "Dekat dengan kehidupan sehari-hari di Medan",
-      "description": "SKYKOST dan CHERRY KOST berada di lingkungan praktis — mudah dijangkau, mudah ditempati. Pilih properti, lalu minta kunjungan.",
-      "requestVisit": "Minta kunjungan",
-      "roomsAvailable": "{available} dari {total} kamar tersedia"
-    },
     "faq": {
       "eyebrow": "Sebelum memutuskan",
       "title": "Pertanyaan yang sering ditanyakan",
@@ -231,154 +163,11 @@
           "a": ""
         }
       },
-      "surveyDialog": {
-        "title": "Jadwalkan survey kamar",
-        "description": "Survey tersedia Senin–Sabtu, 08.00–17.00 WIB. Lengkapi data di bawah ini dan WhatsApp akan terbuka dengan pesan untuk tim kami.",
-        "name": "Nama",
-        "namePlaceholder": "Nama lengkap Anda",
-        "phone": "No. telepon",
-        "phonePlaceholder": "contoh: 081269175252",
-        "surveyDate": "Tanggal survey",
-        "surveyDatePlaceholder": "Pilih tanggal",
-        "surveyTime": "Jam survey",
-        "surveyTimePlaceholder": "Pilih jam",
-        "unit": "Tipe kamar yang ingin dilihat",
-        "unitPlaceholder": "Pilih tipe kamar",
-        "unitSelectPropertyFirst": "Pilih properti terlebih dahulu",
-        "unitsLoading": "Memuat tipe kamar…",
-        "noUnitsAvailable": "Tidak ada tipe kamar untuk properti ini",
-        "property": "Properti",
-        "propertyPlaceholder": "Pilih properti",
-        "propertiesLoading": "Memuat properti…",
-        "submit": "Lanjutkan ke WhatsApp",
-        "required": "Field ini wajib diisi",
-        "invalidPhone": "Masukkan nomor telepon yang valid",
-        "invalidDate": "Pilih tanggal Senin–Sabtu mulai hari ini",
-        "message": "Halo kak 👋 Saya {name}, mau survey kamar dong.\n\n📅 {surveyDay}, jam {surveyTime} WIB\n🏠 {roomType} di {property}\n📱 {phone}\n\nBisa dibantu konfirmasi ya kak? Makasih banyak 🙏"
-      },
       "cardTitle": "Bicara dengan pemilik",
       "cardSub": "Dibalas langsung via WhatsApp",
       "cardHours": "Dibalas {days}, {time}",
       "cardChat": "Chat via WhatsApp",
       "cardForm": "Kirim pesan"
-    },
-    "amenities": {
-      "badge": "Sudah termasuk untuk penghuni",
-      "title": "Yang membuat tinggal di sini lebih mudah",
-      "description": "Kebutuhan inti sudah tersedia — sehingga Anda bisa fokus pada kerja, kampus, dan istirahat.",
-      "items": {
-        "wifi": {
-          "title": "Wi-Fi cepat",
-          "description": "Internet gratis di setiap lantai, dengan beberapa router agar sinyal stabil."
-        },
-        "ac": {
-          "title": "Kamar ber-AC",
-          "description": "Setiap kamar ber-AC agar panas Medan tetap di luar."
-        },
-        "security": {
-          "title": "Keamanan 24/7",
-          "description": "CCTV dan kehadiran di lokasi agar rumah tetap tenang dan terawat."
-        },
-        "parking": {
-          "title": "Parkir penghuni",
-          "description": "Area khusus untuk motor dan mobil milik penghuni."
-        }
-      },
-      "titleLead": "Datang cukup bawa koper,",
-      "titleAccent": "bukan truk pindahan.",
-      "photoCaption": "Setiap kamar siap langsung ditempati.",
-      "included": "Sudah termasuk sewa",
-      "paidSeparately": "Dibayar terpisah",
-      "electricity": "Listrik: token prabayar di meteran kamar Anda sendiri, jadi bayar sesuai pemakaian.",
-      "deposit": "Deposit yang dikembalikan: Rp 400.000 di Cherry Kost atau Rp 300.000 di Sky Kost.",
-      "noAgent": "Tanpa biaya agen. Anda berurusan langsung dengan pemilik.",
-      "extra": {
-        "furnished": {
-          "title": "Lengkap berperabot",
-          "description": "Kasur, lemari, dan kebutuhan harian sudah tersedia di kamar."
-        },
-        "support": {
-          "title": "Tim yang responsif",
-          "description": "Kirim pesan WhatsApp dan tim dari rumah langsung yang membalas."
-        }
-      },
-      "seeRooms": "Lihat kamar tersedia"
-    },
-    "residences": {
-      "eyebrow": "Tersedia sekarang",
-      "titleLead": "Kamar pilihan,",
-      "titleAccent": "siap Anda tempati.",
-      "description": "Ketersediaan nyata, harga bulanan yang jelas, dan setiap kamar bisa Anda lihat langsung sebelum memutuskan.",
-      "browseAll": "Lihat semua kamar",
-      "updated": "Ketersediaan diperbarui {date}",
-      "availableCount": "{count} kamar tersedia",
-      "fullyBooked": "Penuh",
-      "roomsOfTotal": "{available} dari {total} kosong",
-      "perMonth": "/bulan",
-      "noPrice": "Harga atas permintaan",
-      "bookViewing": "Jadwalkan kunjungan",
-      "joinWaitlist": "Masuk daftar tunggu",
-      "viewRoom": "Lihat {name}",
-      "emptyTitle": "Semua kamar sedang terisi.",
-      "emptyDescription": "Kamar kosong muncul secara berkala. Hubungi kami dan kami kabari begitu ada yang tersedia.",
-      "emptyCta": "Masuk daftar tunggu",
-      "live": "Ketersediaan langsung",
-      "prev": "Kamar sebelumnya",
-      "next": "Kamar berikutnya"
-    },
-    "houses": {
-      "eyebrow": "Dua hunian",
-      "titleLead": "Dua rumah,",
-      "titleAccent": "satu standar perawatan.",
-      "description": "Kedua hunian dimiliki dan dirawat langsung: tim yang sama, aturan rumah yang sama, respons yang sama cepatnya. Pilih yang paling cocok dengan keseharian Anda.",
-      "roomsOpen": "{available} dari {total} kamar kosong",
-      "fullyBooked": "Sedang penuh",
-      "monthlyRent": "Sewa bulanan",
-      "roomTypes": "Tipe kamar",
-      "viewRooms": "Lihat kamar",
-      "requestVisit": "Minta kunjungan",
-      "directions": "Petunjuk arah",
-      "loadMap": "Tampilkan peta",
-      "mapHint": "Peta baru dimuat saat Anda membukanya agar halaman tetap cepat.",
-      "askAvailability": "Tanyakan ketersediaan",
-      "deposit": "Deposit (dikembalikan)"
-    },
-    "floating": {
-      "seeRooms": "Lihat kamar",
-      "whatsapp": "WhatsApp",
-      "chatLabel": "Chat dengan kami via WhatsApp",
-      "call": "Telepon kami",
-      "bookViewing": "Jadwalkan survei"
-    },
-    "continuation": {
-      "lead": "Baik Anda baru mulai kuliah, memulai pekerjaan baru, atau sekadar ingin tempat tinggal yang lebih tenang,",
-      "accent": "kami membantu Anda menemukan kamar berperabot yang sesuai anggaran, rutinitas, dan cara hidup Anda.",
-      "iconRooms": "Lihat kamar",
-      "iconChat": "Chat via WhatsApp",
-      "iconLocation": "Lihat lokasi",
-      "photoRoom": "Kamar berperabot di {name}",
-      "photoHouse": "Hunian {name}"
-    },
-    "overview": {
-      "pill": "Ringkasan",
-      "titleLead": "Dekat dengan semuanya.",
-      "titleAccent": "Pulang ke kamar berperabot yang tenang.",
-      "cta": "Jelajahi kamar",
-      "tag": "Berperabot · Keamanan 24/7",
-      "cardDesc": "{types} tipe kamar mulai {price} per bulan, Wi-Fi di setiap lantai, dan tim yang responsif.",
-      "cardDescNoPrice": "Kamar berperabot, Wi-Fi di setiap lantai, dan tim yang responsif. Tanyakan ketersediaan kepada kami.",
-      "specLocation": "Lokasi",
-      "specRooms": "Kamar kosong",
-      "specRent": "Sewa bulanan",
-      "specFor": "Cocok untuk",
-      "forValue": "Mahasiswa & profesional",
-      "ask": "Tanyakan",
-      "roomsValue": "{available} dari {total}",
-      "switchTo": "Tampilkan {name}",
-      "promiseLabel": "Janji kami",
-      "promise": "Kami membalas Anda secara langsung, menunjukkan kamar sebelum ada pembayaran, dan menuliskan setiap ketentuan.",
-      "promiseBy": "Tim Cherry Sky Living",
-      "promiseLink": "Lihat cara kerjanya"
     }
   },
   "roomTypes": {
@@ -522,85 +311,6 @@
       "logout": "Keluar"
     }
   },
-  "search": {
-    "title": "Cari kamar di Medan",
-    "eyebrow": "SKYKOST · CHERRY KOST",
-    "subtitle": "Filter berdasarkan properti, harga, dan ketersediaan — lalu jadwalkan kunjungan dengan tim kami.",
-    "heroRoomsOpen": "{count} kamar tersedia",
-    "heroFromPrice": "Mulai {price}/bulan",
-    "resultsEyebrow": "Tipe kamar",
-    "resultsTitle": "Kamar tersedia",
-    "placeholder": "Cari lokasi, nama kost...",
-    "location": "Lokasi",
-    "priceRange": "Rentang Harga",
-    "facilities": "Fasilitas",
-    "roomType": "Tipe Kamar",
-    "bathroomType": "Tipe Kamar Mandi",
-    "availability": "Ketersediaan",
-    "noResults": "Tidak ada kost yang ditemukan",
-    "tryDifferentFilters": "Coba gunakan filter yang berbeda",
-    "resultsCount": "Menampilkan {count} properti ({total} kamar cocok)",
-    "unitTypeResultsCount": "Menampilkan {count} dari {total} tipe kamar ({units} kamar cocok)",
-    "updating": "Memperbarui…",
-    "loadError": "Gagal memuat hasil pencarian. Pastikan API berjalan lalu coba lagi.",
-    "filtersTitle": "Filter Pencarian",
-    "propertyLabel": "Properti",
-    "propertyAny": "Semua properti",
-    "availabilityVacant": "Hanya kosong",
-    "availabilityAll": "Semua kamar",
-    "sortLabel": "Urutkan",
-    "sortProperty": "Nama properti",
-    "sortPriceAsc": "Harga: Terendah",
-    "sortPriceDesc": "Harga: Tertinggi",
-    "sortNewest": "Terbaru",
-    "reset": "Reset",
-    "clearAll": "Hapus semua",
-    "removeFilter": "Hapus filter {label}",
-    "apply": "Cari",
-    "findProperties": "Cari Properti",
-    "lookingFor": "Mencari",
-    "priceAny": "Semua harga",
-    "priceUnder1m": "Di bawah Rp 1 jt",
-    "price1to2m": "Rp 1–2 jt",
-    "price2to3m": "Rp 2–3 jt",
-    "price3mPlus": "Rp 3 jt+",
-    "roomsLabel": "Ketersediaan",
-    "filterAll": "Semua",
-    "filterAvailable": "Tersedia",
-    "filterMonthly": "Bulanan",
-    "paginationShowing": "Menampilkan {start}–{end} dari {total}",
-    "paginationPrevious": "Halaman sebelumnya",
-    "paginationNext": "Halaman berikutnya",
-    "durationLabel": "Durasi sewa (hari)",
-    "durationAny": "Semua durasi",
-    "duration7": "7 hari",
-    "duration12": "12 hari",
-    "duration30": "per bulan",
-    "durationDaysCount": "{days} hari",
-    "unitTypes": "Tipe Unit",
-    "unitsAvailable": "{count} kamar tersedia",
-    "noPricing": "Harga belum tersedia",
-    "moveInFrom": "Masuk {date}",
-    "viewGrid": "Kartu",
-    "viewTable": "Tabel",
-    "viewLabel": "Tampilan",
-    "colRoom": "Kamar",
-    "colResidence": "Hunian",
-    "colSize": "Luas",
-    "colPrice": "Bulanan",
-    "colStatus": "Status",
-    "colAction": "",
-    "pageEyebrow": "Kamar",
-    "titleLead": "Cari kamar di Medan,",
-    "titleAccent": "sesuai kebutuhan Anda.",
-    "statRooms": "Kamar tersedia sekarang",
-    "statFrom": "Sewa bulanan mulai",
-    "emptyTitle": "Tidak ada kamar yang cocok dengan filter ini",
-    "emptyDescription": "Coba anggaran lebih luas atau hunian lain, atau masuk daftar tunggu dan kami kabari saat ada yang cocok.",
-    "emptyWaitlist": "Masuk daftar tunggu",
-    "resultsHint": "Harga per bulan. Setiap kamar menampilkan apa saja yang termasuk.",
-    "duration1": "Harian"
-  },
   "property": {
     "flagship": "Properti Unggulan",
     "premium": "Premium",
@@ -609,26 +319,6 @@
     "details": "Detail Properti",
     "rules": "Peraturan",
     "amenities": "Fasilitas Umum"
-  },
-  "propertyDetail": {
-    "notFound": "Properti tidak ditemukan",
-    "notFoundDescription": "Properti yang Anda cari tidak tersedia",
-    "loadError": "Tidak dapat memuat properti ini",
-    "loadErrorDescription": "Periksa koneksi Anda lalu coba lagi.",
-    "breadcrumbHome": "Beranda",
-    "breadcrumbSearch": "Cari Kost",
-    "aboutProperty": "Tentang properti ini",
-    "unitTypes": "Tipe Kamar",
-    "unitTypesDescription": "Pilih tipe kamar untuk melihat detail dan ketersediaan",
-    "otherRoomTypes": "Tipe kamar lain di properti ini",
-    "otherRoomTypesDescription": "Lihat pilihan lain sebelum memesan",
-    "noUnitTypes": "Belum ada tipe kamar untuk properti ini",
-    "availableRooms": "{available} dari {total} kamar tersedia",
-    "backToProperty": "Kembali ke Properti",
-    "unitTypeNotFound": "Tipe kamar tidak ditemukan",
-    "photos": "Foto",
-    "inquiryTitle": "Tinggal bersama kami",
-    "inquiryHint": "Hubungi tim untuk jadwalkan kunjungan. Anda belum dikenakan biaya."
   },
   "footer": {
     "tagline": "Menemukan hunian nyaman untuk hidup yang lebih baik",
@@ -667,80 +357,7 @@
     "about": "Dua hunian terawat di Medan untuk mahasiswa dan profesional: kamar berperabot, keamanan 24/7, dan tim yang mendampingi dari kunjungan hingga serah terima kunci."
   },
   "whatsapp": {
-    "inquiry": "Halo kak 👋 Saya lagi lihat-lihat {propertyName} nih. Boleh minta info lebih lanjut? Makasih 🙏",
-    "roomInquiry": "Halo kak 👋 Kamar {roomType} di {propertyName} masih ada? Kalau mau sewa, langkah selanjutnya gimana ya? Makasih 🙏",
-    "generalInquiry": "Halo kak 👋 Saya lagi cari kamar kos nih. Boleh info kamar yang masih kosong dan harganya? Makasih 🙏",
-    "visitSchedule": "Halo kak 👋 Saya mau main ke {propertyName} buat lihat kamar. Kira-kira kapan bisanya ya? Makasih 🙏",
-    "inquiryDialog": {
-      "title": "Tanya soal kamar ini",
-      "description": "Cukup isi nama dan nomor WhatsApp, tim kami akan membalas langsung. Sisanya opsional.",
-      "name": "Nama lengkap",
-      "namePlaceholder": "Nama lengkap Anda",
-      "phone": "Nomor WhatsApp",
-      "phonePlaceholder": "mis. 0812 3456 7890",
-      "visitDate": "Tanggal kunjungan",
-      "visitDatePlaceholder": "Pilih tanggal",
-      "visitTime": "Jam kunjungan",
-      "visitTimePlaceholder": "Pilih jam",
-      "visitHint": "Pilih jadwal, kami konfirmasi via WhatsApp. Kunjungan Senin–Sabtu, 08:00–17:00 WIB.",
-      "checkInDate": "Tanggal mulai sewa",
-      "checkInDatePlaceholder": "Pilih tanggal mulai sewa",
-      "depositNote": "Jika jadi menyewa, ada deposit {amount} yang dapat dikembalikan. Kami jelaskan detailnya sebelum ada pembayaran apa pun.",
-      "submit": "Kirim pertanyaan via WhatsApp",
-      "required": "Field ini wajib diisi",
-      "invalidPhone": "Masukkan nomor ponsel Indonesia yang valid (mis. 0812…)",
-      "invalidVisitDate": "Pilih hari Senin–Sabtu mulai hari ini",
-      "optional": "(opsional)",
-      "question": "Apa yang ingin Anda tanyakan?",
-      "questionPlaceholder": "mis. Apakah kamar masih tersedia bulan depan? Ada parkir?",
-      "visitTitle": "Ingin lihat langsung?",
-      "visitDateNeeded": "Pilih tanggal untuk jam yang dipilih",
-      "visitTimeNeeded": "Pilih jam untuk tanggal ini",
-      "submitNote": "WhatsApp terbuka dengan pesan siap kirim. Belum ada yang terkirim sampai Anda menekan kirim.",
-      "message": {
-        "intro": "Halo kak 👋 Saya {name}, tertarik sama kamar {roomType} di {propertyName}.",
-        "defaultQuestion": "Boleh minta info lebih lanjut soal kamar ini?",
-        "visit": "📅 Mau survey: {visitDay}, jam {visitTime} WIB",
-        "moveIn": "🔑 Rencana mulai sewa: {date}",
-        "phone": "📱 No. HP: {phone}",
-        "deposit": "💳 Saya sudah baca info deposit {deposit}.",
-        "closing": "Ditunggu kabarnya ya kak, makasih 🙏"
-      }
-    },
-    "roomViewing": "Halo kak 👋 Saya mau lihat kamar {roomType} di {propertyName}. Kapan ada waktu kosong ya? Makasih 🙏",
-    "waitlist": "Halo kak 👋 Kamar {roomType} di {propertyName} lagi penuh ya? Kabari saya kalau ada yang kosong dong. Makasih 🙏",
-    "forgotPassword": "Halo kak 👋 Saya tidak bisa masuk ke portal penyewa. Bisa dibantu reset kata sandinya? Makasih 🙏",
-    "leadForm": {
-      "greeting": "Halo kak 👋 Saya {name}.",
-      "inquiryDefault": "Saya mau tanya-tanya soal kamar kos.",
-      "waitlistDefault": "Kabari saya ya kak kalau kamar {room} di {property} ada yang kosong.",
-      "room": "🛏️ Kamar: {value}",
-      "property": "🏠 Hunian: {value}",
-      "moveIn": "🔑 Rencana masuk: {value}",
-      "budget": "💰 Budget: {value} / bulan",
-      "phone": "📱 No. HP: {value}",
-      "closing": "Makasih 🙏"
-    }
-  },
-  "roomDetail": {
-    "title": "Detail Kamar",
-    "aboutPlace": "Tentang Tempat Ini",
-    "roomDetails": "Detail Kamar",
-    "size": "Ukuran",
-    "capacity": "Kapasitas",
-    "availability": "Ketersediaan Kamar",
-    "availableRooms": "{available} dari {total} kamar tersedia",
-    "viewAllPhotos": "Lihat semua {count} foto",
-    "morePhotos": "+{count} foto",
-    "deposit": "Deposit {amount}",
-    "notChargedYet": "Anda tidak akan dikenakan biaya sekarang",
-    "saved": "Tersimpan",
-    "save": "Simpan",
-    "share": "Bagikan",
-    "backToHome": "Kembali ke Beranda",
-    "viewOnMap": "Lihat di Peta",
-    "verified": "Terverifikasi",
-    "depositLabel": "Deposit (dikembalikan)"
+    "forgotPassword": "Halo Cherry Sky Living, saya tidak bisa masuk ke portal penyewa dan perlu bantuan mengatur ulang kata sandi.\n\nNama: \nKamar dan hunian: "
   },
   "common": {
     "brand": {
@@ -906,19 +523,6 @@
     }
   },
   "contact": {
-    "hero": {
-      "title": "Mari cari kamar untuk Anda",
-      "subtitle": "Kami ingin mendengar dari Anda",
-      "description": "Ada pertanyaan tentang listing, kunjungan, atau pindahan? WhatsApp paling cepat — atau tulis pesan dan kami balas pada jam operasional.",
-      "eyebrow": "Cherry Sky Living",
-      "reachTitle": "Hubungi langsung",
-      "whatsapp": "WhatsApp",
-      "call": "Telepon",
-      "email": "Email",
-      "hours": "Jam",
-      "writeUs": "Tulis pesan",
-      "responseTime": "Biasanya dibalas dalam beberapa jam, Senin–Sabtu."
-    },
     "info": {
       "title": "Cara menghubungi kami",
       "subtitle": "Kontak langsung",
@@ -937,49 +541,6 @@
       "emailSecondary": "support@cherryskykost.com",
       "viewMap": "Lihat Peta",
       "contactCta": "Hubungi"
-    },
-    "form": {
-      "title": "Kirim pesan",
-      "subtitle": "Kami akan segera membalas",
-      "name": "Nama Lengkap",
-      "namePlaceholder": "Masukkan nama lengkap Anda",
-      "email": "Alamat Email",
-      "emailPlaceholder": "email@anda.com",
-      "phone": "Nomor Telepon",
-      "phonePlaceholder": "Nomor telepon Anda",
-      "message": "Pesan",
-      "messagePlaceholder": "Beritahu kami bagaimana kami bisa membantu...",
-      "subject": "Subjek",
-      "subjectPlaceholder": "Pertanyaan Anda tentang apa?",
-      "sendViaWhatsApp": "Kirim via WhatsApp",
-      "sendViaEmail": "Kirim via Email",
-      "whatsappMessage": "Halo kak 👋 Saya {name}, mau tanya-tanya soal {subject}.\n\n{message}\n\n📱 {phone}\n✉️ {email}\n\nMakasih ya kak 🙏",
-      "sending": "Mengirim...",
-      "sent": "Pesan terkirim berhasil!",
-      "error": "Gagal mengirim pesan. Silakan coba lagi.",
-      "required": "Field ini harus diisi",
-      "invalidEmail": "Silakan masukkan alamat email yang valid"
-    },
-    "map": {
-      "title": "Lokasi kami",
-      "subtitle": "Kunjungi hunian",
-      "directionsButton": "Petunjuk arah",
-      "coordinates": "Koordinat",
-      "visitTitle": "Ingin berkunjung?",
-      "visitDescription": "Datang pada jam operasional — hubungi kami dulu agar staf siap menemani.",
-      "visitCta": "Jadwalkan kunjungan"
-    },
-    "page": {
-      "titleLead": "Ayo temukan",
-      "titleAccent": "kamar untuk Anda.",
-      "whatsappSub": "Cara tercepat menghubungi kami",
-      "callSub": "Selama jam kunjungan",
-      "emailSub": "Untuk dokumen dan pertanyaan panjang",
-      "hoursSub": "Kunjungan dengan janji",
-      "formTitle": "Tulis pesan",
-      "formSub": "Tinggalkan nomor Anda dan kami membalas via WhatsApp. Pesan Anda tersimpan, jadi tidak ada yang terlewat.",
-      "visitTitle": "Kunjungi hunian kami",
-      "openWhatsapp": "Buka WhatsApp"
     }
   },
   "terms": {
@@ -1590,14 +1151,17 @@
           "noLeases": "Tidak ada sewa di tampilan ini.",
           "quickActions": "Aksi cepat",
           "greeting": "{greeting}, {name}",
-          "deadlinePassed": "Lewat batas konfirmasi ({date})"
+          "deadlinePassed": "Lewat batas konfirmasi ({date})",
+          "spentMonth": "Pengeluaran bulan ini",
+          "recentLeases": "Sewa terbaru",
+          "viewAll": "Lihat semua"
         }
       },
       "properties": {
         "title": "Gedung kost",
         "description": "Kelola bangunan kost.",
         "formDescription": "Isi nama dan alamat gedung. Foto bisa ditambahkan sekarang atau nanti.",
-        "editDescription": "Perbarui detail bangunan, atau pilih foto lalu klik Unggah. Unggah foto terpisah dari Simpan detail.",
+        "editDescription": "Perbarui detail bangunan. Foto langsung tersimpan saat ditambahkan.",
         "identityTitle": "Detail properti",
         "identityHint": "Nama dan alamat ini tampil untuk calon penyewa di website.",
         "photosTitle": "Foto gedung",
@@ -1626,7 +1190,66 @@
         "deposit": "Deposit",
         "depositPlaceholder": "mis. Rp. 300.000",
         "depositHint": "Deposit (dapat dikembalikan) yang tampil di website. Kosongkan untuk menyembunyikan.",
-        "deleteConsequence": "Semua isinya ikut terhapus: {units} kamar dan {types} jenis kamar beserta harganya."
+        "deleteConsequence": "Semua isinya ikut terhapus: {units} kamar dan {types} jenis kamar beserta harganya.",
+        "websiteTitle": "Tampilan di website",
+        "websiteHint": "Isi dalam Bahasa Indonesia dan Inggris. Yang dikosongkan tidak ditampilkan di website.",
+        "taglineId": "Slogan singkat (Indonesia)",
+        "taglineEn": "Slogan singkat (Inggris)",
+        "taglineIdPlaceholder": "mis. Klasik, terang, dan tenang.",
+        "taglineEnPlaceholder": "e.g. Classic, bright and calm.",
+        "gender": "Khusus untuk",
+        "genderNone": "Tidak ditampilkan",
+        "genderPutra": "Putra",
+        "genderPutri": "Putri",
+        "genderCampur": "Campur",
+        "mapsUrl": "Link Google Maps",
+        "mapsUrlHint": "Opsional. Buka lokasi di Google Maps → Bagikan → Salin link.",
+        "facilities": "Fasilitas gedung",
+        "facilityIdPlaceholder": "Fasilitas (Indonesia), mis. Dapur bersama",
+        "facilityEnPlaceholder": "Facility (English), e.g. Shared kitchen",
+        "addFacility": "Tambah fasilitas",
+        "rules": "Peraturan kost",
+        "ruleIdPlaceholder": "Peraturan (Indonesia), mis. Tamu sampai jam 22.00",
+        "ruleEnPlaceholder": "Rule (English), e.g. Guests until 10 pm",
+        "addRule": "Tambah peraturan",
+        "removeRow": "Hapus baris ini",
+        "detailsTitle": "Detail halaman hunian",
+        "detailsHint": "Tampil di halaman hunian dan tabel perbandingan. Kosongkan untuk menyembunyikan.",
+        "descriptionId": "Tentang hunian (Indonesia)",
+        "descriptionEn": "Tentang hunian (Inggris)",
+        "parking": "Parkir",
+        "parkingOption": {
+          "car": "Mobil",
+          "motorbike": "Motor",
+          "both": "Mobil & motor",
+          "none": "Tidak ada parkir"
+        },
+        "kitchen": "Akses dapur",
+        "petsAllowed": "Boleh bawa hewan",
+        "yes": "Ya",
+        "no": "Tidak",
+        "notShown": "Tidak ditampilkan",
+        "housekeepingId": "Kebersihan kamar (Indonesia)",
+        "housekeepingEn": "Kebersihan kamar (Inggris)",
+        "housekeepingIdPlaceholder": "mis. Seminggu sekali",
+        "housekeepingEnPlaceholder": "e.g. Once a week",
+        "goodFor": "Cocok untuk",
+        "goodForIdPlaceholder": "mis. Pekerja kantor di pusat kota",
+        "goodForEnPlaceholder": "e.g. Professionals working in the city centre",
+        "addGoodFor": "Tambah baris",
+        "nearby": "Tempat terdekat",
+        "nearbyNameId": "Tempat (Indonesia)",
+        "nearbyNameEn": "Tempat (Inggris)",
+        "nearbyMinutes": "Menit",
+        "walk": "Jalan kaki",
+        "drive": "Berkendara",
+        "nearbyGroup": {
+          "transit": "Transportasi",
+          "offices": "Perkantoran",
+          "daily": "Kebutuhan harian",
+          "dining": "Kuliner & hiburan"
+        },
+        "addNearby": "Tambah tempat"
       },
       "unitTypes": {
         "title": "Jenis kamar",
@@ -1635,7 +1258,7 @@
         "emptyScoped": "Belum ada jenis kamar di gedung ini. Klik “Tambah jenis kamar” untuk mulai.",
         "emptyInventory": "Belum ada jenis kamar.",
         "formDescription": "Tentukan kategori kamar untuk satu properti terlebih dahulu. Setelah disimpan, Anda dapat memilih foto di halaman yang sama.",
-        "editDescription": "Perbarui kategori kamar, atau pilih foto lalu klik Unggah. Unggah foto terpisah dari Simpan detail.",
+        "editDescription": "Perbarui detail dan harga jenis kamar. Foto langsung tersimpan saat ditambahkan.",
         "identityTitle": "Detail jenis kamar",
         "identityHint": "Nama dan deskripsi ini tampil di website. Setiap jenis kamar milik satu gedung.",
         "photosTitle": "Foto kamar",
@@ -1650,7 +1273,31 @@
         "imageHint": "Opsional. Tambahkan foto untuk jenis kamar ini.",
         "uploadImage": "Unggah gambar",
         "uploadingImage": "Mengunggah…",
-        "imageRequired": "Pilih file gambar terlebih dahulu."
+        "imageRequired": "Pilih file gambar terlebih dahulu.",
+        "websiteTitle": "Tampilan di website",
+        "websiteHint": "Tampil di halaman kamar. Kosongkan untuk menyembunyikan. Deskripsi di atas adalah teks Bahasa Indonesia.",
+        "taglineId": "Ringkasan satu baris (Indonesia)",
+        "taglineEn": "Ringkasan satu baris (Inggris)",
+        "descriptionEn": "Deskripsi (Inggris)",
+        "bedType": "Kasur",
+        "bed": {
+          "single": "Single",
+          "double": "Double",
+          "queen": "Queen",
+          "king": "King"
+        },
+        "bathroom": "Kamar mandi",
+        "bath": {
+          "private": "Dalam",
+          "shared": "Bersama"
+        },
+        "notShown": "Tidak ditampilkan",
+        "features": "Fitur kamar",
+        "featureIdPlaceholder": "Fitur (Indonesia), mis. Meja kerja",
+        "featureEnPlaceholder": "Feature (English), e.g. Work desk",
+        "addFeature": "Tambah fitur",
+        "removeRow": "Hapus baris ini",
+        "lockedPropertyHint": "Ditentukan saat jenis kamar dibuat."
       },
       "units": {
         "title": "Kamar",
@@ -1744,7 +1391,15 @@
         },
         "roomNumber": "Nomor kamar",
         "roomNumberPlaceholder": "mis. 305",
-        "roomNumberHint": "Angka pertama menunjukkan lantai (305 → lantai 3)."
+        "roomNumberHint": "Angka pertama menunjukkan lantai (305 → lantai 3).",
+        "allTypes": "Semua tipe kamar",
+        "tenantFrom": "mulai {date}",
+        "statusChip": {
+          "all": "Semua",
+          "vacant": "Kosong",
+          "occupied": "Terisi"
+        },
+        "lockedTypeHint": "Ditentukan saat kamar dibuat. Untuk memindahkannya, tambahkan kamar di jenis lain."
       },
       "users": {
         "title": "Penyewa",
@@ -2019,43 +1674,95 @@
         "allowPaidOverride": "Izinkan mengubah tanggal atau harga pada sewa yang sudah lunas.",
         "invoice": {
           "sectionTitle": "Tagihan untuk penyewa",
-          "sectionHint": "Unduh tagihan (PDF) berisi sewa, denda, dan cara bayar untuk dikirim ke penyewa.",
+          "sectionHint": "PDF untuk penyewa berisi semua tagihan yang sudah jatuh tempo (atau tagihan berikutnya), denda, dan jumlah yang harus dibayar. Jika semua sudah lunas, PDF ini berfungsi sebagai kuitansi.",
           "downloadPdf": "Unduh tagihan (PDF)",
           "generating": "Membuat…",
           "downloadSuccess": "Tagihan PDF sudah diunduh.",
           "downloadFailed": "Gagal membuat tagihan PDF.",
-          "pdfTitle": "INVOICE",
-          "invoiceNumber": "No. tagihan",
-          "issuedOn": "Diterbitkan",
-          "billTo": "Ditagihkan kepada",
-          "property": "Properti",
-          "unit": "Kamar",
-          "period": "Periode sewa",
-          "paymentDue": "Jatuh tempo",
-          "status": "Status",
-          "description": "Keterangan",
-          "amount": "Jumlah",
-          "totalDue": "Total yang harus dibayar",
-          "totalPaid": "Total dibayar",
-          "notes": "Catatan",
-          "thankYou": "Terima kasih telah tinggal bersama kami.",
-          "rentLine": "Sewa periode ini",
-          "rentLineDescription": "Jumlah yang ditagih untuk periode sewa ini.",
-          "lateFeeLine": "Denda keterlambatan",
-          "lateFeeLineDescription": "{days} hari terlambat × {perDay} per hari",
-          "statusPaid": "Lunas",
-          "statusUnpaid": "Belum lunas",
-          "statusWaitingForReview": "Menunggu review",
-          "notePaid": "Tagihan ini sudah lunas. Tidak ada pembayaran lagi untuk periode sewa ini.",
-          "noteDue": "Mohon lunasi total sebelum tanggal jatuh tempo. Hubungi kantor jika membutuhkan instruksi pembayaran.",
-          "noteReview": "Pembayaran telah dikirim dan menunggu konfirmasi kantor. Total mencakup denda yang terakumulasi sampai dikonfirmasi.",
-          "noteOverdue": "Tagihan ini terlambat {days} hari. Totalnya sudah termasuk denda.",
-          "discountLine": "Diskon",
-          "subtotal": "Subtotal",
-          "amountPaid": "Telah dibayar",
-          "balanceDue": "Sisa tagihan",
-          "overdueStamp": "Terlambat",
-          "total": "Total"
+          "pdf": {
+            "title": "Invoice",
+            "billTo": "Ditagihkan kepada",
+            "stay": "Kamar",
+            "roomLine": "Kamar {room} · {type}",
+            "roomOnly": "Kamar {room}",
+            "description": "Keterangan",
+            "periodColumn": "Periode",
+            "amount": "Jumlah",
+            "subtotal": "Subtotal",
+            "total": "Total",
+            "amountToPay": "Yang harus dibayar",
+            "paid": "Sudah dibayar",
+            "inReview": "Dikirim, sedang dicek",
+            "thankYou": "Terima kasih telah tinggal bersama kami.",
+            "questions": "Ada pertanyaan tentang tagihan ini? WhatsApp {phone} atau email {email}.",
+            "item": {
+              "rent": "Sewa",
+              "rentOf": "Sewa · tagihan {n} dari {count}",
+              "due": "Jatuh tempo {date}",
+              "dueLate": "Jatuh tempo {date} · terlambat {days} hari",
+              "inReview": "Pembayaran terkirim, sedang dicek kantor",
+              "paidOn": "Dibayar {date}{method, select, bank_transfer { · transfer bank} cash { · tunai} other {}}",
+              "discount": "Diskon",
+              "lateFee": "Denda keterlambatan",
+              "lateFeeMaths": "{days} hari × {perDay} per hari",
+              "lateFeeCharged": "Dikenakan saat pembayaran"
+            },
+            "banner": {
+              "overdue": {
+                "title": "Terlambat {days} hari",
+                "body": "Mohon bayar {amount} secepatnya. Denda {perDay} bertambah setiap hari selama belum dibayar."
+              },
+              "due": {
+                "title": "Jatuh tempo hari ini",
+                "body": "Mohon bayar {amount} hari ini. Mulai besok berlaku denda {perDay} per hari.",
+                "bodyNoFee": "Mohon bayar {amount} hari ini."
+              },
+              "upcoming": {
+                "title": "Jatuh tempo {date}",
+                "body": "Mohon bayar {amount} paling lambat {date}. Setelah itu berlaku denda {perDay} per hari.",
+                "bodyNoFee": "Mohon bayar {amount} paling lambat {date}."
+              },
+              "review": {
+                "title": "Pembayaran diterima, sedang dicek",
+                "body": "Bukti pembayaran sudah kami terima dan sedang dicek kantor. Untuk saat ini tidak ada yang perlu dibayar."
+              },
+              "paid": {
+                "title": "Lunas",
+                "body": "Dibayar pada {paidOn}. Terima kasih, tidak ada lagi yang perlu dibayar untuk periode ini."
+              }
+            },
+            "schedule": {
+              "title": "Jadwal pembayaran",
+              "summary": "{paid} dari {count} tagihan lunas",
+              "bill": "Tagihan {n}",
+              "billColumn": "Tagihan",
+              "statusColumn": "Status",
+              "status": {
+                "paid": "Lunas {date}",
+                "review": "Sedang dicek",
+                "overdue": "Terlambat {days} hari",
+                "due": "Jatuh tempo hari ini",
+                "upcoming": "Jatuh tempo {date}"
+              }
+            },
+            "issuedLine": "Diterbitkan {date}",
+            "leaseLine": "Masa sewa {range}"
+          },
+          "choiceLabel": "Tagihan yang dibuat",
+          "choiceAuto": "Yang jatuh tempo ({bills})",
+          "choiceBill": "Tagihan {n} · {date} · {status}",
+          "choiceHint": "Pilihan pertama memilih yang dibutuhkan penyewa sekarang: semua tagihan belum lunas yang sudah jatuh tempo, atau tagihan berikutnya. Pilih satu tagihan untuk mengirimnya sendiri, mis. kuitansi bulan yang sudah lunas.",
+          "billsOne": "tagihan {n}",
+          "billsRange": "tagihan {from}–{to}",
+          "statusShort": {
+            "paid": "Lunas",
+            "review": "Sedang dicek",
+            "overdue": "Terlambat",
+            "due": "Jatuh tempo hari ini",
+            "upcoming": "Belum jatuh tempo"
+          },
+          "choiceAutoNext": "Tagihan berikutnya ({bills})",
+          "choiceAutoReceipt": "Kuitansi terakhir ({bills})"
         },
         "stats": {
           "totalBadge": "Total",
@@ -2195,7 +1902,9 @@
         "paidUnlocked": "Kunci dibuka: tanggal dan harga bisa diubah.",
         "unlock": "Buka kunci",
         "relock": "Kunci lagi",
-        "deleteHint": "Hapus sewa ini hanya kalau dibuat karena salah input."
+        "deleteHint": "Hapus sewa ini hanya kalau dibuat karena salah input.",
+        "partiesEditTitle": "Penyewa & teman sekamar",
+        "partiesEditHint": "Penyewa tidak bisa diganti di sewa ini. Teman sekamar tersimpan langsung saat ditambah atau dihapus."
       },
       "leaseRenewals": {
         "title": "Perpanjangan",
@@ -2388,7 +2097,11 @@
         "missingPrices": "Tipe kamar tanpa harga",
         "allPriced": "Semua tipe kamar sudah punya harga.",
         "rateCard": "Daftar harga",
-        "monthlySaves": "Bulanan hemat {pct}%"
+        "monthlySaves": "Bulanan hemat {pct}%",
+        "roomsVacantShort": "{vacant} dari {total} kamar kosong",
+        "allLet": "{total, plural, one {Satu-satunya kamar terisi} other {Semua # kamar terisi}}",
+        "ofPotential": "dari {amount}",
+        "fromLabel": "Mulai per bulan"
       },
       "operations": {
         "today": "Hari ini",
@@ -2429,7 +2142,7 @@
         "until": "Sampai {date}",
         "noRoom": "Tidak ada sewa aktif saat ini",
         "whatsapp": "WhatsApp",
-        "waGreeting": "Halo {name}, ini dari Cherry Sky Living.",
+        "waGreeting": "Halo {name}, kami dari pengelola Cherry Sky Living.\n\n",
         "profile": "Profil",
         "joined": "Bergabung {date}",
         "rolesGuide": "Siapa bisa apa",
@@ -2437,7 +2150,11 @@
           "superadmin": "Semua akses, termasuk menambah, mengubah, dan menghapus akun staf.",
           "admin": "Pekerjaan harian: properti, kamar, sewa, perpanjangan, penyewa, dan pembukuan."
         },
-        "superadminOnly": "Hanya Pemilik yang bisa mengubah akun staf."
+        "superadminOnly": "Hanya Pemilik yang bisa mengubah akun staf.",
+        "colDue": "Jatuh tempo",
+        "colUpcoming": "Belum jatuh tempo",
+        "endsOn": "Berakhir {date}",
+        "showMore": "Tampilkan lagi ({shown} dari {total})"
       },
       "ledger": {
         "addIncome": "Catat uang masuk",
@@ -2549,7 +2266,8 @@
         "countNow": "Hitung uang sekarang",
         "balanceAfter": "Sisa: {amount}",
         "periodAll": "Semua tanggal",
-        "searchPlaceholder": "Cari keterangan…"
+        "searchPlaceholder": "Cari keterangan…",
+        "countShort": "Hitung"
       },
       "activity": {
         "title": "Riwayat perubahan",
@@ -2728,7 +2446,7 @@
       "copied": "Tersalin",
       "whatsapp": "Kirim lewat WhatsApp",
       "done": "Selesai",
-      "message": "Halo {name}, akun Cherry Sky Anda sudah dibuat.\nMasuk dengan: {login}\nKata sandi: {password}\nSilakan ganti kata sandi setelah masuk."
+      "message": "Halo {name}, akun Cherry Sky Living Anda sudah dibuat.\n\nMasuk di: {url}\nNomor HP atau email: {login}\nKata sandi sementara: {password}\n\nMohon ganti kata sandi setelah masuk, dan jangan bagikan pesan ini."
     }
   },
   "tenant": {
@@ -3015,8 +2733,8 @@
       "lateBy": "Terlambat {count} hari",
       "lateFee": "Denda {amount}",
       "sendProof": "Kirim bukti bayar via WhatsApp",
-      "waProof": "Halo, saya {name} dari kamar {unit} di {property}. Berikut bukti pembayaran saya sebesar {amount}.",
-      "waHello": "Halo, saya {name} dari kamar {unit} di {property}.",
+      "waProof": "Halo Cherry Sky Living, saya {name}, penghuni kamar {unit} di {property}.\n\nSaya sudah membayar {amount} untuk tagihan jatuh tempo {date}. Bukti transfer saya kirim setelah pesan ini.\n\nMohon dicek dan dikonfirmasi.",
+      "waHello": "Halo Cherry Sky Living, saya {name}, penghuni kamar {unit} di {property}.\n\n",
       "monthlyRent": "Sewa bulanan",
       "leaseTime": "Masa tinggal",
       "daysLeft": "hari tersisa masa sewa",
@@ -3024,12 +2742,6 @@
       "ended": "Masa sewa Anda sudah berakhir",
       "viewLease": "Detail sewa",
       "contactManagement": "Chat pengelola",
-      "quick": {
-        "myLeases": "Sewa saya",
-        "renewals": "Perpanjangan",
-        "documents": "Dokumen",
-        "profile": "Profil saya"
-      },
       "history": "Riwayat sewa",
       "phase": {
         "current": "Berjalan",
@@ -3038,7 +2750,22 @@
       },
       "noLease": "Anda belum memiliki sewa",
       "noLeaseHint": "Setelah pengelola menyiapkan sewa Anda, kamar, pembayaran, dan dokumen akan muncul di sini.",
-      "nextBill": "Pembayaran berikutnya {amount}, jatuh tempo {date}."
+      "nextBill": "Pembayaran berikutnya {amount}, jatuh tempo {date}.",
+      "state": {
+        "paid": "Lunas",
+        "review": "Sedang dicek",
+        "due": "Jatuh tempo",
+        "upcoming": "{count, plural, one {Jatuh tempo besok} other {Jatuh tempo # hari lagi}}"
+      },
+      "rent": "Sewa",
+      "lateFeeLabel": "Denda",
+      "moveIn": "Masuk",
+      "moveOut": "Keluar",
+      "help": {
+        "title": "Butuh bantuan?",
+        "body": "Ada pertanyaan soal kamar, tagihan, atau perbaikan? Kirim pesan ke pengelola lewat WhatsApp."
+      },
+      "waProofNoDate": "Halo Cherry Sky Living, saya {name}, penghuni kamar {unit} di {property}.\n\nSaya sudah membayar {amount}. Bukti transfer saya kirim setelah pesan ini.\n\nMohon dicek dan dikonfirmasi."
     },
     "mobile": {
       "home": "Beranda",
@@ -3078,56 +2805,6 @@
       "reminderRejectedBody": "Pengelola minta foto ulang. Ketuk untuk melihat alasannya."
     }
   },
-  "leads": {
-    "name": "Nama Anda",
-    "namePlaceholder": "Nama lengkap",
-    "phone": "Nomor WhatsApp",
-    "phonePlaceholder": "mis. 0812 3456 7890",
-    "moreDetails": "Tambah pertanyaan atau detail (opsional)",
-    "property": "Hunian pilihan",
-    "anyProperty": "Hunian mana saja",
-    "moveIn": "Rencana tanggal masuk",
-    "moveInPlaceholder": "Pilih tanggal",
-    "budget": "Anggaran bulanan (Rp)",
-    "budgetPlaceholder": "mis. 2000000",
-    "message": "Pertanyaan Anda",
-    "messagePlaceholder": "mis. Kamar mana yang kosong bulan depan? Ada parkir?",
-    "consent": "Tombol ini membuka WhatsApp dengan pesan Anda yang sudah siap — pesan baru terkirim setelah Anda menekan kirim di WhatsApp.",
-    "privacy": "Kebijakan privasi",
-    "submit": {
-      "inquiry": "Kirim via WhatsApp",
-      "waitlist": "Daftar tunggu via WhatsApp"
-    },
-    "sending": "Mengirim…",
-    "errors": {
-      "name": "Mohon isi nama Anda.",
-      "phone": "Masukkan nomor ponsel Indonesia yang valid (mis. 0812…).",
-      "generic": "Terjadi kesalahan. Anda tetap bisa menghubungi kami via WhatsApp.",
-      "rateLimited": "Terlalu banyak percobaan. Coba lagi beberapa menit lagi, atau hubungi kami via WhatsApp."
-    },
-    "success": {
-      "title": "WhatsApp sudah terbuka, {name}!",
-      "body": "Tekan kirim di WhatsApp, kami akan membalas pada jam kunjungan ({hours}).",
-      "bodyWithTime": "Tekan kirim di WhatsApp, kami akan membalas dalam {time}.",
-      "openWhatsApp": "WhatsApp tidak terbuka? Ketuk di sini",
-      "another": "Kirim lagi"
-    },
-    "waitlist": {
-      "title": "Masuk daftar tunggu",
-      "description": "Tinggalkan nomor Anda dan kami kabari begitu {room} tersedia.",
-      "descriptionGeneric": "Tinggalkan nomor Anda dan kami kabari begitu ada kamar yang tersedia."
-    },
-    "inquiry": {
-      "title": "Tanyakan apa saja",
-      "description": "Tinggalkan nomor Anda dan kami akan membalas via WhatsApp."
-    },
-    "orWhatsApp": "Ingin chat sekarang?",
-    "perks": {
-      "free": "Survey gratis",
-      "noCommitment": "Tanpa komitmen",
-      "fastReply": "Dibalas langsung via WhatsApp"
-    }
-  },
   "location": {
     "eyebrow": "Lokasi",
     "titleLead": "Dekat dengan keseharian,",
@@ -3137,43 +2814,6 @@
     "directions": "Petunjuk arah",
     "requestVisit": "Minta kunjungan",
     "mapTitle": "Lokasi Cherry Sky Living di Medan"
-  },
-  "explore": {
-    "eyebrow": "Jelajahi lebih lanjut",
-    "facilities": {
-      "title": "Fasilitas",
-      "description": "Apa yang sudah termasuk sewa, dan apa yang tidak."
-    },
-    "location": {
-      "title": "Lokasi",
-      "description": "Alamat, petunjuk arah, dan peta."
-    },
-    "faq": {
-      "title": "FAQ",
-      "description": "Deposit, listrik, kunjungan, dan lainnya."
-    }
-  },
-  "pages": {
-    "residences": {
-      "title": "Hunian",
-      "description": "Cherry Kost dan Sky Kost di Medan: ketersediaan langsung, harga bulanan, dan tipe kamar."
-    },
-    "facilities": {
-      "title": "Fasilitas",
-      "description": "Kamar berperabot dengan Wi-Fi, AC, keamanan 24/7, dan parkir. Lihat apa saja yang termasuk sewa."
-    },
-    "location": {
-      "title": "Lokasi",
-      "description": "Lokasi Cherry Kost dan Sky Kost di Medan, lengkap dengan petunjuk arah dan jam kunjungan."
-    },
-    "faq": {
-      "title": "FAQ",
-      "description": "Jawaban seputar kunjungan, deposit, listrik, Wi-Fi, dan ketersediaan kamar."
-    },
-    "howItWorks": {
-      "title": "Cara kerjanya",
-      "description": "Dari pesan pertama hingga pindah: pilih kamar, jadwalkan kunjungan, sepakati syarat secara tertulis, dan langsung tinggal."
-    }
   },
   "trust": {
     "owner": "Dikelola langsung oleh pemilik",
@@ -3189,190 +2829,622 @@
     ]
   },
   "detail": {
-    "overview": "Ringkasan",
-    "rooms": "Kamar",
-    "facilities": "Fasilitas",
-    "location": "Lokasi",
-    "rules": "Aturan rumah",
-    "share": "Bagikan",
-    "linkCopied": "Tautan disalin",
-    "mapTitle": "Peta {name}",
-    "directions": "Petunjuk arah",
-    "call": "Telepon",
-    "depositFor": "Deposit yang dikembalikan: {amount}",
-    "replyHint": "Kami membalas via WhatsApp pada jam kunjungan ({hours}).",
-    "similarTitle": "Kamar lain",
-    "similarAccent": "yang mungkin Anda suka.",
-    "priceBreakdown": "Paket harga",
-    "perPeriod": "per {period}",
-    "bookingCardTitle": "Jadwalkan kunjungan",
-    "noCharge": "Gratis bertanya. Tidak ada biaya sampai Anda menyetujui ketentuan.",
-    "roomsOpenAt": "{available} dari {total} kamar kosong",
-    "joinWaitlist": "Masuk daftar tunggu",
-    "backToResidence": "Kembali ke {name}",
-    "photosCount": "{count} foto",
-    "sizeLabel": "Luas kamar",
-    "capacityLabel": "Kapasitas",
-    "statusLabel": "Status",
-    "minStay": "Minimal sewa",
-    "propertyLabel": "Hunian",
-    "readMore": "Baca selengkapnya",
-    "readLess": "Tampilkan lebih sedikit"
+    "mapTitle": "Peta {name}"
   },
-  "legal": {
-    "onThisPage": "Di halaman ini",
-    "backToTop": "Kembali ke atas",
-    "questions": "Ada pertanyaan tentang dokumen ini?",
-    "questionsSub": "Hubungi kami dan kami akan menjelaskan hal yang kurang jelas."
-  },
-  "landing": {
-    "meta": {
-      "title": "Kost di Medan — Cherry Kost & Sky Kost | Cherry Sky Living",
-      "description": "Dua kost terawat di Medan dengan kamar siap huni, lift, dapur bersama, dan laundry. Cek ketersediaan kamar hari ini dan tanya langsung via WhatsApp.",
-      "keywords": "kost Medan, kost eksklusif Medan, kost dekat kampus Medan, sewa kamar Medan, Cherry Kost, Sky Kost"
+  "site": {
+    "skip": "Langsung ke konten",
+    "nav": {
+      "main": "Utama",
+      "residences": "Hunian",
+      "living": "Fasilitas",
+      "about": "Tentang",
+      "faq": "FAQ",
+      "contact": "Kontak",
+      "call": "Telepon",
+      "enquire": "Tanya",
+      "enquireWhatsapp": "Tanya sekarang",
+      "menu": "Buka menu",
+      "closeMenu": "Tutup menu",
+      "login": "Masuk penghuni",
+      "home": "Beranda",
+      "gallery": "Galeri"
     },
-    "hero": {
-      "count": "{count, plural, =0 {Belum ada kamar kosong di {names}} other {# kamar tersedia di {names}}}",
-      "whatsapp": "Tanya via WhatsApp",
-      "explore": "Pilih kost Anda",
-      "statPrice": "Sewa mulai / bulan",
-      "statRooms": "Kamar tersedia",
-      "statTypes": "Tipe kamar",
-      "statHours": "Jam survei, {days}",
-      "scroll": "Gulir untuk menjelajah",
-      "slide": "Tampilkan foto {n}: {title}",
-      "searchLabel": "Cari kamar"
-    },
-    "search": {
-      "title": "Cek ketersediaan kamar",
-      "property": "Kost",
-      "all": "Semua",
-      "roomType": "Tipe kamar",
-      "any": "Semua",
+    "enquiry": {
+      "title": "Rencanakan masa tinggal Anda",
+      "subtitle": "Ceritakan sedikit, lalu kita lanjutkan di WhatsApp.",
+      "close": "Tutup",
+      "name": "Nama Anda",
+      "nameRequired": "Mohon isi nama Anda agar kami tahu dengan siapa kami berbicara.",
+      "residence": "Hunian",
+      "notSure": "Belum yakin",
+      "room": "Tipe kamar",
       "moveIn": "Bulan masuk",
-      "duration": "Durasi",
-      "months": "{count} bulan",
-      "budget": "Budget / bulan",
-      "gender": "Untuk",
-      "putra": "Putra",
-      "putri": "Putri",
-      "campur": "Campur",
-      "submit": "Cek Ketersediaan",
-      "loading": "Memuat kamar…",
-      "results": "{count, plural, =0 {Belum ada kamar yang cocok} other {# tipe kamar tersedia}}",
-      "reset": "Hapus filter",
-      "emptyTitle": "Belum ada kamar yang cocok",
-      "emptyBody": "Tinggalkan nomor WhatsApp Anda — kami kabari begitu ada kamar yang sesuai.",
-      "waitlistPrefix": "Daftar tunggu untuk:",
-      "waitlistCta": "Kabari saya saat tersedia",
-      "anyTime": "Kapan saja"
-    },
-    "choose": {
-      "eyebrow": "Pilih rumah Anda",
-      "titleLead": "Dua kost,",
-      "titleAccent": "satu standar.",
-      "photoAlt": "Tampak depan {name}",
-      "gender": {
-        "putra": "Putra",
-        "putri": "Putri",
-        "campur": "Campur"
+      "stay": "Lama tinggal",
+      "stayOption": {
+        "1": "1 bulan",
+        "3": "3 bulan",
+        "6": "6 bulan",
+        "12": "12 bulan+"
       },
-      "price": "Harga / bulan",
-      "ask": "Tanya kami",
-      "available": "Tersedia sekarang",
-      "rooms": "{count, plural, =0 {Penuh} other {# kamar}}",
-      "cta": "Masuk ke {name}",
-      "aside": "Dua bangunan, satu pemilik. Pilih salah satu untuk masuk dan melihat kamarnya."
+      "occupants": "Jumlah penghuni",
+      "notes": "Ada yang ingin ditanyakan?",
+      "preview": "Pesan Anda",
+      "continue": "Kirim pesan",
+      "justHi": "Hanya ingin menyapa? Buka WhatsApp",
+      "message": {
+        "greeting": "Halo Cherry Sky Living, saya {name}.",
+        "greetingNoName": "Halo Cherry Sky Living.",
+        "interested": "Saya tertarik dengan {what}.",
+        "roomAt": "kamar {room} di {residence}",
+        "moveIn": "Rencana masuk: {month}",
+        "stay": "Lama sewa: {months, plural, =12 {12 bulan atau lebih} other {# bulan}}",
+        "guests": "Jumlah penghuni: {count} orang",
+        "closing": "Mohon info kamar yang tersedia dan langkah selanjutnya."
+      },
+      "pickMonth": "Pilih bulan",
+      "anyStay": "Berapa lama saja"
     },
-    "journey": {
-      "label": "Perjalanan masuk ke {name}",
-      "scroll": "Gulir untuk masuk",
-      "roomEyebrow": "Kamar Anda",
-      "perMonth": "/bulan",
-      "askRoom": "Tanya kamar ini",
-      "allRooms": "Semua tipe kamar",
-      "skip": "Lewati ke daftar kamar"
+    "floating": {
+      "label": "Tanya via WhatsApp",
+      "tip": "Ada pertanyaan soal kamar? Kami balas di WhatsApp.",
+      "closeTip": "Tutup"
+    },
+    "footer": {
+      "line": "Rumah yang melampaui <em>biasa.</em>",
+      "enquire": "Tanya via WhatsApp",
+      "residences": "Hunian",
+      "explore": "Jelajahi",
+      "contact": "Kontak",
+      "hours": "{days}, {time}",
+      "follow": "Ikuti",
+      "privacy": "Privasi",
+      "terms": "Ketentuan",
+      "designedIn": "Dirancang di {city}"
+    },
+    "lightbox": {
+      "title": "Foto",
+      "counter": "{n} / {total}",
+      "close": "Tutup foto",
+      "prev": "Foto sebelumnya",
+      "next": "Foto berikutnya",
+      "show": "Tampilkan foto {n}",
+      "open": "Buka foto: {alt}",
+      "viewAll": "Lihat semua {count} foto"
+    },
+    "mobileBar": {
+      "from": "mulai",
+      "perMonth": "/ bulan",
+      "enquire": "Tanya sekarang"
+    },
+    "picker": {
+      "prevYear": "Tahun sebelumnya",
+      "nextYear": "Tahun berikutnya",
+      "clear": "Hapus bulan"
+    }
+  },
+  "homePage": {
+    "meta": {
+      "title": "Cherry Sky Living | Kamar Kost Furnished di {city}",
+      "description": "Kamar pribadi lengkap dengan perabot di dua hunian butik di {city}. Lihat kamar dan harga, lalu tanyakan apa saja lewat WhatsApp."
+    },
+    "how": {
+      "eyebrow": "Cara kerja",
+      "title": "Empat langkah menuju <em>rumah.</em>",
+      "steps": {
+        "1": {
+          "title": "Pilih hunian Anda",
+          "line": "Bandingkan kamar dan harga di sini, tanpa terburu-buru."
+        },
+        "2": {
+          "title": "Kirim pesan via WhatsApp",
+          "line": "Beri tahu tanggal Anda; kami jawab secara pribadi."
+        },
+        "3": {
+          "title": "Jadwalkan kunjungan",
+          "line": "Lihat kamarnya langsung sebelum memutuskan."
+        },
+        "4": {
+          "title": "Tanda tangan dan pindah",
+          "line": "Kami konfirmasi semuanya, lalu serahkan kuncinya."
+        }
+      },
+      "start": "Mulai sekarang"
+    },
+    "ih": {
+      "hero": {
+        "title1": "Temukan kamar Anda",
+        "title2": "di {city}",
+        "line": "Kamar pribadi lengkap dengan perabot di {count, plural, =1 {satu hunian} other {# hunian}} di {city}, dipilih untuk ketenangan, kenyamanan, dan harga yang wajar.",
+        "searchLabel": "Cari kamar",
+        "residence": "Hunian",
+        "room": "Tipe kamar",
+        "budget": "Anggaran per bulan",
+        "any": "Semua",
+        "upTo": "Maks. {price}",
+        "search": "Cari"
+      },
+      "offers": {
+        "title": "Kamar tersedia sekarang",
+        "line": "Semua tipe kamar di hunian kami, kamar kosong ditampilkan lebih dulu.",
+        "filtered": "{count, plural, =0 {Tidak ada kamar yang cocok.} other {# kamar cocok dengan pencarian Anda.}}",
+        "clear": "Tampilkan semua",
+        "none": "Belum ada yang cocok. Coba anggaran lebih tinggi atau hunian lain.",
+        "prev": "Kamar sebelumnya",
+        "next": "Kamar berikutnya",
+        "more": "Lihat semua hunian",
+        "available": "Tersedia",
+        "waitlist": "Daftar tunggu",
+        "guests": "Maks. {count}",
+        "bath": {
+          "private": "KM dalam",
+          "shared": "KM bersama"
+        },
+        "photoAlt": "{room} di {name}",
+        "viewing": "Atur kunjungan",
+        "contact": "Hubungi",
+        "viewingMessage": "Halo Cherry Sky Living, saya ingin survei kamar {room} di {name}.\n\nHari dan jam yang saya inginkan: "
+      },
+      "format": {
+        "title": "Pilih hunian Anda",
+        "line": "Setiap hunian punya karakternya sendiri. Pilih satu untuk melihat semua kamarnya, atau bandingkan keduanya.",
+        "compare": "Bandingkan keduanya"
+      },
+      "pills": {
+        "title": "Semua tipe kamar, cukup satu ketukan",
+        "line": "Jelajahi tipe kamar di hunian kami dan langsung buka yang paling cocok untuk Anda.",
+        "count": "{count} kamar"
+      },
+      "why": {
+        "title": "Mengapa penghuni memilih kami",
+        "line": "Kamar lengkap dengan perabot, harga yang jelas, dan tim yang menjawab di WhatsApp. Dari kunjungan pertama hingga pindah, semuanya mudah dan personal.",
+        "rooms": "kamar pribadi di hunian kami",
+        "residences": "hunian, dikelola langsung oleh pemilik",
+        "from": "sewa bulanan, mulai dari"
+      },
+      "places": {
+        "title": "Tempat Anda di {city}",
+        "line": "Rumah tempat kenyamanan dan ketenangan bertemu, dekat dengan semua yang ditawarkan kota.",
+        "from": "Kamar mulai {price} / bulan",
+        "details": "Lihat detail selengkapnya"
+      },
+      "steps": {
+        "title": "Cara menemukan kamar Anda",
+        "line": "Tanpa perantara, tanpa pencarian tanpa akhir. Empat langkah mudah, semuanya lewat WhatsApp."
+      }
+    }
+  },
+  "residencePage": {
+    "meta": {
+      "title": "{name}, {city} | Kamar Kost Furnished | Cherry Sky Living",
+      "description": "Kamar pribadi lengkap dengan perabot di {name}, {city}. Lihat setiap kamar, harga, dan foto, lalu tanya kami via WhatsApp."
+    },
+    "photoAlt": "{name}, foto {n}",
+    "facts": {
+      "rooms": "{count} kamar",
+      "sizes": "Kamar {range} m²",
+      "transit": "{minutes} menit ke {place}"
+    },
+    "aboutTitle": "Tentang <em>hunian</em>",
+    "readMore": "Baca selengkapnya",
+    "readLess": "Tampilkan lebih sedikit",
+    "card": {
+      "from": "mulai <strong>{price}</strong> / bulan",
+      "ask": "Tanyakan harga",
+      "available": "{count} kamar tersedia",
+      "full": "Penuh · daftar tunggu dibuka",
+      "check": "Cek ketersediaan",
+      "reply": "Kami membalas secara pribadi di WhatsApp selama jam operasional.",
+      "viewing": "Jadwalkan kunjungan",
+      "viewingMessage": "Halo Cherry Sky Living, saya ingin survei kamar di {name}.\n\nHari dan jam yang saya inginkan: "
     },
     "rooms": {
-      "titleLead": "Pilih",
-      "titleAccent": "tipe kamar.",
-      "left": "{count, plural, one {Sisa # kamar} other {Sisa # kamar}}",
-      "soon": "Segera tersedia",
-      "full": "Penuh",
-      "none": "Daftar kamar sedang diperbarui. Tanya kami via WhatsApp untuk ketersediaan terbaru.",
-      "openGallery": "Lihat foto {name}",
-      "photoAlt": "Kamar {room} di {name}",
-      "perMonth": "/bulan",
-      "ask": "Tanya harga",
-      "gender": {
-        "putra": "Putra",
-        "putri": "Putri",
-        "campur": "Campur"
+      "eyebrow": "Akomodasi",
+      "title": "Pilih <em>kamar</em> Anda.",
+      "filter": "Saring kamar",
+      "chip": {
+        "all": "Semua",
+        "private": "Kamar mandi dalam",
+        "now": "Tersedia sekarang"
       },
-      "whatsapp": "WhatsApp",
-      "survey": "Survei",
-      "waitlist": "Kabari saya",
-      "galleryAlt": "Foto {n} kamar {room}",
-      "fullDetail": "Lihat detail lengkap",
-      "aside": "Harga dan ketersediaan langsung dari sistem kami — yang Anda lihat adalah yang benar-benar ada."
+      "none": "Tidak ada kamar yang cocok dengan saringan ini.",
+      "view": "Lihat {room}",
+      "viewShort": "Lihat kamar",
+      "photoAlt": "{room} di {name}",
+      "available": "Tersedia",
+      "waitlist": "Daftar tunggu",
+      "occupants": "Maks. {count} orang",
+      "from": "mulai <strong>{price}</strong> / bulan",
+      "ask": "Hubungi",
+      "askMessage": "Halo Cherry Sky Living, saya tertarik dengan kamar {room} di {name}.\n\nApakah masih tersedia, dan kapan paling cepat saya bisa masuk?",
+      "bed": {
+        "single": "Kasur single",
+        "double": "Kasur double",
+        "queen": "Kasur queen",
+        "king": "Kasur king"
+      },
+      "bath": {
+        "private": "Kamar mandi dalam",
+        "shared": "Kamar mandi bersama"
+      }
     },
-    "facilities": {
-      "titleLead": "Fasilitas",
-      "titleAccent": "yang dipakai tiap hari.",
-      "aside": "Semua sudah termasuk di gedung, tanpa perlu keluar rumah."
-    },
-    "closing": {
-      "eyebrow": "Selamat malam dari {name}",
-      "titleLead": "Satu langit,",
-      "titleAccent": "dua pilihan pulang.",
-      "other": "Lihat juga {name}",
-      "continue": "Lokasi & perbandingan"
+    "amenities": {
+      "eyebrow": "Fasilitas",
+      "title": "Di dalam <em>hunian.</em>",
+      "all": "Tampilkan semua {count} fasilitas",
+      "less": "Tampilkan lebih sedikit"
     },
     "location": {
       "eyebrow": "Lokasi",
-      "titleLead": "Dekat dengan keseharian,",
-      "titleAccent": "mudah dijangkau.",
-      "openMaps": "Buka di Google Maps"
+      "title": "Lingkungan <em>sekitar.</em>",
+      "maps": "Buka di Google Maps",
+      "walk": "{minutes} menit jalan kaki",
+      "drive": "{minutes} menit berkendara",
+      "group": {
+        "transit": "Transportasi",
+        "offices": "Perkantoran",
+        "daily": "Kebutuhan harian",
+        "dining": "Kuliner & hiburan"
+      }
+    },
+    "terms": {
+      "eyebrow": "Perlu diketahui",
+      "title": "Peraturan & <em>ketentuan.</em>",
+      "stayTitle": "Minimal tinggal",
+      "minStay": {
+        "week": "Mulai satu minggu; sewa bulanan mengikuti bulan kalender.",
+        "month": "Mulai satu bulan; sewa mengikuti bulan kalender."
+      },
+      "payTitle": "Deposit & pembayaran",
+      "deposit": "Deposit (dikembalikan): {amount}",
+      "depositAsk": "Tanyakan soal deposit",
+      "due": "Sewa dibayar setiap tanggal {day}",
+      "lateFee": "Denda keterlambatan: {amount} per hari",
+      "rulesTitle": "Peraturan kost",
+      "pets": "Boleh membawa hewan",
+      "noPets": "Tidak boleh membawa hewan",
+      "rulesAsk": "Tanyakan peraturan kost",
+      "faq": "FAQ & peraturan lengkap"
+    },
+    "other": {
+      "eyebrow": "Juga di Cherry Sky",
+      "from": "mulai {price} / bulan",
+      "view": "Lihat hunian"
+    },
+    "cta": {
+      "title": "Lihat <em>langsung.</em>",
+      "viewing": "Jadwalkan kunjungan",
+      "question": "Ajukan pertanyaan",
+      "questionMessage": "Halo Cherry Sky Living, saya ada pertanyaan tentang {name}:\n\n"
+    }
+  },
+  "roomPage": {
+    "meta": {
+      "title": "{room} di {name} | Kamar Furnished | Cherry Sky Living",
+      "titleSize": "{room} di {name} | Kamar Furnished {size} m² | Cherry Sky Living",
+      "description": "{room} di {name}, {city}: foto, ukuran, harga, dan ketersediaan. Pesan atau jadwalkan kunjungan via WhatsApp."
+    },
+    "photoAlt": "{room} di {name}, foto {n}",
+    "bed": {
+      "single": "Kasur single",
+      "double": "Kasur double",
+      "queen": "Kasur queen",
+      "king": "Kasur king"
+    },
+    "bath": {
+      "private": "Kamar mandi dalam",
+      "shared": "Kamar mandi bersama"
+    },
+    "occupants": "Maks. {count} orang",
+    "descTitle": "Tentang <em>kamar</em>",
+    "inTitle": "Di dalam <em>kamar</em>",
+    "priceTitle": "Harga & <em>ketentuan</em>",
+    "table": {
+      "stay": "Lama tinggal",
+      "monthly": "Harga per bulan",
+      "deposit": "Deposit"
+    },
+    "stayLong": {
+      "1": "1 bulan",
+      "3": "3 bulan",
+      "6": "6 bulan",
+      "12": "12 bulan+"
+    },
+    "note": {
+      "week": "Mulai satu minggu; sewa mengikuti bulan kalender.",
+      "month": "Mulai satu bulan; sewa mengikuti bulan kalender.",
+      "due": "Sewa dibayar setiap tanggal {day}."
+    },
+    "card": {
+      "price": "<strong>{price}</strong> / bulan",
+      "ask": "Tanyakan harga",
+      "stayShort": {
+        "1": "1 bln",
+        "3": "3 bln",
+        "6": "6 bln",
+        "12": "12 bln+"
+      },
+      "availableNow": "Tersedia sekarang",
+      "fullNow": "Penuh · masuk daftar tunggu",
+      "reserve": "Pesan sekarang",
+      "waitlist": "Masuk daftar tunggu",
+      "viewing": "Jadwalkan kunjungan",
+      "flexible": "tanggal yang disepakati",
+      "reserveMessage": "Halo Cherry Sky Living, saya ingin menyewa kamar {room} di {name}.\n\nRencana masuk: {month}\nLama sewa: {months, plural, =12 {12 bulan atau lebih} other {# bulan}}\n\nApakah kamar ini tersedia untuk tanggal tersebut?",
+      "waitlistMessage": "Halo Cherry Sky Living, kamar {room} di {name} sedang penuh. Mohon kabari saya jika ada yang kosong.\n\nRencana masuk: ",
+      "viewingMessage": "Halo Cherry Sky Living, saya ingin survei kamar {room} di {name}.\n\nHari dan jam yang saya inginkan: ",
+      "smallPrint": "Tidak ada pembayaran online. Tim kami mengonfirmasi semuanya dengan Anda via WhatsApp."
+    },
+    "other": {
+      "eyebrow": "Kamar lainnya",
+      "title": "Kamar lain di <em>{name}</em>",
+      "from": "mulai {price} / bulan"
+    },
+    "cta": {
+      "title": "Belum <em>pas?</em>",
+      "back": "Semua kamar"
+    }
+  },
+  "residencesPage": {
+    "meta": {
+      "title": "Hunian Kami | Cherry Sky Living {city}",
+      "description": "Bandingkan hunian kami di {city}: lokasi, kamar, harga, dan fasilitas, berdampingan."
+    },
+    "eyebrow": "Hunian kami",
+    "title": "{count, plural, =1 {Satu hunian,} =2 {Dua hunian,} other {# hunian,}} <em>satu</em> standar hidup.",
+    "featuresLabel": "Hunian",
+    "photoAlt": "{name}, foto {n}",
+    "showPhoto": "Tampilkan foto {n}",
+    "feature": {
+      "from": "mulai {price} / bln",
+      "available": "{count} kamar tersedia",
+      "full": "Penuh",
+      "explore": "Lihat hunian",
+      "ask": "Ajukan pertanyaan",
+      "askMessage": "Halo Cherry Sky Living, saya tertarik dengan {name}.\n\nKamar apa saja yang masih tersedia, dan berapa harganya?"
     },
     "compare": {
-      "eyebrow": "Bandingkan",
-      "titleLead": "Cherry atau Sky?",
-      "titleAccent": "Lihat bedanya.",
-      "price": "Harga per bulan",
+      "eyebrow": "Berdampingan",
+      "title": "Bandingkan <em>sekilas.</em>",
+      "toggle": "Pilih hunian",
+      "feature": "Fitur",
+      "yes": "Ya",
+      "no": "Tidak",
+      "area": "Lokasi",
       "roomTypes": "Tipe kamar",
-      "available": "Tersedia sekarang",
-      "deposit": "Deposit",
-      "askUs": "Tanya kami",
-      "facilities": "Fasilitas",
-      "gender": "Untuk",
-      "rules": "Aturan",
-      "nearby": "Terdekat",
-      "aside": "Belum yakin? Bandingkan keduanya berdampingan."
+      "priceFrom": "Harga mulai",
+      "perMonth": "{price} / bulan",
+      "sizes": "Ukuran kamar",
+      "bathroom": "Kamar mandi dalam",
+      "bathSome": "Sebagian kamar",
+      "bathPrivate": "Semua kamar",
+      "bathShared": "Bersama",
+      "kitchen": "Akses dapur",
+      "parking": "Parkir",
+      "parkingOption": {
+        "car": "Mobil",
+        "motorbike": "Motor",
+        "both": "Mobil & motor",
+        "none": "Tidak ada"
+      },
+      "housekeeping": "Kebersihan kamar",
+      "pets": "Hewan peliharaan",
+      "transit": "Transportasi terdekat",
+      "walk": "{minutes} menit jalan kaki",
+      "drive": "{minutes} menit berkendara",
+      "minStay": "Minimal tinggal",
+      "min": {
+        "week": "1 minggu",
+        "month": "1 bulan"
+      },
+      "unsure": "Masih ragu? Kami bantu pilihkan yang paling cocok.",
+      "help": "Bantu saya memilih",
+      "unsureMessage": "Halo Cherry Sky Living, saya masih menimbang antara {a} dan {b}. Bisa bantu saya memilih?\n\nYang paling penting bagi saya: "
     },
-    "testimonials": {
-      "eyebrow": "Kata penghuni",
-      "titleLead": "Mereka sudah",
-      "titleAccent": "merasa di rumah.",
-      "google": "{rating} di Google ({count} ulasan)"
+    "persona": {
+      "eyebrow": "Mana yang cocok untuk Anda",
+      "title": "Dibuat untuk cara Anda <em>hidup.</em>",
+      "choose": "Pilih {name} jika Anda mengutamakan…"
     },
-    "final": {
-      "eyebrow": "Siap melihat kamar?",
-      "titleLead": "Tanya dulu,",
-      "titleAccent": "lihat langsung, baru putuskan.",
-      "body": "Survei {days}, {time}. Pilih waktu dan kami tunggu di lokasi.",
-      "whatsapp": "Chat via WhatsApp",
-      "survey": "Jadwalkan Survei"
+    "map": {
+      "eyebrow": "Lokasi",
+      "title": "Temukan kami di <em>kota.</em>",
+      "directions": "Petunjuk arah"
     },
-    "sticky": {
-      "check": "Cek Ketersediaan"
-    },
-    "dock": {
-      "label": "Navigasi halaman",
-      "choose": "Pilih kost",
-      "rooms": "Kamar",
-      "facilities": "Fasilitas",
-      "location": "Lokasi",
-      "faq": "FAQ"
+    "cta": {
+      "eyebrow": "Babak baru Anda",
+      "title": "Temukan kamar Anda di <em>Cherry Sky.</em>",
+      "button": "Tanya sekarang"
     }
+  },
+  "livingPage": {
+    "meta": {
+      "title": "Tinggal di Cherry Sky | Cherry Sky Living",
+      "description": "Ruang, fasilitas, dan kenyamanan sehari-hari di hunian kami."
+    },
+    "hero": {
+      "eyebrow": "Pengalaman Cherry Sky",
+      "title": "Kenyamanan hotel. <em>Rumah</em> di hati."
+    },
+    "philosophy": {
+      "label": "Filosofi kami",
+      "text": "Kami mengurus detailnya agar hari-hari Anda terasa lebih ringan."
+    },
+    "spaces": {
+      "eyebrow": "Ruang bersama",
+      "title": "Ruang untuk <em>bernapas.</em>",
+      "alt": "{name}, foto {n}"
+    },
+    "matrix": {
+      "eyebrow": "Fasilitas",
+      "title": "Semuanya, <em>berdampingan.</em>",
+      "toggle": "Pilih hunian",
+      "amenity": "Fasilitas",
+      "yes": "Tersedia",
+      "no": "Tidak tersedia"
+    },
+    "who": {
+      "eyebrow": "Siapa yang tinggal di sini",
+      "title": "Para <em>penghuni</em> kami."
+    },
+    "cta": {
+      "eyebrow": "Babak baru Anda",
+      "title": "Siap tinggal ala <em>Cherry Sky?</em>",
+      "button": "Tanya sekarang",
+      "message": "Halo Cherry Sky Living, saya tertarik tinggal di Cherry Sky.\n\nKamar apa saja yang tersedia saat ini?"
+    }
+  },
+  "galleryPage": {
+    "meta": {
+      "title": "Galeri | Cherry Sky Living",
+      "description": "Semua foto hunian dan kamar kami di satu tempat."
+    },
+    "eyebrow": "Galeri",
+    "title": "Lihat lebih <em>dekat.</em>",
+    "residence": "Hunian",
+    "space": "Ruang",
+    "all": "Semua",
+    "grid": "Foto",
+    "spaces": {
+      "all": "Semua",
+      "rooms": "Kamar",
+      "building": "Gedung"
+    },
+    "altBuilding": "{name}, foto {n}",
+    "altRoom": "{room} di {name}, foto {n}",
+    "empty": "Belum ada foto di sini.",
+    "more": "Muat lebih banyak ({count})",
+    "viewRoom": "Lihat kamar ini",
+    "ask": "Tanya tentang ini",
+    "askMessage": "Halo Cherry Sky Living, saya melihat foto {what} di {name} pada website Anda.\n\nBoleh minta info lebih lanjut?",
+    "cta": {
+      "eyebrow": "Jadwalkan kunjungan",
+      "title": "Sudah <em>jatuh hati?</em>",
+      "button": "Jadwalkan kunjungan"
+    }
+  },
+  "aboutPage": {
+    "meta": {
+      "title": "Kisah Kami | Cherry Sky Living",
+      "description": "Siapa yang mengelola Cherry Sky, mengapa kami ada, dan standar yang bisa Anda harapkan."
+    },
+    "hero": {
+      "eyebrow": "Kisah kami",
+      "title": "Tempat kota menjadi <em>lebih tenang.</em>"
+    },
+    "origin": {
+      "title": "Mengapa kami memulai <em>Cherry Sky</em>",
+      "photoAlt": "Salah satu hunian kami"
+    },
+    "name": {
+      "label": "Nama kami",
+      "quote": "Cherry Sky adalah saat senja ketika hari mulai melepas lelahnya. Kami ingin rumah yang terasa seperti itu."
+    },
+    "values": {
+      "title": "Janji <em>kami.</em>"
+    },
+    "numbers": {
+      "residences": "hunian",
+      "rooms": "kamar pribadi"
+    },
+    "cta": {
+      "eyebrow": "Kunjungi kami",
+      "title": "Mari <em>bertemu.</em>",
+      "button": "Jadwalkan kunjungan"
+    }
+  },
+  "faqPage": {
+    "meta": {
+      "title": "FAQ & Peraturan | Cherry Sky Living",
+      "description": "Jawaban seputar kunjungan, deposit, listrik, Wi-Fi, parkir, dan peraturan kost."
+    },
+    "eyebrow": "Perlu diketahui",
+    "title": "Pertanyaan, <em>terjawab.</em>",
+    "search": "Cari pertanyaan…",
+    "categories": "Kategori pertanyaan",
+    "cat": {
+      "booking": "Pemesanan & kunjungan",
+      "pricing": "Harga & pembayaran",
+      "living": "Tinggal & layanan",
+      "rules": "Peraturan kost",
+      "moving": "Masuk & keluar"
+    },
+    "noResults": "Tidak ada hasil. Tanyakan saja via WhatsApp.",
+    "askWhatsApp": "Tanya kami",
+    "askMessage": "Halo Cherry Sky Living, saya ingin bertanya tentang: {q}\n\n",
+    "stillUnsure": "Masih ragu? Tanya kami",
+    "rules": {
+      "eyebrow": "Peraturan kost",
+      "title": "Hidup <em>bersama.</em>",
+      "pets": "Boleh membawa hewan",
+      "noPets": "Tidak boleh membawa hewan"
+    },
+    "still": {
+      "title": "Tidak menemukan <em>jawaban?</em>",
+      "message": "Halo Cherry Sky Living, saya punya pertanyaan yang belum ada di FAQ:\n\n"
+    },
+    "hours": "Kami ada di WhatsApp {days}, {time}."
+  },
+  "contactPage": {
+    "meta": {
+      "title": "Kontak | Cherry Sky Living",
+      "description": "Kirim pesan via WhatsApp, lihat jam operasional, dan rencanakan kunjungan ke hunian kami."
+    },
+    "hero": {
+      "title": "Mari temukan <em>kamar</em> Anda.",
+      "line": "Kirim pesan via WhatsApp dan kami akan membalas secara pribadi."
+    },
+    "form": {
+      "title": "Rencanakan masa tinggal Anda",
+      "subtitle": "Ceritakan sedikit, lalu kita lanjutkan di WhatsApp."
+    },
+    "quick": {
+      "label": "Atau langsung tanya",
+      "availability": "Cek ketersediaan",
+      "viewing": "Jadwalkan kunjungan",
+      "pricing": "Tanya harga",
+      "availabilityMessage": "Halo Cherry Sky Living, saya sedang mencari kamar.\n\nKamar apa saja yang tersedia saat ini, dan berapa harganya?",
+      "viewingMessage": "Halo Cherry Sky Living, saya ingin survei kamar.\n\nHunian mana yang bisa dikunjungi, dan kapan jadwal yang tersedia?",
+      "pricingMessage": "Halo Cherry Sky Living, boleh minta daftar harga kamar di setiap hunian?"
+    },
+    "hiMessage": "Halo Cherry Sky Living, ",
+    "copied": "Nomor disalin",
+    "copyFailed": "Gagal menyalin, silakan pilih nomornya",
+    "details": {
+      "title": "Detail kontak",
+      "tap": "Ketuk untuk chat",
+      "copy": "Salin nomor",
+      "call": "Telepon",
+      "qr": "Kode QR untuk membuka chat WhatsApp kami",
+      "scan": "Pindai untuk chat dari ponsel",
+      "hours": "Jam operasional",
+      "byAppointment": "Kunjungan dengan janji temu"
+    },
+    "visit": {
+      "eyebrow": "Kunjungi kami",
+      "title": "Datang dan <em>lihat.</em>",
+      "walk": "{minutes} menit jalan kaki",
+      "drive": "{minutes} menit berkendara",
+      "parking": {
+        "car": "Parkir mobil",
+        "motorbike": "Parkir motor",
+        "both": "Parkir mobil & motor",
+        "none": "Tidak ada parkir"
+      },
+      "directions": "Petunjuk arah",
+      "viewing": "Jadwalkan kunjungan",
+      "viewingMessage": "Halo Cherry Sky Living, saya ingin survei kamar di {name}.\n\nHari dan jam yang saya inginkan: "
+    }
+  },
+  "legalPage": {
+    "home": "Beranda",
+    "contents": "Daftar isi"
+  },
+  "notFoundPage": {
+    "title": "Kamar ini <em>belum</em> ada.",
+    "line": "Mari kembali ke tempat yang nyaman.",
+    "home": "Kembali ke beranda",
+    "residences": "Lihat hunian",
+    "whatsapp": "Atau tanya kami via WhatsApp",
+    "message": "Halo Cherry Sky Living, saya tidak menemukan halaman {path} di website Anda.\n\nYang saya cari: "
   }
 }

@@ -1,5 +1,10 @@
 import type { Metadata } from "next";
-import { Instrument_Serif, Plus_Jakarta_Sans } from "next/font/google";
+import {
+  Cormorant_Garamond,
+  Inter_Tight,
+  Manrope,
+  Outfit,
+} from "next/font/google";
 import { notFound } from "next/navigation";
 import { NextIntlClientProvider } from "next-intl";
 import { getMessages } from "next-intl/server";
@@ -9,32 +14,41 @@ import "../globals.css";
 import "flag-icons/css/flag-icons.min.css";
 import "react-day-picker/style.css";
 
-const plusJakarta = Plus_Jakarta_Sans({
-  variable: "--font-plus-jakarta",
+/** Redesign system (redesign/01): display serif + UI sans. */
+const cormorant = Cormorant_Garamond({
+  variable: "--font-cormorant",
   subsets: ["latin"],
-  display: "swap",
-});
-
-/** Display serif — used only for italic headline accents. */
-const instrumentSerif = Instrument_Serif({
-  variable: "--font-instrument-serif",
-  subsets: ["latin"],
-  weight: "400",
+  weight: ["500", "600"],
   style: ["normal", "italic"],
   display: "swap",
 });
 
+const manrope = Manrope({
+  variable: "--font-manrope",
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  display: "swap",
+});
+
+/** Home page look (Behance "Inhouse" reference): geometric display + UI sans. */
+const outfit = Outfit({
+  variable: "--font-outfit",
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  display: "swap",
+});
+
+const interTight = Inter_Tight({
+  variable: "--font-inter-tight",
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  display: "swap",
+});
+
 export const metadata: Metadata = {
-  title: "Cherry Sky Living - Temukan Kost Impian Anda",
+  title: "Cherry Sky Living",
   description:
-    "Kost nyaman dengan fasilitas lengkap di Medan. SKYKOST dan CHERRY KOST menawarkan kamar dengan AC, Wi-Fi cepat, dan fasilitas premium.",
-  keywords: [
-    "kost",
-    "kost medan",
-    "kost murah",
-    "kost dekat kampus",
-    "sewa kamar medan",
-  ],
+    "Furnished private rooms at two boutique residences in Medan. Kamar pribadi lengkap dengan perabot di Medan.",
   icons: {
     icon: [
       { url: "/favicon.svg", type: "image/svg+xml" },
@@ -69,7 +83,7 @@ export default async function LocaleLayout({
         />
       </head>
       <body
-        className={`${plusJakarta.variable} ${instrumentSerif.variable} antialiased font-sans`}
+        className={`${cormorant.variable} ${manrope.variable} ${outfit.variable} ${interTight.variable} antialiased font-sans`}
       >
         <NextIntlClientProvider locale={locale} messages={messages}>
           <AppProviders>{children}</AppProviders>

@@ -48,7 +48,8 @@ const unitStyles: Record<UnitStatus, { pill: string; dot: string }> = {
     pill: "bg-success-soft text-success ring-success/20",
     dot: "bg-success",
   },
-  occupied: { pill: "bg-ink text-white ring-ink", dot: "bg-brand-bright" },
+  // Occupied is the normal state; keep it quiet so Vacant stands out.
+  occupied: { pill: "bg-hover text-fg-2 ring-line", dot: "bg-fg-faint" },
 };
 
 const leaseStyles: Record<LeaseStatus, { pill: string; dot: string }> = {

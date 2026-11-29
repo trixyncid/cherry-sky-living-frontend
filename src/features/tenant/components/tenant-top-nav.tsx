@@ -2,7 +2,7 @@
 
 import { useTranslations } from "next-intl";
 import { useState } from "react";
-import { BrandMark } from "@/components/shared/BrandMark";
+import { LogoPill } from "@/components/home/HomeChrome";
 import { Icon } from "@/components/shared/Icon";
 import { LanguageSwitcher } from "@/components/shared/LanguageSwitcher";
 import { ProfileAvatarPlaceholder } from "@/components/shared/profile-avatar-placeholder";
@@ -12,6 +12,7 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover";
+import { useIsClient } from "@/features/admin/overview/use-is-client";
 import { useTenantShell } from "@/features/tenant/components/tenant-shell-context";
 import { tenantNavItems } from "@/features/tenant/constants/nav-items";
 import { Link, usePathname, useRouter } from "@/i18n/routing";
@@ -30,9 +31,6 @@ function activeHref(pathname: string): string {
   return match?.href ?? "/tenant";
 }
 
-const pill =
-  "inline-flex h-10 shrink-0 items-center gap-2 rounded-lg pl-3 pr-3.5 text-sm font-medium transition-colors";
-
 /**
  * Tenant top bar — same language as the admin portal: brand, pill tabs,
  * language + account. On phones the tabs drop into a swipeable row under
@@ -45,6 +43,7 @@ export function TenantTopNav() {
   const router = useRouter();
   const { user } = useTenantShell();
   const current = activeHref(pathname);
+  const isClient = useIsClient();
   const [accountOpen, setAccountOpen] = useState(false);
   const [signOutOpen, setSignOutOpen] = useState(false);
   const [signingOut, setSigningOut] = useState(false);
@@ -69,103 +68,98 @@ export function TenantTopNav() {
         href={item.href}
         aria-current={active ? "page" : undefined}
         className={cn(
-          pill,
-          // Same treatment as the admin sidebar items.
-          active
-            ? "bg-brand text-white"
-            : "text-white/65 hover:bg-white/[0.06] hover:text-white",
+          "rounded-full px-4 py-1.5 font-ih-sans text-[14px] transition-colors",
+          active ? "bg-ds-ink text-white" : "text-ds-ink hover:bg-white",
         )}
       >
-        <Icon name={item.icon} size={18} />
         {t(item.labelKey)}
       </Link>
     );
   });
 
+  const accountButton = (
+    <button
+      type="button"
+      aria-label={user.name}
+      className="flex h-[44px] items-center gap-2.5 rounded-full border border-ih-line bg-white p-1 text-left transition-colors hover:bg-ih-gray lg:pr-4"
+    >
+      <ProfileAvatarPlaceholder
+        className="size-9 rounded-full"
+        iconSize={20}
+        label={user.name}
+      />
+      <span className="hidden max-w-40 truncate font-ih-sans text-[14px] font-medium lg:block">
+        {user.name}
+      </span>
+    </button>
+  );
+
+  // Same bar as the public site header (HomeHeader): logo pill, grey
+  // pill-track tabs, then language + account as 44px pills.
   return (
-    <header className="shrink-0 border-b border-white/[0.07] bg-ink text-white">
-      <div className="mx-auto flex h-16 w-full max-w-[1200px] items-center gap-3 px-4 sm:px-6 lg:px-8">
+    <header className="shrink-0 border-b border-ih-line bg-white text-ds-ink">
+      <div className="mx-auto flex h-[72px] w-full max-w-[1200px] items-center gap-3 px-4 sm:px-6 lg:px-8">
         <Link
           href="/tenant"
+          aria-label={tc("brand.name")}
           className="flex min-w-0 shrink-0 items-center gap-3"
         >
-          <span className="flex size-9 items-center justify-center rounded-lg bg-white">
-            <BrandMark tone="onLight" className="size-6" />
-          </span>
-          <span className="hidden min-w-0 sm:block">
-            <span className="block truncate text-[15px] font-semibold tracking-tight">
-              {tc("brand.name")}
-            </span>
-            <span className="block text-xs font-medium uppercase tracking-[0.12em] text-brand-bright">
-              {t("portalName")}
-            </span>
+          <LogoPill />
+          <span className="hidden font-ih-sans text-[13px] text-ih-muted sm:block">
+            {t("portalName")}
           </span>
         </Link>
 
         <nav
           aria-label={t("nav.group")}
-          className="mx-auto hidden items-center gap-2 lg:flex"
+          className="mx-auto hidden items-center gap-1 rounded-full bg-ih-gray p-1 lg:flex"
         >
           {tabs}
         </nav>
 
         <div className="ml-auto flex shrink-0 items-center gap-2">
-          <LanguageSwitcher variant="navbar" />
-          <Popover open={accountOpen} onOpenChange={setAccountOpen}>
-            <PopoverTrigger asChild>
-              <button
-                type="button"
-                aria-label={user.name}
-                className="flex items-center gap-2.5 rounded-full text-left transition-opacity hover:opacity-90"
+          <LanguageSwitcher variant="pill" isSolid />
+          {/* Radix ids come from tree position; render the popover only on
+              the client so they can't mismatch on hydration. */}
+          {!isClient ? (
+            accountButton
+          ) : (
+            <Popover open={accountOpen} onOpenChange={setAccountOpen}>
+              <PopoverTrigger asChild>{accountButton}</PopoverTrigger>
+              <PopoverContent
+                align="end"
+                className="w-64 rounded-[20px] border border-ih-line bg-white p-2 font-ih-sans"
               >
-                <ProfileAvatarPlaceholder
-                  className="size-9 rounded-full ring-2 ring-white/15"
-                  iconSize={20}
-                  label={user.name}
-                />
-                <span className="hidden max-w-40 lg:block">
-                  <span className="block truncate text-sm font-medium">
+                <div className="px-3 py-2">
+                  <p className="truncate text-[15px] font-semibold text-fg">
                     {user.name}
-                  </span>
-                  <span className="block text-xs text-white/60">
-                    {t("header.roleTenant")}
-                  </span>
-                </span>
-              </button>
-            </PopoverTrigger>
-            <PopoverContent
-              align="end"
-              className="w-64 rounded-2xl border border-line bg-white p-2"
-            >
-              <div className="px-3 py-2">
-                <p className="truncate text-[15px] font-semibold text-fg">
-                  {user.name}
-                </p>
-                <p className="truncate text-sm text-fg-muted">
-                  {contactSummary(user)}
-                </p>
-              </div>
-              <Link
-                href="/tenant/profile"
-                onClick={() => setAccountOpen(false)}
-                className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-[15px] text-fg hover:bg-hover"
-              >
-                <Icon name="person" size={18} />
-                {t("nav.profile")}
-              </Link>
-              <button
-                type="button"
-                onClick={() => {
-                  setAccountOpen(false);
-                  setSignOutOpen(true);
-                }}
-                className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-[15px] text-danger hover:bg-danger-soft"
-              >
-                <Icon name="logout" size={18} />
-                {t("nav.signOut")}
-              </button>
-            </PopoverContent>
-          </Popover>
+                  </p>
+                  <p className="truncate text-sm text-fg-muted">
+                    {contactSummary(user)}
+                  </p>
+                </div>
+                <Link
+                  href="/tenant/profile"
+                  onClick={() => setAccountOpen(false)}
+                  className="flex items-center gap-3 rounded-full px-3 py-2.5 text-[14px] text-fg hover:bg-ih-gray"
+                >
+                  <Icon name="person" size={18} />
+                  {t("nav.profile")}
+                </Link>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setAccountOpen(false);
+                    setSignOutOpen(true);
+                  }}
+                  className="flex w-full items-center gap-3 rounded-full px-3 py-2.5 text-[14px] text-danger hover:bg-danger-soft"
+                >
+                  <Icon name="logout" size={18} />
+                  {t("nav.signOut")}
+                </button>
+              </PopoverContent>
+            </Popover>
+          )}
         </div>
       </div>
 

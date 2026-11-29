@@ -4,12 +4,13 @@ import { useForm } from "@tanstack/react-form";
 import { useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
+import { Button } from "@/components/ds/Button";
+import { SEGMENT_TRACK, segmentClass } from "@/components/ds/Fields";
 import { CountryPhoneInput } from "@/components/shared/country-phone-input";
 import { Icon } from "@/components/shared/Icon";
 import {
   AdminLoginShell,
   LoginField,
-  LoginSubmit,
   PasswordToggle,
 } from "@/features/admin/login/admin-login-shell";
 import {
@@ -33,6 +34,7 @@ import { signOutClient } from "@/lib/auth/sign-out-client";
 import { toast } from "@/lib/toast";
 import { cn } from "@/lib/utils";
 
+// Site pill input (redesign/26): 44px, fully rounded.
 function showLoginError(
   t: ReturnType<typeof useTranslations<"tenant.login">>,
   key: LoginErrorKey,
@@ -169,13 +171,12 @@ export function TenantLoginForm() {
                       <div>
                         <label
                           htmlFor="tenant-phone"
-                          className="mb-2 block text-sm font-medium text-fg"
+                          className="mb-2 block font-ih-sans text-[13px] font-medium text-fg"
                         >
                           {t("phoneLabel")}
                         </label>
                         <CountryPhoneInput
                           id="tenant-phone"
-                          size="lg"
                           autoComplete="tel"
                           required
                           value={field.state.value}
@@ -249,12 +250,14 @@ export function TenantLoginForm() {
                   {t(`errors.${errorKey}.description`)}
                 </p>
               ) : null}
-              <LoginSubmit
-                pending={!!isSubmitting}
-                disabled={!canSubmit}
-                label={t("submit")}
-                pendingLabel={t("submitting")}
-              />
+              <Button
+                type="submit"
+                full
+                disabled={!canSubmit || !!isSubmitting}
+                className="mt-2"
+              >
+                {isSubmitting ? t("submitting") : t("submit")}
+              </Button>
             </div>
           )}
         </form.Subscribe>
@@ -282,7 +285,7 @@ function MethodSwitch({
     { value: "email", label: emailLabel, icon: "mail" },
   ];
   return (
-    <fieldset className="grid grid-cols-2 gap-1 rounded-2xl bg-subtle p-1">
+    <fieldset className={cn(SEGMENT_TRACK, "grid-cols-2")}>
       <legend className="sr-only">{label}</legend>
       {options.map((o) => {
         const selected = value === o.value;
@@ -290,11 +293,8 @@ function MethodSwitch({
           <label
             key={o.value}
             className={cn(
-              "flex h-10 cursor-pointer items-center justify-center gap-1.5 rounded-xl text-sm font-medium transition-colors",
-              "has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-brand/30",
-              selected
-                ? "bg-white text-fg shadow-[0_1px_3px_rgb(22_16_38/0.08)]"
-                : "text-fg-muted hover:text-fg",
+              segmentClass(selected),
+              "flex cursor-pointer items-center justify-center gap-1.5 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-ds-ink/20",
             )}
           >
             <input
@@ -305,7 +305,7 @@ function MethodSwitch({
               onChange={() => onChange(o.value)}
               className="sr-only"
             />
-            <Icon name={o.icon} size={18} />
+            <Icon name={o.icon} size={18} weight={300} />
             {o.label}
           </label>
         );

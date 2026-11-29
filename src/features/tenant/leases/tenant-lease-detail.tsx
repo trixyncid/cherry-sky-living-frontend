@@ -1,6 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
+import { buttonClass } from "@/components/ds/Button";
 import { Icon } from "@/components/shared/Icon";
 import { AdminAlert } from "@/features/admin/components/admin-alert";
 import {
@@ -42,9 +43,9 @@ export function TenantLeaseDetail({ id }: { id: string }) {
       <div className="space-y-4">
         <Link
           href="/tenant/leases"
-          className="glass-control inline-flex h-10 items-center gap-1.5 rounded-md px-4 text-sm font-medium text-brand transition-colors hover:bg-white"
+          className={buttonClass({ variant: "secondary" })}
         >
-          <Icon name="arrow_back" size={18} />
+          <Icon name="arrow_back" size={18} weight={300} />
           {t("backToList")}
         </Link>
         <AdminAlert message={getErrorMessage(error, t("loadFailed"))} />

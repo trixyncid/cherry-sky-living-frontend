@@ -21,12 +21,16 @@ interface AdminPageHeaderProps {
   };
   secondaryAction?: {
     label: string;
-    onClick: () => void;
+    onClick?: () => void;
+    href?: string;
     icon?: string;
     disabled?: boolean;
   };
   className?: string;
 }
+
+const secondaryClassName =
+  "flex h-10 flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-md border border-line-strong bg-panel px-5 text-sm font-medium text-fg transition-colors hover:border-fg hover:bg-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand disabled:opacity-50 sm:flex-none";
 
 export function AdminPageHeader({
   title,
@@ -50,7 +54,7 @@ export function AdminPageHeader({
       : undefined);
 
   const primaryClassName =
-    "admin-btn-primary flex h-10 flex-1 items-center justify-center gap-2 rounded-md px-5 text-sm font-medium transition-colors disabled:opacity-50 sm:flex-none";
+    "admin-btn-primary flex h-10 flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-md px-5 text-sm font-medium transition-colors disabled:opacity-50 sm:flex-none";
 
   return (
     <div
@@ -73,20 +77,28 @@ export function AdminPageHeader({
       </div>
 
       {(resolvedPrimary || secondaryAction) && (
-        <div className="flex w-full gap-3 sm:w-auto">
-          {secondaryAction && (
-            <button
-              type="button"
-              onClick={secondaryAction.onClick}
-              disabled={secondaryAction.disabled}
-              className="flex h-10 flex-1 items-center justify-center gap-2 rounded-md border border-line-strong bg-panel px-5 text-sm font-medium text-fg transition-colors hover:border-fg hover:bg-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand disabled:opacity-50 sm:flex-none"
-            >
-              {secondaryAction.icon && (
-                <Icon name={secondaryAction.icon} size={18} />
-              )}
-              {secondaryAction.label}
-            </button>
-          )}
+        <div className="flex w-full flex-wrap gap-3 sm:w-auto">
+          {secondaryAction &&
+            (secondaryAction.href ? (
+              <Link href={secondaryAction.href} className={secondaryClassName}>
+                {secondaryAction.icon && (
+                  <Icon name={secondaryAction.icon} size={18} />
+                )}
+                {secondaryAction.label}
+              </Link>
+            ) : (
+              <button
+                type="button"
+                onClick={secondaryAction.onClick}
+                disabled={secondaryAction.disabled}
+                className={secondaryClassName}
+              >
+                {secondaryAction.icon && (
+                  <Icon name={secondaryAction.icon} size={18} />
+                )}
+                {secondaryAction.label}
+              </button>
+            ))}
           {resolvedPrimary &&
             (resolvedPrimary.href ? (
               <Link

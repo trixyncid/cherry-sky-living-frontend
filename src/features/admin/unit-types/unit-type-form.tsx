@@ -16,9 +16,14 @@ import {
   AdminFormActions,
   AdminFormError,
   AdminFormSection,
+  AdminLockedValue,
 } from "@/features/admin/components/admin-form-layout";
 import { AdminImageGallery } from "@/features/admin/components/admin-image-gallery";
 import { useAdminShell } from "@/features/admin/components/admin-shell-context";
+import {
+  BilingualList,
+  cleanList,
+} from "@/features/admin/components/bilingual-list";
 import { UnitTypePreview } from "@/features/admin/components/form-previews";
 import { adminPageIcons } from "@/features/admin/constants/nav-items";
 import {
@@ -52,6 +57,7 @@ import {
   uploadUnitTypeImage,
 } from "@/lib/api/admin/attachments";
 import { adminKeys } from "@/lib/query/keys";
+import type { BedType, LocalizedText } from "@/lib/types/admin";
 import { cn } from "@/lib/utils";
 
 const BASE = "/admin/unit-types";
@@ -64,6 +70,45 @@ type FormState = {
   monthlyPrice: string;
   dailyPrice: string;
 };
+
+/** Website details of the room type (redesign/12), edited as one block. */
+type WebState = {
+  descriptionEn: string;
+  taglineId: string;
+  taglineEn: string;
+  bedType: BedType | "";
+  bathroom: "private" | "shared" | "";
+  features: LocalizedText[];
+};
+
+function webOf(u?: {
+  descriptionEn?: string | null;
+  taglineId?: string | null;
+  taglineEn?: string | null;
+  bedType?: BedType | null;
+  bathroom?: "private" | "shared" | null;
+  features?: LocalizedText[];
+}): WebState {
+  return {
+    descriptionEn: u?.descriptionEn ?? "",
+    taglineId: u?.taglineId ?? "",
+    taglineEn: u?.taglineEn ?? "",
+    bedType: u?.bedType ?? "",
+    bathroom: u?.bathroom ?? "",
+    features: u?.features ?? [],
+  };
+}
+
+function webPayload(w: WebState) {
+  return {
+    descriptionEn: w.descriptionEn.trim() || null,
+    taglineId: w.taglineId.trim() || null,
+    taglineEn: w.taglineEn.trim() || null,
+    bedType: w.bedType || null,
+    bathroom: w.bathroom || null,
+    features: cleanList(w.features),
+  };
+}
 
 const emptyForm: FormState = {
   name: "",
@@ -113,6 +158,7 @@ export function UnitTypeForm({ id }: { id?: string }) {
   const mutations = useUnitTypeMutations();
   const priceMutations = useUnitPricingMutations();
   const [form, setForm] = useState<FormState>(emptyForm);
+  const [web, setWeb] = useState<WebState>(webOf());
   const [formError, setFormError] = useState<string | null>(null);
   const createPrefillDone = useRef(false);
 
@@ -149,6 +195,7 @@ export function UnitTypeForm({ id }: { id?: string }) {
         size: unitType.size != null ? String(unitType.size) : "",
         ...savedPrices(unitType as UnitTypeWithInventory),
       });
+      setWeb(webOf(unitType));
       writeStoredPropertyId(unitType.propertyId);
     }
   }, [unitType]);
@@ -175,6 +222,8 @@ export function UnitTypeForm({ id }: { id?: string }) {
     form.name !== unitType.name ||
     form.description !== (unitType.description ?? "") ||
     form.size !== (unitType.size != null ? String(unitType.size) : "") ||
+    JSON.stringify(webPayload(web)) !==
+      JSON.stringify(webPayload(webOf(unitType))) ||
     pricesChanged;
 
   async function handleSubmit(e: React.FormEvent) {
@@ -207,6 +256,7 @@ export function UnitTypeForm({ id }: { id?: string }) {
           name: form.name,
           description: form.description,
           size,
+          ...webPayload(web),
         });
         if (pricesChanged) {
           await priceMutations.upsertPackages.mutateAsync({
@@ -231,6 +281,7 @@ export function UnitTypeForm({ id }: { id?: string }) {
           propertyId: form.propertyId,
           description: form.description.trim(),
           size,
+          ...webPayload(web),
         });
         await priceMutations.upsertPackages.mutateAsync({
           unitTypeId: created.id,
@@ -299,24 +350,34 @@ export function UnitTypeForm({ id }: { id?: string }) {
           >
             <div className="grid gap-4 sm:grid-cols-2">
               <AdminField label={t("property")} htmlFor="ut-property" required>
-                <AdminSelect
-                  id="ut-property"
-                  required
-                  disabled={isEdit}
-                  value={form.propertyId}
-                  onChange={(e) => {
-                    const propertyId = e.target.value;
-                    setForm((f) => ({ ...f, propertyId }));
-                    if (propertyId) writeStoredPropertyId(propertyId);
-                  }}
-                >
-                  <option value="">{t("selectProperty")}</option>
-                  {properties.map((p) => (
-                    <option key={p.id} value={p.id}>
-                      {p.name}
-                    </option>
-                  ))}
-                </AdminSelect>
+                {isEdit ? (
+                  <AdminLockedValue
+                    id="ut-property"
+                    value={
+                      properties.find((p) => p.id === form.propertyId)?.name ??
+                      "—"
+                    }
+                    hint={tp("lockedPropertyHint")}
+                  />
+                ) : (
+                  <AdminSelect
+                    id="ut-property"
+                    required
+                    value={form.propertyId}
+                    onChange={(e) => {
+                      const propertyId = e.target.value;
+                      setForm((f) => ({ ...f, propertyId }));
+                      if (propertyId) writeStoredPropertyId(propertyId);
+                    }}
+                  >
+                    <option value="">{t("selectProperty")}</option>
+                    {properties.map((p) => (
+                      <option key={p.id} value={p.id}>
+                        {p.name}
+                      </option>
+                    ))}
+                  </AdminSelect>
+                )}
               </AdminField>
               <AdminField label={t("name")} htmlFor="ut-name" required>
                 <input
@@ -402,6 +463,102 @@ export function UnitTypeForm({ id }: { id?: string }) {
             </div>
           </AdminFormSection>
 
+          <AdminFormSection
+            icon="language"
+            title={tp("websiteTitle")}
+            hint={tp("websiteHint")}
+          >
+            <div className="grid gap-4 sm:grid-cols-2">
+              <AdminField label={tp("taglineId")} htmlFor="ut-tag-id">
+                <input
+                  id="ut-tag-id"
+                  maxLength={200}
+                  className={adminInputClassName}
+                  value={web.taglineId}
+                  onChange={(e) =>
+                    setWeb((w) => ({ ...w, taglineId: e.target.value }))
+                  }
+                />
+              </AdminField>
+              <AdminField label={tp("taglineEn")} htmlFor="ut-tag-en">
+                <input
+                  id="ut-tag-en"
+                  maxLength={200}
+                  className={adminInputClassName}
+                  value={web.taglineEn}
+                  onChange={(e) =>
+                    setWeb((w) => ({ ...w, taglineEn: e.target.value }))
+                  }
+                />
+              </AdminField>
+              <AdminField
+                label={tp("descriptionEn")}
+                htmlFor="ut-desc-en"
+                className="sm:col-span-2"
+              >
+                <AdminTextarea
+                  id="ut-desc-en"
+                  rows={3}
+                  maxLength={2000}
+                  value={web.descriptionEn}
+                  onChange={(e) =>
+                    setWeb((w) => ({ ...w, descriptionEn: e.target.value }))
+                  }
+                />
+              </AdminField>
+              <AdminField label={tp("bedType")} htmlFor="ut-bed">
+                <AdminSelect
+                  id="ut-bed"
+                  value={web.bedType}
+                  onChange={(e) =>
+                    setWeb((w) => ({
+                      ...w,
+                      bedType: e.target.value as WebState["bedType"],
+                    }))
+                  }
+                >
+                  <option value="">{tp("notShown")}</option>
+                  {(["single", "double", "queen", "king"] as const).map((b) => (
+                    <option key={b} value={b}>
+                      {tp(`bed.${b}`)}
+                    </option>
+                  ))}
+                </AdminSelect>
+              </AdminField>
+              <AdminField label={tp("bathroom")} htmlFor="ut-bath">
+                <AdminSelect
+                  id="ut-bath"
+                  value={web.bathroom}
+                  onChange={(e) =>
+                    setWeb((w) => ({
+                      ...w,
+                      bathroom: e.target.value as WebState["bathroom"],
+                    }))
+                  }
+                >
+                  <option value="">{tp("notShown")}</option>
+                  <option value="private">{tp("bath.private")}</option>
+                  <option value="shared">{tp("bath.shared")}</option>
+                </AdminSelect>
+              </AdminField>
+              <AdminField
+                label={tp("features")}
+                htmlFor="ut-features"
+                className="sm:col-span-2"
+              >
+                <BilingualList
+                  id="ut-features"
+                  items={web.features}
+                  onChange={(features) => setWeb((w) => ({ ...w, features }))}
+                  placeholderId={tp("featureIdPlaceholder")}
+                  placeholderEn={tp("featureEnPlaceholder")}
+                  addLabel={tp("addFeature")}
+                  removeLabel={tp("removeRow")}
+                />
+              </AdminField>
+            </div>
+          </AdminFormSection>
+
           <AdminFormActions
             cancelHref={BASE}
             cancelLabel={t("cancel")}
@@ -413,9 +570,7 @@ export function UnitTypeForm({ id }: { id?: string }) {
           />
         </form>
 
-        <aside
-          className={cn("space-y-4 lg:sticky lg:top-4", "max-lg:order-first")}
-        >
+        <aside className="space-y-4 lg:sticky lg:top-4">
           <UnitTypePreview
             name={form.name}
             description={form.description}

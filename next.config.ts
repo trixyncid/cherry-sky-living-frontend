@@ -66,6 +66,9 @@ const nextConfig: NextConfig = {
     return [{ source: "/:path*", headers: securityHeaders }];
   },
   images: {
+    // Some local networks resolve the Spaces host to a private IPv6 (fd00::),
+    // which Next refuses; allow it only in dev, never in production.
+    dangerouslyAllowLocalIP: isDev,
     // Exact Spaces bucket hosts only (an open wildcard lets anyone use our
     // optimizer for any bucket). `search` stays unset: private documents are
     // signed URLs with query strings on the same host.

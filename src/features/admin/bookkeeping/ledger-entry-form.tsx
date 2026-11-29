@@ -3,6 +3,7 @@
 import { useQueryClient } from "@tanstack/react-query";
 import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
+import { SEGMENT_TRACK, segmentClass } from "@/components/ds/Fields";
 import { Icon } from "@/components/shared/Icon";
 import {
   AdminCurrencyInput,
@@ -242,18 +243,24 @@ export function LedgerEntryForm({ id }: { id?: string }) {
                   htmlFor="ledger-type"
                   required
                 >
-                  <AdminSelect
+                  {/* Two choices: a toggle, not a dropdown. */}
+                  <fieldset
                     id="ledger-type"
-                    required
-                    value={form.type}
-                    onChange={(e) => {
-                      const type = e.target.value as LedgerEntryType;
-                      setForm((f) => ({ ...f, type }));
-                    }}
+                    className={cn(SEGMENT_TRACK, "grid-cols-2")}
                   >
-                    <option value="income">{tp("typeIncome")}</option>
-                    <option value="expense">{tp("typeExpense")}</option>
-                  </AdminSelect>
+                    <legend className="sr-only">{tp("entryType")}</legend>
+                    {(["income", "expense"] as const).map((type) => (
+                      <button
+                        key={type}
+                        type="button"
+                        aria-pressed={form.type === type}
+                        onClick={() => setForm((f) => ({ ...f, type }))}
+                        className={segmentClass(form.type === type)}
+                      >
+                        {tp(type === "income" ? "typeIncome" : "typeExpense")}
+                      </button>
+                    ))}
+                  </fieldset>
                 </AdminField>
                 <AdminField
                   label={tp("amount")}
@@ -346,9 +353,7 @@ export function LedgerEntryForm({ id }: { id?: string }) {
           ) : null}
         </form>
 
-        <aside
-          className={cn("space-y-4 lg:sticky lg:top-4", "max-lg:order-first")}
-        >
+        <aside className="space-y-4 lg:sticky lg:top-4">
           <LedgerPreview
             type={form.type}
             amount={parseIdrInput(form.amount) || 0}

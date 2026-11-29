@@ -3,6 +3,7 @@
 import { useSearchParams } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import { useMemo, useState } from "react";
+import { chipClass } from "@/components/ds/Fields";
 import { AdminAlert } from "@/features/admin/components/admin-alert";
 import {
   AdminDateRangePicker,
@@ -18,6 +19,7 @@ import { useDeleteDialog } from "@/features/admin/crud/use-delete-dialog";
 import { useAdminLookups } from "@/features/admin/hooks/use-admin-lookups";
 import { useAdminPropertyFilter } from "@/features/admin/hooks/use-admin-property-filter";
 import {
+  useLeases,
   useUnitMutations,
   useUnits,
   useVacantUnits,
@@ -34,7 +36,9 @@ import {
 } from "@/features/admin/lib/show-api-error";
 import type { AvailabilityRange } from "@/features/admin/units/components/units-availability-filter";
 import { UnitsTableView } from "@/features/admin/units/components/units-table-view";
-import type { Unit } from "@/lib/types/admin";
+import type { Lease, Unit } from "@/lib/types/admin";
+
+type StatusTab = "" | "vacant" | "occupied";
 
 const BASE = "/admin/units";
 
@@ -49,11 +53,13 @@ export function UnitsList() {
     useAdminPropertyFilter();
   const [search, setSearch] = useState("");
   const searchParams = useSearchParams();
-  const [statusFilter, setStatusFilter] = useState<"" | "vacant" | "occupied">(
-    () => {
-      const s = searchParams.get("status");
-      return s === "vacant" || s === "occupied" ? s : "";
-    },
+  const [statusFilter, setStatusFilter] = useState<StatusTab>(() => {
+    const s = searchParams.get("status");
+    return s === "vacant" || s === "occupied" ? s : "";
+  });
+  // ?unitTypeId=… comes from "View rooms" on a room type card.
+  const [unitTypeFilter, setUnitTypeFilter] = useState(
+    () => searchParams.get("unitTypeId") ?? "",
   );
   const [draftStartDate, setDraftStartDate] = useState("");
   const [draftEndDate, setDraftEndDate] = useState("");
@@ -84,18 +90,43 @@ export function UnitsList() {
   const deleteDialog = useDeleteDialog<Unit>();
   const lookups = useAdminLookups();
 
-  const filtered = useMemo(() => {
+  // Tenant per room: the lease covering today, else the next one booked.
+  const { data: leases = [] } = useLeases(
+    propertyFilter ? { propertyId: propertyFilter } : undefined,
+  );
+  const leaseByUnit = useMemo(() => {
+    const today = new Date().toISOString().slice(0, 10);
+    const map = new Map<string, Lease>();
+    const sorted = [...leases].sort((a, b) =>
+      a.startDate.localeCompare(b.startDate),
+    );
+    for (const l of sorted) {
+      const end = (l.endDate ?? "").slice(0, 10);
+      if (end && end < today) continue;
+      const current = map.get(l.unitId);
+      const covers = l.startDate.slice(0, 10) <= today;
+      if (!current || (covers && current.startDate.slice(0, 10) > today))
+        map.set(l.unitId, l);
+    }
+    return map;
+  }, [leases]);
+
+  const typeOptions = useMemo(() => {
+    const m = new Map<string, string>();
+    for (const u of data)
+      m.set(u.unitTypeId, resolveUnitTypeNameForUnit(u, lookups));
+    return [...m.entries()].sort((a, b) => a[1].localeCompare(b[1]));
+  }, [data, lookups]);
+
+  const scoped = useMemo(() => {
     const q = search.trim().toLowerCase();
-    const byStatus = statusFilter
-      ? data.filter((unit) =>
-          statusFilter === "vacant"
-            ? unit.status === "vacant"
-            : unit.status !== "vacant",
-        )
+    const byType = unitTypeFilter
+      ? data.filter((u) => u.unitTypeId === unitTypeFilter)
       : data;
-    if (!q) return byStatus;
-    return byStatus.filter((unit) => {
-      const tenant = resolveUnitTenantLabel(unit);
+    if (!q) return byType;
+    return byType.filter((unit) => {
+      const tenant =
+        leaseByUnit.get(unit.id)?.user?.name ?? resolveUnitTenantLabel(unit);
       return (
         unit.name.toLowerCase().includes(q) ||
         resolveUnitTypeNameForUnit(unit, lookups).toLowerCase().includes(q) ||
@@ -103,7 +134,28 @@ export function UnitsList() {
         tenant.toLowerCase().includes(q)
       );
     });
-  }, [data, search, lookups, statusFilter]);
+  }, [data, search, lookups, unitTypeFilter, leaseByUnit]);
+
+  const counts = useMemo(
+    () => ({
+      "": scoped.length,
+      vacant: scoped.filter((u) => u.status === "vacant").length,
+      occupied: scoped.filter((u) => u.status !== "vacant").length,
+    }),
+    [scoped],
+  );
+
+  const filtered = useMemo(
+    () =>
+      statusFilter
+        ? scoped.filter((unit) =>
+            statusFilter === "vacant"
+              ? unit.status === "vacant"
+              : unit.status !== "vacant",
+          )
+        : scoped,
+    [scoped, statusFilter],
+  );
 
   /** Applies as soon as both dates are picked — no separate "Search" step. */
   function handleRangeChange({ from, to }: { from: string; to: string }) {
@@ -170,22 +222,23 @@ export function UnitsList() {
         filters={[
           propertyToolbar,
           {
-            key: "status",
-            label: tp("statusFilter.label"),
-            active: Boolean(statusFilter),
-            chip: statusFilter ? tp(`statusFilter.${statusFilter}`) : undefined,
-            onClear: () => setStatusFilter(""),
+            key: "unitType",
+            label: t("unitType"),
+            active: Boolean(unitTypeFilter),
+            chip: typeOptions.find(([id]) => id === unitTypeFilter)?.[1],
+            onClear: () => setUnitTypeFilter(""),
             control: (
               <AdminSelect
-                aria-label={tp("statusFilter.label")}
-                value={statusFilter}
-                onChange={(e) =>
-                  setStatusFilter(e.target.value as "" | "vacant" | "occupied")
-                }
+                aria-label={t("unitType")}
+                value={unitTypeFilter}
+                onChange={(e) => setUnitTypeFilter(e.target.value)}
               >
-                <option value="">{tp("statusFilter.all")}</option>
-                <option value="vacant">{tp("statusFilter.vacant")}</option>
-                <option value="occupied">{tp("statusFilter.occupied")}</option>
+                <option value="">{tp("allTypes")}</option>
+                {typeOptions.map(([id, name]) => (
+                  <option key={id} value={id}>
+                    {name}
+                  </option>
+                ))}
               </AdminSelect>
             ),
           },
@@ -221,8 +274,30 @@ export function UnitsList() {
         </div>
       )}
 
+      {/* Status as chips with live counts: the one empty room is one tap away. */}
+      <fieldset className="mb-3 flex flex-wrap gap-2">
+        <legend className="sr-only">{tp("statusFilter.label")}</legend>
+        {(["", "vacant", "occupied"] as const).map((key) => (
+          <button
+            key={key || "all"}
+            type="button"
+            aria-pressed={statusFilter === key}
+            onClick={() => setStatusFilter(key)}
+            className={chipClass(statusFilter === key)}
+          >
+            {tp(`statusChip.${key || "all"}`)}
+            <span className="ml-1.5 tabular-nums opacity-70">
+              {counts[key]}
+            </span>
+          </button>
+        ))}
+      </fieldset>
+
       <UnitsTableView
         units={filtered}
+        leaseFor={(unit) =>
+          leaseByUnit.get(unit.id) ?? unit.activeLease ?? null
+        }
         lookups={lookups}
         isLoading={isLoading}
         onDelete={(unit) => deleteDialog.openDelete(unit)}

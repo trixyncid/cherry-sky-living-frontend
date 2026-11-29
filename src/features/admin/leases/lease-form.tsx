@@ -8,7 +8,6 @@ import { Icon } from "@/components/shared/Icon";
 import {
   AdminDateRangePicker,
   AdminField,
-  adminInputClassName,
 } from "@/features/admin/components/admin-field";
 import {
   AdminDetailPage,
@@ -771,6 +770,64 @@ export function LeaseForm({ id }: { id?: string }) {
                 ) : null}
               </AdminFormSection>
             )}
+            {isEdit && lease ? (
+              <AdminFormSection
+                icon={adminPageIcons.users}
+                title={tp("partiesEditTitle")}
+                hint={tp("partiesEditHint")}
+              >
+                <div className="space-y-4">
+                  {isEdit && lease?.user && (
+                    <AdminField
+                      label={t("tenant")}
+                      htmlFor="lease-tenant-readonly"
+                    >
+                      <div
+                        id="lease-tenant-readonly"
+                        className="rounded-xl border border-line bg-subtle px-4 py-2.5"
+                      >
+                        <p className="truncate text-sm font-medium text-fg">
+                          {lease.user.name}
+                        </p>
+                        {contactSummary(lease.user) ? (
+                          <p className="truncate text-xs text-fg-muted">
+                            {contactSummary(lease.user)}
+                          </p>
+                        ) : null}
+                      </div>
+                    </AdminField>
+                  )}
+                  {isEdit && lease && (
+                    <AdminField label={trm("title")}>
+                      <LeaseRoommatesField
+                        primaryUserId={lease.userId}
+                        roommates={savedRoommates}
+                        capacity={roomCapacity}
+                        pending={mutations.updateOccupants.isPending}
+                        confirmRemove
+                        onAdd={(tenant) =>
+                          void saveRoommates(
+                            [...savedRoommates.map((r) => r.id), tenant.id],
+                            trm("added", { name: tenant.name }),
+                          )
+                        }
+                        onRemove={(userId) => {
+                          const name =
+                            savedRoommates.find((r) => r.id === userId)?.name ??
+                            "";
+                          void saveRoommates(
+                            savedRoommates
+                              .map((r) => r.id)
+                              .filter((u) => u !== userId),
+                            trm("removed", { name }),
+                          );
+                        }}
+                      />
+                    </AdminField>
+                  )}
+                </div>
+              </AdminFormSection>
+            ) : null}
             <AdminFormSection
               icon="calendar_month"
               title={tp("termsTitle")}
@@ -1028,77 +1085,6 @@ export function LeaseForm({ id }: { id?: string }) {
                     ))}
                   </div>
                 )}
-                {isEdit && lease?.user && (
-                  <AdminField
-                    label={t("tenant")}
-                    htmlFor="lease-tenant-readonly"
-                  >
-                    <div
-                      id="lease-tenant-readonly"
-                      className="rounded-xl border border-line bg-subtle px-4 py-2.5"
-                    >
-                      <p className="truncate text-sm font-medium text-fg">
-                        {lease.user.name}
-                      </p>
-                      {contactSummary(lease.user) ? (
-                        <p className="truncate text-xs text-fg-muted">
-                          {contactSummary(lease.user)}
-                        </p>
-                      ) : null}
-                    </div>
-                  </AdminField>
-                )}
-                {isEdit && lease && (
-                  <AdminField label={trm("title")}>
-                    <LeaseRoommatesField
-                      primaryUserId={lease.userId}
-                      roommates={savedRoommates}
-                      capacity={roomCapacity}
-                      pending={mutations.updateOccupants.isPending}
-                      confirmRemove
-                      onAdd={(tenant) =>
-                        void saveRoommates(
-                          [...savedRoommates.map((r) => r.id), tenant.id],
-                          trm("added", { name: tenant.name }),
-                        )
-                      }
-                      onRemove={(userId) => {
-                        const name =
-                          savedRoommates.find((r) => r.id === userId)?.name ??
-                          "";
-                        void saveRoommates(
-                          savedRoommates
-                            .map((r) => r.id)
-                            .filter((u) => u !== userId),
-                          trm("removed", { name }),
-                        );
-                      }}
-                    />
-                  </AdminField>
-                )}
-                {isEdit && lease && (
-                  <div className="rounded-xl border border-line-strong/55 bg-subtle p-4">
-                    <div className="flex flex-wrap items-start justify-between gap-3">
-                      <div className="flex min-w-0 items-start gap-3">
-                        <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-brand text-white">
-                          <Icon name="picture_as_pdf" size={20} />
-                        </div>
-                        <div className="min-w-0">
-                          <p className="text-sm font-semibold text-fg">
-                            {tp("invoice.sectionTitle")}
-                          </p>
-                          <p className="mt-1 text-xs leading-relaxed text-fg-muted">
-                            {tp("invoice.sectionHint")}
-                          </p>
-                        </div>
-                      </div>
-                      <LeaseInvoiceDownloadButton lease={lease} />
-                    </div>
-                  </div>
-                )}
-                {isEdit && lease?.leaseRenewal && (
-                  <AdminLeaseRenewalActions lease={lease} />
-                )}
               </div>
             </AdminFormSection>
 
@@ -1116,29 +1102,9 @@ export function LeaseForm({ id }: { id?: string }) {
               <LeaseBillingPanel lease={lease} />
             </div>
           ) : null}
-          {isEdit && lease ? (
-            <div className="mt-6">
-              <AdminDangerZone
-                itemName={`${lease.user?.name ?? "—"} · ${lease.unit?.name ?? "—"}`}
-                hint={tp("deleteHint")}
-                pending={mutations.remove.isPending}
-                onDelete={async () => {
-                  try {
-                    await mutations.remove.mutateAsync(lease.id);
-                    showApiSuccess(t("deleted"));
-                    router.replace(BASE);
-                  } catch (err) {
-                    showApiError(err, t("deleteFailed"));
-                  }
-                }}
-              />
-            </div>
-          ) : null}
         </div>
 
-        <aside
-          className={cn("space-y-4 lg:sticky lg:top-4", "max-lg:order-first")}
-        >
+        <aside className="space-y-4 lg:sticky lg:top-4">
           <AdminFormSection
             icon="attach_file"
             title={tp("photosTitle")}
@@ -1171,8 +1137,48 @@ export function LeaseForm({ id }: { id?: string }) {
               ]}
             />
           </AdminFormSection>
+          {isEdit && lease && (
+            <div className="rounded-[20px] border border-line bg-white p-5">
+              <div className="flex min-w-0 items-start gap-3">
+                <div className="flex size-10 shrink-0 items-center justify-center rounded-full bg-hover text-fg-2">
+                  <Icon name="picture_as_pdf" size={20} />
+                </div>
+                <div className="min-w-0">
+                  <p className="text-sm font-semibold text-fg">
+                    {tp("invoice.sectionTitle")}
+                  </p>
+                  <p className="mt-1 text-xs leading-relaxed text-fg-muted">
+                    {tp("invoice.sectionHint")}
+                  </p>
+                </div>
+              </div>
+              <LeaseInvoiceDownloadButton lease={lease} className="mt-4" />
+            </div>
+          )}
+          {isEdit && lease?.leaseRenewal && (
+            <AdminLeaseRenewalActions lease={lease} />
+          )}
         </aside>
       </div>
+      {isEdit && lease ? (
+        // Destructive action last on every screen size (after the side cards).
+        <div className="mt-6 lg:mr-[calc(21.5rem+1.5rem)]">
+          <AdminDangerZone
+            itemName={`${lease.user?.name ?? "—"} · ${lease.unit?.name ?? "—"}`}
+            hint={tp("deleteHint")}
+            pending={mutations.remove.isPending}
+            onDelete={async () => {
+              try {
+                await mutations.remove.mutateAsync(lease.id);
+                showApiSuccess(t("deleted"));
+                router.replace(BASE);
+              } catch (err) {
+                showApiError(err, t("deleteFailed"));
+              }
+            }}
+          />
+        </div>
+      ) : null}
     </AdminDetailPage>
   );
 }

@@ -3,24 +3,35 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/* Not inline: rounded-* utilities read these vars, so the tenant portal
+   (.portal-ds below) can swap the admin's 2px edges for the site's curves. */
+@theme {
+  --radius-sm: 2px;
+  --radius-md: 2px;
+  --radius-lg: 2px;
+  --radius-xl: 4px;
+  --radius-2xl: 4px;
+  --radius-3xl: 4px;
+}
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans:
-    var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif,
+    var(--font-manrope), ui-sans-serif, system-ui, sans-serif,
     "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
   --font-mono: var(--font-geist-mono);
-  --font-display: var(--font-instrument-serif), ui-serif, Georgia, serif;
+  --font-display: var(--font-cormorant), ui-serif, Georgia, serif;
 
   --color-surface: #ffffff;
-  --color-surface-dim: #e7e4ec;
-  --color-on-surface: #1b1526;
-  --color-on-surface-variant: #463d52;
-  --color-inverse-surface: #221a38;
+  --color-surface-dim: #efe7db;
+  --color-on-surface: #14182b;
+  --color-on-surface-variant: #3d4052;
+  --color-inverse-surface: #2a3048;
   --color-inverse-on-surface: #f4f1f6;
-  --color-outline: #6e657a;
-  --color-outline-variant: #d6d1de;
-  --color-surface-tint: #b3263e;
+  --color-outline: #6b6a6f;
+  --color-outline-variant: #d3c7b4;
+  --color-surface-tint: #8e2c3a;
 
   --color-ferrugem: var(--ferrugem);
   --color-ferrugem-soft: var(--ferrugem-soft);
@@ -63,11 +74,6 @@
   --color-card-foreground: var(--card-foreground);
   --color-card: var(--card);
 
-  --radius-sm: 0.25rem;
-  --radius-md: 0.75rem;
-  --radius-lg: 1rem;
-  --radius-xl: 1.5rem;
-
   /* Palette: plum-navy (structure), cherry (intent), white
      (surfaces). Use these instead of raw hex in admin components. */
   --color-ink: var(--adm-ink);
@@ -100,28 +106,28 @@
 }
 
 :root {
-  --radius: 0.5rem;
+  --radius: 2px;
 
-  --adm-ink: #161026;
-  --adm-ink-2: #221a38;
-  --adm-ink-3: #30264a;
-  --adm-brand: #b3263e;
-  --adm-brand-hover: #962033;
-  --adm-brand-deep: #2a1f45;
-  --adm-brand-soft: #fbe9ec;
-  --adm-brand-tint: #fdf4f5;
-  --adm-brand-line: #f6c9d0;
-  --adm-brand-bright: #f6c9d0;
-  --adm-canvas: #f7f6f8;
+  --adm-ink: #14182b;
+  --adm-ink-2: #2a3048;
+  --adm-ink-3: #3a4160;
+  --adm-brand: #8e2c3a;
+  --adm-brand-hover: #7a2532;
+  --adm-brand-deep: #2a3048;
+  --adm-brand-soft: #f6e6e4;
+  --adm-brand-tint: #fbf4f2;
+  --adm-brand-line: #e8c8c3;
+  --adm-brand-bright: #e8c8c3;
+  --adm-canvas: #f7f3ec;
   --adm-panel: #ffffff;
-  --adm-subtle: #fbfafc;
-  --adm-hover: #f1eff4;
-  --adm-line: #e7e4ec;
-  --adm-line-strong: #d6d1de;
-  --adm-fg: #1b1526;
-  --adm-fg-2: #463d52;
-  --adm-fg-muted: #6e657a;
-  --adm-fg-faint: #9a93a6;
+  --adm-subtle: #fbf9f5;
+  --adm-hover: #efe7db;
+  --adm-line: #e7dfd2;
+  --adm-line-strong: #d3c7b4;
+  --adm-fg: #14182b;
+  --adm-fg-2: #3d4052;
+  --adm-fg-muted: #626166;
+  --adm-fg-faint: #8f8d92;
   --adm-success: #1b6e43;
   --adm-success-soft: #e6f3ec;
   --adm-success-bright: #4ade80;
@@ -134,46 +140,46 @@
   --color-gold: #d4af37;
 
   /* Brand: cherry accent, plum-navy depth (shared with the admin --adm-* tokens). */
-  --ferrugem: #b3263e;
-  --ferrugem-soft: #fbe9ec;
-  --maroon: #2a1f45;
-  --maroon-deep: #161026;
+  --ferrugem: #8e2c3a;
+  --ferrugem-soft: #f6e6e4;
+  --maroon: #2a3048;
+  --maroon-deep: #14182b;
 
   --background: #ffffff;
-  --foreground: #1b1526;
+  --foreground: #14182b;
   --card: #ffffff;
-  --card-foreground: #1b1526;
+  --card-foreground: #14182b;
   --popover: #ffffff;
-  --popover-foreground: #1b1526;
-  --primary: #b3263e;
+  --popover-foreground: #14182b;
+  --primary: #8e2c3a;
   --primary-foreground: #ffffff;
-  --secondary: #f1eff4;
-  --secondary-foreground: #463d52;
-  --muted: #f1eff4;
-  --muted-foreground: #6e657a;
-  --accent: #f1eff4;
-  --accent-foreground: #1b1526;
+  --secondary: #efe7db;
+  --secondary-foreground: #3d4052;
+  --muted: #efe7db;
+  --muted-foreground: #6b6a6f;
+  --accent: #efe7db;
+  --accent-foreground: #14182b;
   --destructive: #b42318;
   --destructive-foreground: #ffffff;
-  --border: #e7e4ec;
-  --input: #d6d1de;
-  --ring: #b3263e;
+  --border: #e7dfd2;
+  --input: #d3c7b4;
+  --ring: #8e2c3a;
 
   /* Charts: cherry, blossom, plum ink, stone, rose (admin dashboard). */
-  --chart-1: #b3263e;
+  --chart-1: #8e2c3a;
   --chart-2: #f6c9d0;
-  --chart-3: #161026;
+  --chart-3: #14182b;
   --chart-4: #a59db0;
   --chart-5: #d77a8c;
 
-  --sidebar: #161026;
+  --sidebar: #14182b;
   --sidebar-foreground: #f4f1f6;
-  --sidebar-primary: #b3263e;
+  --sidebar-primary: #8e2c3a;
   --sidebar-primary-foreground: #ffffff;
   --sidebar-accent: #30264a;
   --sidebar-accent-foreground: #ffffff;
   --sidebar-border: #30264a;
-  --sidebar-ring: #b3263e;
+  --sidebar-ring: #8e2c3a;
 
   --shadow-card: 0 4px 20px rgb(22 16 38 / 5%);
   --shadow-card-hover: 0 10px 30px rgb(22 16 38 / 10%);
@@ -202,7 +208,7 @@
   --ring: #71130d;
   --sidebar: #1a1c1a;
   --sidebar-foreground: #f2f1ee;
-  --sidebar-primary: #b3263e;
+  --sidebar-primary: #8e2c3a;
   --sidebar-primary-foreground: #fff1ec;
   --sidebar-accent: #2f312f;
   --sidebar-accent-foreground: #f2f1ee;
@@ -470,7 +476,7 @@
   .glass-control[aria-expanded="true"] {
     background: var(--adm-panel);
     border-color: var(--adm-brand);
-    box-shadow: 0 0 0 3px rgb(122 22 48 / 0.14);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--adm-brand) 14%, transparent);
     outline: none;
   }
 
@@ -583,7 +589,7 @@
    tile, white title, soft description, round close and a thin countdown
    bar in the status colour. */
 [data-sonner-toaster] {
-  font-family: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
+  font-family: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
   --width: min(25rem, calc(100vw - 1.5rem));
 }
 
@@ -857,37 +863,17 @@ form [data-form-section] {
   counter-increment: form-step;
 }
 
-form [data-form-section] .form-step-icon {
+/* Numbers only for multi-step forms; a lone section keeps its icon. */
+form:has([data-form-section] ~ [data-form-section]) .form-step-icon {
   display: none;
 }
 
-form [data-form-section] .form-step-num {
+form:has([data-form-section] ~ [data-form-section]) .form-step-num {
   display: flex;
 }
 
 form [data-form-section] .form-step-num::before {
   content: counter(form-step);
-}
-
-/* ——— Landing page (components/landing) ——— */
-
-/* CSS dusk sky: shown before the shader sky loads and as the no-WebGL /
-   reduced-motion fallback. */
-.story-sky-fallback {
-  background:
-    radial-gradient(
-      55% 30% at 72% 38%,
-      rgb(246 201 208 / 0.35),
-      transparent 70%
-    ),
-    radial-gradient(60% 40% at 50% 100%, rgb(179 38 62 / 0.22), transparent 70%),
-    linear-gradient(
-      to bottom,
-      #120d20 0%,
-      #2a1f45 45%,
-      #4a3866 75%,
-      #161026 100%
-    );
 }
 
 /* Public site: same Cherry Blossom Night palette (see :root), but on a
@@ -900,75 +886,6 @@ form [data-form-section] .form-step-num::before {
   --adm-line-strong: #d9d0c6;
   /* the palette's stone; decorative only (below 4.5:1 for small text) */
   --adm-fg-faint: #7d7489;
-}
-
-/* Per-property palette: Cherry warm, Sky cool. PLACEHOLDER hexes for Sky. */
-.lp-theme,
-.lp-theme[data-property="cherry"] {
-  --lp-accent: #b3263e;
-  --lp-accent-soft: #f6c9d0;
-  --lp-tint: #fdf4f5;
-}
-.lp-theme[data-property="sky"] {
-  --lp-accent: #1f6a94;
-  --lp-accent-soft: #a9dcef;
-  --lp-tint: #eef8fb;
-}
-
-/* Slow push-in for photos standing in for video. */
-.lp-kenburns {
-  animation: lp-kenburns 18s ease-in-out infinite alternate;
-}
-@keyframes lp-kenburns {
-  from {
-    transform: scale(1.02);
-  }
-  to {
-    transform: scale(1.14);
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .lp-kenburns {
-    animation: none;
-  }
-}
-
-.story-scroll-cue {
-  position: relative;
-  width: 1.1rem;
-  height: 1.7rem;
-  border-radius: 999px;
-  border: 1.5px solid rgb(255 255 255 / 0.6);
-}
-.story-scroll-cue::after {
-  content: "";
-  position: absolute;
-  left: 50%;
-  top: 0.3rem;
-  width: 3px;
-  height: 0.4rem;
-  margin-left: -1.5px;
-  border-radius: 2px;
-  background: #fff;
-  animation: story-scroll-cue 1.8s ease-in-out infinite;
-}
-@keyframes story-scroll-cue {
-  0% {
-    opacity: 0;
-    transform: translateY(0);
-  }
-  30% {
-    opacity: 1;
-  }
-  100% {
-    opacity: 0;
-    transform: translateY(0.55rem);
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .story-scroll-cue::after {
-    animation: none;
-  }
 }
 
 /* ——— Public site primitives ("dusk" editorial look) ———
@@ -1048,4 +965,420 @@ form [data-form-section] .form-step-num::before {
   &:focus-visible {
     outline-color: #fff;
   }
+}
+
+/*
+ * Cherry Sky Living design system (redesign/01-master-design-prompt.md).
+ *
+ * Tokens keep the prompt's names as CSS variables (--ink, --ivory, …).
+ * Tailwind utilities use a `ds-` prefix (bg-ds-ivory, text-ds-ink …) because
+ * `ink` is still the admin palette; drop the prefix when the dashboard
+ * switches over (redesign/02, D1).
+ */
+
+:root {
+  --ink: #14182b;
+  --ink-soft: #2a3048;
+  --ivory: #ffffff; /* public site look (redesign/26): white page */
+  --linen: #f3f3f1; /* soft grey panels */
+  --cherry: #8e2c3a;
+  --cherry-hover: #83283a; /* cherry darkened 8% */
+  --blush: #e8c8c3;
+  --champagne: #d9d7d2; /* hairlines */
+  --stone: #66656b;
+  --whatsapp: #25d366;
+  /* Contrast additions (redesign/02 §3): AA-safe text variants. */
+  --champagne-deep: #66656b; /* muted labels/icons (5.6 on white, 5.1 on grey) */
+  --stone-deep: #55545a; /* secondary text on grey */
+
+  --ds-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ds-header-h: 72px;
+}
+
+@theme inline {
+  --color-ds-ink: var(--ink);
+  --color-ds-ink-soft: var(--ink-soft);
+  --color-ds-ivory: var(--ivory);
+  --color-ds-linen: var(--linen);
+  --color-ds-cherry: var(--cherry);
+  --color-ds-cherry-hover: var(--cherry-hover);
+  --color-ds-blush: var(--blush);
+  --color-ds-champagne: var(--champagne);
+  --color-ds-champagne-deep: var(--champagne-deep);
+  --color-ds-stone: var(--stone);
+  --color-ds-stone-deep: var(--stone-deep);
+  --color-ds-whatsapp: var(--whatsapp);
+
+  --font-ds-display: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
+  --font-ds-sans: var(--font-inter-tight), ui-sans-serif, system-ui, sans-serif;
+
+  --radius-ds: 9999px; /* pills (redesign/26) */
+
+  /* Home page look (redesign/26): rounded, monochrome, geometric. */
+  --font-ih-display: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
+  --font-ih-sans: var(--font-inter-tight), ui-sans-serif, system-ui, sans-serif;
+  --color-ih-gray: #f3f3f1;
+  --color-ih-line: #e4e3df;
+  --color-ih-muted: #66656b;
+  --ease-ds: var(--ds-ease);
+}
+
+/* ——— Type scale (mobile first; desktop from 768px) ——— */
+
+@utility ds-h1 {
+  font-family: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
+  font-weight: 500;
+  font-size: 44px;
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+  @media (width >= 48rem) {
+    font-size: 72px;
+  }
+}
+@utility ds-h2 {
+  font-family: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
+  font-weight: 500;
+  font-size: 34px;
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  @media (width >= 48rem) {
+    font-size: 52px;
+  }
+}
+@utility ds-h3 {
+  font-family: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
+  font-weight: 500;
+  font-size: 24px;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  @media (width >= 48rem) {
+    font-size: 32px;
+  }
+}
+@utility ds-h4 {
+  font-family: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
+  font-weight: 500;
+  font-size: 20px;
+  line-height: 1.25;
+  letter-spacing: 0;
+  @media (width >= 48rem) {
+    font-size: 22px;
+  }
+}
+@utility ds-body {
+  font-family: var(--font-inter-tight), ui-sans-serif, system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.7;
+  @media (width >= 48rem) {
+    font-size: 17px;
+  }
+}
+@utility ds-small {
+  font-family: var(--font-inter-tight), ui-sans-serif, system-ui, sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+}
+/* Eyebrow: champagne-deep on light; add text-ds-champagne on dark. */
+@utility ds-eyebrow {
+  font-family: var(--font-inter-tight), ui-sans-serif, system-ui, sans-serif;
+  font-weight: 500;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--champagne-deep);
+}
+
+/* ——— Layout ——— */
+
+@utility ds-container {
+  width: 100%;
+  max-width: calc(1280px + 2 * 24px);
+  margin-inline: auto;
+  padding-inline: 16px;
+  @media (width >= 40rem) {
+    padding-inline: 24px;
+  }
+}
+@utility ds-section {
+  padding-block: 80px;
+  @media (width >= 64rem) {
+    padding-block: 128px;
+  }
+}
+
+/* ——— Base inside the redesigned site ——— */
+
+.ds {
+  background: var(--ivory);
+  color: var(--ink);
+  font-family: var(--font-inter-tight), ui-sans-serif, system-ui, sans-serif;
+}
+.ds em {
+  font-style: normal;
+  color: color-mix(in srgb, currentColor 62%, transparent);
+}
+.ds :focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+/* Cherry on ink fails 3:1, so dark surfaces ring in blush (redesign/02 §3). */
+.ds .ds-dark :focus-visible,
+.ds .ds-dark:focus-visible {
+  outline-color: var(--blush);
+}
+.ds [id] {
+  scroll-margin-top: calc(var(--ds-header-h) + 16px);
+}
+
+/* ——— Motion (all off under reduced motion) ——— */
+
+.ds-reveal {
+  opacity: 0;
+  transform: translate3d(0, 16px, 0);
+  transition:
+    opacity 700ms var(--ds-ease),
+    transform 700ms var(--ds-ease);
+  transition-delay: var(--ds-delay, 0ms);
+}
+.ds-reveal[data-shown="true"] {
+  opacity: 1;
+  transform: none;
+}
+@keyframes ds-kenburns {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.06);
+  }
+}
+.ds-kenburns {
+  animation: ds-kenburns 12s var(--ds-ease) forwards;
+}
+.ds-zoom {
+  transition: transform 600ms var(--ds-ease);
+}
+.group:hover .ds-zoom,
+.group:focus-visible .ds-zoom {
+  transform: scale(1.03);
+}
+@keyframes ds-scroll-cue {
+  0% {
+    transform: scaleY(0);
+    transform-origin: top;
+  }
+  50% {
+    transform: scaleY(1);
+    transform-origin: top;
+  }
+  51% {
+    transform-origin: bottom;
+  }
+  100% {
+    transform: scaleY(0);
+    transform-origin: bottom;
+  }
+}
+.ds-scroll-cue {
+  animation: ds-scroll-cue 2.4s var(--ds-ease) infinite;
+}
+
+/* Groups: children cascade in once the group is shown (--ds-i = position). */
+.ds-reveal-group > * {
+  opacity: 0;
+  transform: translate3d(0, 16px, 0);
+  transition:
+    opacity 600ms var(--ds-ease),
+    transform 600ms var(--ds-ease);
+  transition-delay: calc(min(var(--ds-i, 0), 6) * 70ms);
+}
+.ds-reveal-group[data-shown="true"] > * {
+  opacity: 1;
+  transform: none;
+}
+/* Page-load entrance (hero), staggered with --ds-delay. */
+@keyframes ds-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.ds-rise {
+  animation: ds-rise 700ms var(--ds-ease) both;
+  animation-delay: var(--ds-delay, 0ms);
+}
+/* Cards lift a little under a mouse (not on touch, where hover sticks). */
+.ds-lift {
+  transition:
+    transform 300ms var(--ds-ease),
+    box-shadow 300ms var(--ds-ease);
+}
+@media (hover: hover) {
+  .ds-lift:hover {
+    transform: translate3d(0, -4px, 0);
+    box-shadow: 0 22px 40px -26px rgb(20 24 43 / 0.45);
+  }
+}
+/* Accordion body: animates height via grid rows (0fr → 1fr). */
+.ds-collapse {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 500ms var(--ds-ease),
+    opacity 400ms var(--ds-ease);
+}
+.ds-collapse[data-open="true"] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+.ds-collapse > * {
+  min-height: 0;
+  overflow: hidden;
+}
+/* Photo stack fans out from the first photo when its row opens. */
+.ds-fan {
+  transition: transform 700ms var(--ds-ease);
+  transform: translate3d(calc(var(--ds-i, 0) * -28px), 0, 0);
+}
+[data-open="true"] .ds-fan {
+  transform: none;
+  transition-delay: calc(var(--ds-i, 0) * 60ms + 150ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ds-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .ds-reveal-group > * {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .ds-rise {
+    animation: none;
+  }
+  .ds-lift,
+  .ds-collapse,
+  .ds-fan {
+    transition: none;
+  }
+  .ds-lift:hover,
+  .ds-fan {
+    transform: none;
+  }
+  .ds-kenburns,
+  .ds-scroll-cue {
+    animation: none;
+  }
+  .ds-zoom {
+    transition: none;
+  }
+  .group:hover .ds-zoom,
+  .group:focus-visible .ds-zoom {
+    transform: none;
+  }
+}
+
+/* Public site look (redesign/26): grey and dark bands sit inset with
+   rounded corners, like the home page panels. */
+.ds main section.bg-ds-linen,
+.ds main section.bg-ds-ink {
+  width: min(1360px, calc(100% - 16px));
+  margin-inline: auto;
+  border-radius: 28px;
+  overflow: clip;
+}
+@media (width >= 40rem) {
+  .ds main section.bg-ds-linen,
+  .ds main section.bg-ds-ink {
+    width: min(1360px, calc(100% - 32px));
+  }
+}
+/* List options show focus with their grey highlight, not the global outline. */
+.ds [role="option"]:focus-visible {
+  outline: none;
+}
+
+/* Rounded panels never touch each other: 12px between stacked bands. */
+.ds main section.bg-ds-linen,
+.ds main section.bg-ds-ink {
+  margin-block: 12px;
+}
+/* A page that opens with a dark hero starts just below the fixed header. */
+.ds main > section.bg-ds-ink:first-child,
+.ds main > section.ds-hero-first:first-child {
+  margin-top: 76px;
+}
+
+/*
+ * Tenant portal and admin on the public-site look (redesign/27). Both use
+ * the admin components, so they are re-skinned by re-pointing the tokens.
+ * Set on <body> via :has() so portalled popovers and dialogs match too.
+ */
+body:has(.portal-ds) {
+  --font-manrope: var(--font-inter-tight);
+  --font-cormorant: var(--font-outfit);
+  --adm-ink: #14182b;
+  --adm-brand: #14182b;
+  --adm-brand-hover: #2a3048;
+  --adm-brand-deep: #2a3048;
+  --adm-brand-soft: #f3f3f1;
+  --adm-brand-tint: #f7f7f5;
+  --adm-brand-line: #e4e3df;
+  --adm-canvas: #f3f3f1;
+  --adm-panel: #ffffff;
+  --adm-subtle: #f6f6f4;
+  --adm-hover: #ececea;
+  --adm-line: #e4e3df;
+  --adm-line-strong: #d9d7d2;
+  --adm-fg: #14182b;
+  --adm-fg-2: #3d3d45;
+  --adm-fg-muted: #66656b;
+  --adm-fg-faint: #8f8e93;
+  --adm-ink-2: #2a3048;
+  --adm-ink-3: #3a4160;
+  --adm-brand-bright: #d9d7d2;
+  --chart-1: #14182b;
+  --chart-2: #d9d7d2;
+  --chart-3: #14182b;
+  --chart-4: #8f8e93;
+  --chart-5: #8e2c3a;
+  --ring: #14182b;
+  --primary: #14182b;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 20px;
+  --radius-2xl: 24px;
+  --radius-3xl: 28px;
+  letter-spacing: -0.005em;
+}
+
+/* Headings and big figures in the site's display face (raw var: @theme
+   inline vars are not emitted). */
+.portal-ds :is(h1, h2, h3) {
+  font-family: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+/* Shared admin inputs (glass-control) become the site's 44px pills here. */
+.portal-ds .glass-control,
+body:has(.portal-ds) [data-radix-popper-content-wrapper] .glass-control {
+  border-radius: 9999px;
+}
+.portal-ds input.glass-control {
+  padding-left: 1.25rem;
+}
+.portal-ds textarea.glass-control {
+  border-radius: 18px;
+}
+.portal-ds .glass-control > button:first-child {
+  padding-left: 1.125rem;
 }
