@@ -8,7 +8,7 @@
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { useEffect, useRef } from "react";
-import { Button } from "@/components/ds/Button";
+import { Button, ButtonLink } from "@/components/ds/Button";
 import { Icon } from "@/components/shared/Icon";
 import { LanguageSwitcher } from "@/components/shared/LanguageSwitcher";
 import { siteConfig } from "@/config/site";
@@ -97,13 +97,13 @@ export function MobileMenu({
             </li>
           ))}
         </ul>
-        <ul className="mt-10 space-y-2 border-t border-ds-ivory/15 pt-8">
+        <ul className="mt-8 border-t border-ds-ivory/15 pt-4">
           {NAV.map((n) => (
             <li key={n.key}>
               <Link
                 href={n.href}
                 onClick={onClose}
-                className="block py-1.5 font-ds-display text-[34px] font-medium leading-tight"
+                className="block py-2.5 font-ds-display text-[22px] font-medium leading-snug"
               >
                 {t(n.key)}
               </Link>
@@ -120,7 +120,17 @@ export function MobileMenu({
           </a>
         </div>
       </nav>
-      <div className="border-t border-ds-ivory/15 p-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
+      <div className="grid gap-2 border-t border-ds-ivory/15 p-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
+        <ButtonLink
+          href="/tenant/login"
+          variant="secondary"
+          onDark
+          full
+          icon="person"
+          onClick={onClose}
+        >
+          {t("login")}
+        </ButtonLink>
         <Button
           variant="whatsapp"
           onDark

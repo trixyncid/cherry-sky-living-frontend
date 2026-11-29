@@ -1,7 +1,8 @@
 /**
  * Floating WhatsApp button (redesign/03 §3). Appears once the visitor has
- * scrolled past the hero; opens the enquiry drawer. A one-time tooltip
- * shows after 20s on the page, once per session.
+ * scrolled past the hero; opens the enquiry drawer. A one-time chat
+ * bubble shows after 20s on the page, once per session, and hides itself
+ * after 12s. Tapping the bubble opens the chat too.
  */
 
 "use client";
@@ -13,6 +14,13 @@ import { cn } from "@/lib/utils";
 import { useEnquiry } from "./Enquiry";
 
 const TIP_KEY = "csl_float_tip";
+
+/** Remember for this session that the bubble was seen, so it stays gone. */
+function markTipSeen() {
+  try {
+    sessionStorage.setItem(TIP_KEY, "1");
+  } catch {}
+}
 
 export function FloatingEnquire({
   hideOnMobile = false,
@@ -42,12 +50,25 @@ export function FloatingEnquire({
     return () => window.clearTimeout(id);
   }, []);
 
-  const dismissTip = () => {
+  // Don't leave it covering the page: it goes away on its own.
+  useEffect(() => {
+    if (!(tip && visible)) return;
+    const id = window.setTimeout(() => {
+      setTip(false);
+      markTipSeen();
+    }, 12_000);
+    return () => window.clearTimeout(id);
+  }, [tip, visible]);
+
+  function dismissTip() {
     setTip(false);
-    try {
-      sessionStorage.setItem(TIP_KEY, "1");
-    } catch {}
-  };
+    markTipSeen();
+  }
+
+  function openChat() {
+    dismissTip();
+    open({ source: "floating" });
+  }
 
   return (
     <div
@@ -58,15 +79,27 @@ export function FloatingEnquire({
       )}
     >
       {tip && visible ? (
-        <output className="relative mb-2 flex max-w-[15rem] items-start gap-2 border border-ih-line bg-ds-ivory p-3 pr-2 text-ds-ink shadow-lg">
-          <p className="ds-small">{t("tip")}</p>
+        // Chat bubble: the small corner points at the button.
+        <output className="ds-rise relative mb-3 flex w-[min(272px,calc(100vw-96px))] items-start rounded-[18px] rounded-br-md bg-white text-ds-ink shadow-[0_18px_40px_-18px_rgb(20_24_43/0.45)] ring-1 ring-ih-line">
+          <button
+            type="button"
+            onClick={openChat}
+            className="min-w-0 flex-1 rounded-[18px] py-3 pl-4 text-left"
+          >
+            <span className="block font-ih-sans text-[14px] font-medium leading-snug">
+              {t("tipTitle")}
+            </span>
+            <span className="mt-0.5 block font-ih-sans text-[13px] leading-snug text-ih-muted">
+              {t("tipLine")}
+            </span>
+          </button>
           <button
             type="button"
             onClick={dismissTip}
             aria-label={t("closeTip")}
-            className="flex size-8 shrink-0 items-center justify-center rounded-ds hover:bg-ds-linen"
+            className="m-1 flex size-[40px] shrink-0 items-center justify-center rounded-full text-ih-muted transition-colors hover:bg-ih-gray hover:text-ds-ink"
           >
-            <Icon name="close" size={16} weight={300} />
+            <Icon name="close" size={18} weight={300} />
           </button>
         </output>
       ) : null}
@@ -74,17 +107,10 @@ export function FloatingEnquire({
         type="button"
         tabIndex={visible ? 0 : -1}
         aria-label={t("label")}
-        onClick={() => {
-          dismissTip();
-          open({ source: "floating" });
-        }}
+        onClick={openChat}
         className="relative flex size-14 items-center justify-center rounded-full bg-ds-ink text-ds-ivory shadow-xl ring-1 ring-ds-ivory/15 transition-colors hover:bg-ds-ink-soft"
       >
         <Icon name="whatsapp" size={24} />
-        <span
-          aria-hidden
-          className="absolute top-3 right-3 size-2.5 rounded-full bg-ds-ink ring-2 ring-ds-ink"
-        />
       </button>
     </div>
   );

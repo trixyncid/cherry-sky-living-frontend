@@ -2886,8 +2886,9 @@
     },
     "floating": {
       "label": "Enquire on WhatsApp",
-      "tip": "Questions about a room? We reply on WhatsApp.",
-      "closeTip": "Close"
+      "closeTip": "Close",
+      "tipTitle": "Questions about a room?",
+      "tipLine": "Chat with us directly on WhatsApp."
     },
     "footer": {
       "line": "A home above the <em>ordinary.</em>",
@@ -2924,8 +2925,9 @@
   },
   "homePage": {
     "meta": {
-      "title": "Cherry Sky Living | Furnished Rooms for Rent in {city}",
-      "description": "Fully furnished private rooms at two boutique residences in {city}. See rooms and prices, then ask anything on WhatsApp."
+      "title": "Furnished Rooms for Rent in {city}, Monthly Kost | Cherry Sky Living",
+      "description": "Fully furnished private rooms for monthly rent in {city}, from {price}/month. Choose a room at {names}, see photos and prices, then ask us on WhatsApp.",
+      "descriptionNoPrice": "Fully furnished private rooms for monthly rent in {city}. Choose a room at {names}, see photos and prices, then ask us on WhatsApp."
     },
     "how": {
       "eyebrow": "How it works",

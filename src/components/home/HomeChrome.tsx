@@ -102,7 +102,7 @@ export function HomeHeader() {
             <Link
               href="/tenant/login"
               aria-label={t("login")}
-              className={cn(iconButtonClass(), "max-sm:hidden")}
+              className={iconButtonClass("secondary", menu)}
             >
               <Icon name="person" size={19} weight={300} />
             </Link>
@@ -140,8 +140,8 @@ export function HomeFooter() {
   const city = kosts[0]?.location.city;
 
   return (
-    <footer className="mt-3 px-2 sm:px-4">
-      <div className="mx-auto max-w-[1360px] rounded-t-[28px] bg-ds-ink px-6 pt-14 pb-8 text-white sm:px-10">
+    <footer className="mt-3 sm:px-4">
+      <div className="mx-auto max-w-[1360px] bg-ds-ink px-6 pt-14 pb-8 text-white sm:rounded-t-[28px] sm:px-10">
         <div className="grid gap-10 md:grid-cols-[1.2fr_repeat(3,1fr)]">
           <div>
             <LogoPill light />

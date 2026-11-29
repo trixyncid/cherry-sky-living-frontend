@@ -10,6 +10,7 @@ import { NextIntlClientProvider } from "next-intl";
 import { getMessages } from "next-intl/server";
 import { AppProviders } from "@/components/providers/app-providers";
 import { routing } from "@/i18n/routing";
+import { SITE_URL } from "@/lib/seo";
 import "../globals.css";
 import "flag-icons/css/flag-icons.min.css";
 import "react-day-picker/style.css";
@@ -46,6 +47,8 @@ const interTight = Inter_Tight({
 });
 
 export const metadata: Metadata = {
+  // Resolves canonical, hreflang and Open Graph URLs to the live domain.
+  metadataBase: new URL(SITE_URL),
   title: "Cherry Sky Living",
   description:
     "Furnished private rooms at two boutique residences in Medan. Kamar pribadi lengkap dengan perabot di Medan.",

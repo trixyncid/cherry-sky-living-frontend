@@ -1,6 +1,6 @@
 /** Retired page (redesign/04 G6): redirects to /residences. */
 
-import { redirect } from "@/i18n/routing";
+import { permanentRedirect } from "@/i18n/routing";
 
 export default async function Page({
   params,
@@ -8,5 +8,5 @@ export default async function Page({
   params: Promise<{ locale: string }>;
 }) {
   const { locale } = await params;
-  redirect({ href: "/residences", locale });
+  permanentRedirect({ href: "/residences", locale });
 }

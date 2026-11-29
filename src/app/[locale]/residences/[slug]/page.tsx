@@ -7,6 +7,7 @@ import { getTranslations } from "next-intl/server";
 import { PublicHydration } from "@/components/query/public-hydration";
 import { ResidencePage } from "@/components/residence/ResidencePage";
 import { findProperty, loadCatalogue, photoOf } from "@/lib/catalogue-server";
+import { SITE_URL } from "@/lib/seo";
 
 type Params = Promise<{ locale: string; slug: string }>;
 
@@ -37,7 +38,7 @@ export async function generateMetadata({
 }
 
 export default async function Page({ params }: { params: Params }) {
-  const { slug } = await params;
+  const { slug, locale } = await params;
   const { queryClient, rows } = await loadCatalogue();
   const p = findProperty(rows, slug);
   if (!p) notFound();
@@ -49,6 +50,10 @@ export default async function Page({ params }: { params: Params }) {
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "LodgingBusiness",
+    // Same @id as the home page entry, so search engines merge the two.
+    "@id": `${SITE_URL}/residences/${slug}#lodging`,
+    url: `${SITE_URL}/${locale}/residences/${slug}`,
+    parentOrganization: { "@id": `${SITE_URL}/#organization` },
     name: p.name,
     address: {
       "@type": "PostalAddress",

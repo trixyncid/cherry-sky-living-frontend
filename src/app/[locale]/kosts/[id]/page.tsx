@@ -1,7 +1,7 @@
 /** Old property address: /kosts/{id} → /residences/{slug} (redesign/10). */
 
 import { notFound } from "next/navigation";
-import { redirect } from "@/i18n/routing";
+import { permanentRedirect } from "@/i18n/routing";
 import {
   loadCatalogue,
   propertySlug,
@@ -20,7 +20,7 @@ export default async function Page({
   const p = rows.find((r) => r.id === kostId);
   if (!p) notFound();
   const room = unitTypeId ? roomSlugOf(p, unitTypeId) : undefined;
-  redirect({
+  permanentRedirect({
     href: `/residences/${propertySlug(p)}${room ? `/${room}` : ""}`,
     locale,
   });

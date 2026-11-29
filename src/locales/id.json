@@ -2886,8 +2886,9 @@
     },
     "floating": {
       "label": "Tanya via WhatsApp",
-      "tip": "Ada pertanyaan soal kamar? Kami balas di WhatsApp.",
-      "closeTip": "Tutup"
+      "closeTip": "Tutup",
+      "tipTitle": "Ada pertanyaan soal kamar?",
+      "tipLine": "Chat langsung dengan kami di WhatsApp."
     },
     "footer": {
       "line": "Rumah yang melampaui <em>biasa.</em>",
@@ -2924,8 +2925,9 @@
   },
   "homePage": {
     "meta": {
-      "title": "Cherry Sky Living | Kamar Kost Furnished di {city}",
-      "description": "Kamar pribadi lengkap dengan perabot di dua hunian butik di {city}. Lihat kamar dan harga, lalu tanyakan apa saja lewat WhatsApp."
+      "title": "Kost Eksklusif di {city}, Kamar Full Furnished | Cherry Sky Living",
+      "description": "Sewa kost eksklusif full furnished di {city} mulai {price}/bulan. Pilih kamar di {names}, lihat foto dan harga, lalu tanya langsung via WhatsApp.",
+      "descriptionNoPrice": "Sewa kost eksklusif full furnished di {city}. Pilih kamar di {names}, lihat foto dan harga, lalu tanya langsung via WhatsApp."
     },
     "how": {
       "eyebrow": "Cara kerja",
@@ -2952,7 +2954,7 @@
     },
     "ih": {
       "hero": {
-        "title1": "Temukan kamar Anda",
+        "title1": "Temukan kamar kost Anda",
         "title2": "di {city}",
         "line": "Kamar pribadi lengkap dengan perabot di {count, plural, =1 {satu hunian} other {# hunian}} di {city}, dipilih untuk ketenangan, kenyamanan, dan harga yang wajar.",
         "searchLabel": "Cari kamar",
