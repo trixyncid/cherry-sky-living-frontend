@@ -6,9 +6,9 @@ import {
   leaseInvoiceFileName,
 } from "@/features/admin/leases/build-lease-invoice";
 
-/** Wordmark logo (burgundy on transparent), 720×205 px. */
-const LOGO_URL = "/brand/invoice-logo.png";
-const LOGO_RATIO = 205 / 720;
+/** Side-by-side logo (ink on transparent), 720×173 px. */
+const LOGO_URL = "/brand/cherry-sky-logo.png";
+const LOGO_RATIO = 173 / 720;
 
 /** The portal's typefaces (globals.css .portal-ds): Inter Tight body, Outfit headings. */
 const FONT_FILES = {

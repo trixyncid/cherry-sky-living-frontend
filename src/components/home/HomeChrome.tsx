@@ -15,6 +15,7 @@ import {
   IconButton,
   iconButtonClass,
 } from "@/components/ds/Button";
+import { BrandLogo } from "@/components/shared/BrandLogo";
 import { Icon } from "@/components/shared/Icon";
 import { LanguageSwitcher } from "@/components/shared/LanguageSwitcher";
 import { useEnquiry } from "@/components/site/Enquiry";
@@ -25,17 +26,15 @@ import { Link } from "@/i18n/routing";
 import { useKosts } from "@/lib/hooks/use-kost-data";
 import { cn } from "@/lib/utils";
 
+/** The brand logo; `light` = white, for dark backgrounds. */
 export function LogoPill({ light = false }: { light?: boolean }) {
   return (
-    <span
+    <BrandLogo
       className={cn(
-        "inline-flex h-9 items-center gap-1.5 rounded-full px-4 font-ih-display text-[15px] font-medium tracking-tight",
-        light ? "bg-white text-ds-ink" : "bg-ds-ink text-white",
+        "block h-9 w-auto sm:h-10",
+        light ? "text-white" : "text-ds-ink",
       )}
-    >
-      <span aria-hidden className="size-1.5 rounded-full bg-ds-blush" />
-      Cherry Sky
-    </span>
+    />
   );
 }
 

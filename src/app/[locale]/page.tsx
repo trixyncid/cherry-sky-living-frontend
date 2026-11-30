@@ -106,7 +106,7 @@ export default async function Page({
         "@id": org,
         name: siteConfig.brandName,
         url: SITE_URL,
-        logo: `${SITE_URL}/brand/invoice-logo.png`,
+        logo: `${SITE_URL}/brand/cherry-sky-logo.png`,
         email: siteConfig.email,
         telephone: siteConfig.phoneDisplay,
         contactPoint: {

@@ -13,7 +13,7 @@ import { generateWhatsAppURL } from "@/lib/utils/format";
 export type LoginPortal = "admin" | "tenant";
 
 /** Wordmark logo (burgundy on transparent), 720×205 px. */
-const LOGO_SRC = "/brand/invoice-logo.png";
+const LOGO_SRC = "/brand/cherry-sky-logo.png";
 
 type AdminLoginShellProps = {
   children: React.ReactNode;
@@ -78,7 +78,7 @@ export function AdminLoginShell({ children, portal }: AdminLoginShellProps) {
               src={LOGO_SRC}
               alt="Cherry Sky Living"
               width={720}
-              height={205}
+              height={173}
               priority
               className="h-10 w-auto sm:h-11"
             />
