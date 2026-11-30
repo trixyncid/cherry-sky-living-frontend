@@ -8,13 +8,15 @@ import {
   buildViewLeaseHref,
 } from "@/features/admin/units/lib/lease-links";
 import { Link } from "@/i18n/routing";
-import type { Unit } from "@/lib/types/admin";
+import type { Lease, Unit } from "@/lib/types/admin";
 import { cn } from "@/lib/utils";
 
 const UNITS_BASE = "/admin/units";
 
 interface UnitRowActionsProps {
   unit: Unit;
+  /** Current or next lease; falls back to the API's activeLease. */
+  lease?: Lease | null;
   onDelete: () => void;
   disabled?: boolean;
   suggestedLeaseStartDate?: string;
@@ -22,16 +24,17 @@ interface UnitRowActionsProps {
 
 export function UnitRowActions({
   unit,
+  lease: leaseProp,
   onDelete,
   disabled,
   suggestedLeaseStartDate,
 }: UnitRowActionsProps) {
   const tc = useTranslations("admin.crud");
   const tp = useTranslations("admin.pages.units");
-  const lease = unit.activeLease ?? null;
+  const lease = leaseProp ?? unit.activeLease ?? null;
 
   const actionClass = cn(
-    "inline-flex size-10 items-center justify-center rounded-lg text-fg-2 transition-colors disabled:opacity-50",
+    "inline-flex size-10 items-center justify-center rounded-full text-fg-2 transition-colors disabled:opacity-50",
     disabled && "pointer-events-none opacity-50",
   );
 
@@ -40,31 +43,25 @@ export function UnitRowActions({
       {lease ? (
         <Link
           href={buildViewLeaseHref(lease.id)}
-          className={cn(
-            actionClass,
-            "hover:bg-success-soft/80 hover:text-success",
-          )}
+          className={cn(actionClass, "hover:bg-hover hover:text-fg")}
           aria-label={tp("viewLease")}
           title={tp("viewLease")}
         >
           <Icon name={adminPageIcons.leases} size={18} />
         </Link>
       ) : (
+        // An empty room's next step, so it gets a label, not a riddle icon.
         <Link
           href={buildCreateLeaseHref(unit.id, suggestedLeaseStartDate)}
-          className={cn(
-            actionClass,
-            "hover:bg-warning-soft/80 hover:text-brand",
-          )}
-          aria-label={tp("createLease")}
-          title={tp("createLease")}
+          className="mr-1 inline-flex h-9 items-center gap-1.5 rounded-full bg-fg px-3.5 text-sm font-medium text-white transition-colors hover:bg-ink-2"
         >
-          <Icon name="post_add" size={18} />
+          <Icon name="post_add" size={16} />
+          {tp("createLease")}
         </Link>
       )}
       <Link
         href={`${UNITS_BASE}/${unit.id}/edit`}
-        className={cn(actionClass, "hover:bg-hover hover:text-brand")}
+        className={cn(actionClass, "hover:bg-hover hover:text-fg")}
         aria-label={tc("editTitle")}
         title={tc("editTitle")}
       >

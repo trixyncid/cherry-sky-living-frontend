@@ -4,8 +4,8 @@ import { Toaster as Sonner, type ToasterProps } from "sonner";
 import { Icon } from "@/components/shared/Icon";
 
 /**
- * App toaster in the brand style (see `.cherry-toast` in globals.css): ink
- * card, coloured status icon tile, title + description, countdown bar.
+ * App toaster in the brand style (see `.cherry-toast` in globals.css): white
+ * card, status icon in its colour, ink title, muted description.
  */
 const Toaster = ({ ...props }: ToasterProps) => {
   return (

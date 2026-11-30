@@ -12,6 +12,7 @@ import {
   AdminFormActions,
   AdminFormError,
   AdminFormSection,
+  AdminLockedValue,
 } from "@/features/admin/components/admin-form-layout";
 import { useAdminShell } from "@/features/admin/components/admin-shell-context";
 import { UnitPreview } from "@/features/admin/components/form-previews";
@@ -207,29 +208,42 @@ export function UnitForm({ id }: { id?: string }) {
             ) : null}
 
             <AdminField label={t("unitType")} htmlFor="unit-type" required>
-              <AdminSelect
-                id="unit-type"
-                required
-                disabled={isEdit || !form.propertyId}
-                value={form.unitTypeId}
-                onChange={(e) =>
-                  setForm((f) => ({ ...f, unitTypeId: e.target.value }))
-                }
-              >
-                <option value="">
-                  {!form.propertyId && !isEdit
-                    ? t("selectPropertyFirst")
-                    : t("selectUnitType")}
-                </option>
-                {(isEdit ? unitTypes : availableUnitTypes).map((ut) => (
-                  <option key={ut.id} value={ut.id}>
-                    {ut.name}
-                    {resolveUnitTypePropertyName(ut, lookups) !== "—"
-                      ? ` — ${resolveUnitTypePropertyName(ut, lookups)}`
-                      : ""}
+              {isEdit ? (
+                <AdminLockedValue
+                  id="unit-type"
+                  value={(() => {
+                    const ut = unitTypes.find((u) => u.id === form.unitTypeId);
+                    if (!ut) return "—";
+                    const prop = resolveUnitTypePropertyName(ut, lookups);
+                    return prop !== "—" ? `${ut.name} — ${prop}` : ut.name;
+                  })()}
+                  hint={tp("lockedTypeHint")}
+                />
+              ) : (
+                <AdminSelect
+                  id="unit-type"
+                  required
+                  disabled={!form.propertyId}
+                  value={form.unitTypeId}
+                  onChange={(e) =>
+                    setForm((f) => ({ ...f, unitTypeId: e.target.value }))
+                  }
+                >
+                  <option value="">
+                    {!form.propertyId
+                      ? t("selectPropertyFirst")
+                      : t("selectUnitType")}
                   </option>
-                ))}
-              </AdminSelect>
+                  {availableUnitTypes.map((ut) => (
+                    <option key={ut.id} value={ut.id}>
+                      {ut.name}
+                      {resolveUnitTypePropertyName(ut, lookups) !== "—"
+                        ? ` — ${resolveUnitTypePropertyName(ut, lookups)}`
+                        : ""}
+                    </option>
+                  ))}
+                </AdminSelect>
+              )}
             </AdminField>
 
             <AdminField label={tp("roomNumber")} htmlFor="unit-name" required>

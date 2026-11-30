@@ -228,7 +228,7 @@ export function UnitTypesList() {
           action={
             <Link
               href={createHref}
-              className="admin-btn-primary mt-2 inline-flex h-11 items-center gap-2 rounded-md px-5 text-[15px] font-medium"
+              className="admin-btn-primary mt-2 inline-flex h-10 items-center gap-2 rounded-full px-5 text-sm font-medium"
             >
               <Icon name="add" size={18} />
               {t("add")}
@@ -244,7 +244,7 @@ export function UnitTypesList() {
                   <Icon
                     name={adminPageIcons.properties}
                     size={20}
-                    className="text-brand"
+                    className="text-fg-muted"
                   />
                   {property}
                   <span className="rounded-full bg-white px-2.5 py-0.5 text-sm font-normal text-fg-muted">
@@ -404,7 +404,7 @@ function NoPrice({ row }: { row: Row }) {
   return (
     <Link
       href={pricingHref(row)}
-      className="inline-flex items-center gap-1.5 rounded-full border border-dashed border-brand-line px-3 py-1 text-sm text-brand hover:bg-brand-tint"
+      className="inline-flex items-center gap-1.5 rounded-full border border-dashed border-danger/40 px-3 py-1 text-sm text-danger hover:bg-danger-soft"
     >
       <Icon name={adminPageIcons.pricing} size={15} />
       {ti("setPrice")}
@@ -425,105 +425,101 @@ function TypeCard({
   const ti = useTranslations("admin.pages.inventory");
   const { type } = row;
   const photos = countUnitTypeAttachments(type);
-  const full = row.total > 0 && row.vacant === 0;
+  // Full is the normal state; only free rooms earn a badge.
+  const vacantBadge =
+    row.vacant > 0 ? (
+      <span className="shrink-0 rounded-full bg-success-soft px-2.5 py-1 text-xs font-medium text-success">
+        {ti("vacantCount", { count: row.vacant })}
+      </span>
+    ) : null;
+  const sizeChip =
+    type.size != null ? (
+      <span className="flex items-center gap-1 rounded-full bg-hover px-2.5 py-1 text-xs text-fg-2">
+        <Icon name="square_foot" size={14} />
+        {type.size} m²
+      </span>
+    ) : null;
 
   return (
     <article className={cn(panel, "group flex flex-col overflow-hidden")}>
-      <div className="relative">
-        <Photo
-          src={row.photo}
-          alt={type.name}
-          fallbackLabel={ti("noPhoto")}
-          sizes="(min-width: 1280px) 30vw, (min-width: 640px) 45vw, 100vw"
-          className={cn(
-            "w-full transition-transform duration-700 group-hover:scale-[1.03]",
-            // Without a photo, a short strip is enough (phones got ~400px of blank).
-            row.photo ? "aspect-[16/10]" : "aspect-[16/5] sm:aspect-[16/10]",
-          )}
-        />
-        <div className="absolute left-3 top-3 flex gap-2">
-          {type.size != null ? (
-            <span className="flex items-center gap-1 rounded-full bg-white/90 px-2.5 py-1 text-xs font-medium text-fg">
-              <Icon name="square_foot" size={14} />
-              {type.size} m²
-            </span>
-          ) : null}
+      {/* No photo → no grey box; the card starts with the name. */}
+      {row.photo ? (
+        <div className="relative">
+          <Photo
+            src={row.photo}
+            alt={type.name}
+            sizes="(min-width: 1280px) 30vw, (min-width: 640px) 45vw, 100vw"
+            className="aspect-[16/10] w-full transition-transform duration-700 group-hover:scale-[1.03]"
+          />
           {photos > 1 ? (
-            <span className="flex items-center gap-1 rounded-full bg-black/35 px-2.5 py-1 text-xs text-white backdrop-blur">
+            <span className="absolute left-3 top-3 flex items-center gap-1 rounded-full bg-black/35 px-2.5 py-1 text-xs text-white backdrop-blur">
               <Icon name="photo_library" size={14} />
               {photos}
             </span>
           ) : null}
         </div>
-        <span
-          className={cn(
-            "absolute right-3 top-3 rounded-full px-2.5 py-1 text-xs font-semibold",
-            // Full is good news, so not the alarm red.
-            full ? "bg-ink text-white" : "bg-success-soft text-success",
-          )}
-        >
-          {full ? ti("full") : ti("vacantCount", { count: row.vacant })}
-        </span>
-      </div>
+      ) : null}
 
-      <div className="flex flex-1 flex-col gap-3 p-5">
+      <div className="flex flex-1 flex-col gap-4 p-5">
         <div>
-          <h4 className="text-lg font-medium tracking-tight text-fg">
-            {type.name}
-          </h4>
+          <div className="flex items-start justify-between gap-2">
+            <h4 className="text-lg text-fg">{type.name}</h4>
+            {vacantBadge}
+          </div>
           {type.description ? (
-            <p className="mt-0.5 line-clamp-2 text-sm text-fg-muted">
+            <p className="mt-1 line-clamp-2 text-sm text-fg-muted">
               {type.description}
             </p>
           ) : null}
+          {sizeChip ? <div className="mt-2 flex">{sizeChip}</div> : null}
         </div>
 
         <div>
           <p className="mb-1.5 text-xs text-fg-muted">
-            {ti("roomsVacant", { vacant: row.vacant, total: row.total })}
+            {row.vacant > 0
+              ? ti("roomsVacant", { vacant: row.vacant, total: row.total })
+              : ti("allLet", { total: row.total })}
           </p>
           <VacancyMeter vacant={row.vacant} total={row.total} />
         </div>
 
-        <div className="flex items-end justify-between gap-2 rounded-2xl bg-subtle px-4 py-3">
-          {row.monthly !== null ? (
-            <div>
-              <p className="text-xl font-medium text-fg tabular-nums">
-                {rupiah(row.monthly)}
-                <span className="text-sm font-normal text-fg-muted">
-                  {ti("perMonth")}
-                </span>
-              </p>
-              <p className="text-xs text-fg-muted tabular-nums">
-                {row.daily !== null
-                  ? `${rupiah(row.daily)}${ti("perDay")}`
-                  : ti("noDaily")}
-                {row.perSqm !== null
-                  ? ` · ${ti("perSqm", { price: rupiah(row.perSqm) })}`
-                  : ""}
-              </p>
-            </div>
-          ) : (
+        {row.monthly !== null ? (
+          <div className="border-t border-line pt-4">
+            <p className="font-[family-name:var(--font-outfit)] text-xl tabular-nums text-fg">
+              {rupiah(row.monthly)}
+              <span className="text-sm text-fg-muted">{ti("perMonth")}</span>
+            </p>
+            <p className="text-xs tabular-nums text-fg-muted">
+              {row.daily !== null
+                ? `${rupiah(row.daily)}${ti("perDay")}`
+                : ti("noDaily")}
+              {row.perSqm !== null
+                ? ` · ${ti("perSqm", { price: rupiah(row.perSqm) })}`
+                : ""}
+            </p>
+          </div>
+        ) : (
+          <div className="flex items-center justify-between gap-2 rounded-2xl bg-danger-soft px-4 py-3">
             <div>
               <p className="text-sm font-medium text-danger">{ti("noPrice")}</p>
-              <p className="text-xs text-fg-muted">{ti("missingHint")}</p>
+              <p className="text-xs text-fg-2">{ti("missingHint")}</p>
             </div>
-          )}
-          <Link
-            href={pricingHref(row)}
-            className="shrink-0 text-sm font-medium text-brand underline-offset-4 hover:underline"
-          >
-            {row.monthly !== null ? ti("editPrice") : ti("setPrice")}
-          </Link>
-        </div>
+            <Link
+              href={pricingHref(row)}
+              className="shrink-0 text-sm font-medium text-fg underline decoration-fg/30 underline-offset-4 hover:decoration-fg"
+            >
+              {ti("setPrice")}
+            </Link>
+          </div>
+        )}
 
         <div className="mt-auto flex items-center gap-2 pt-1">
           <Link
-            href={`/admin/units?propertyId=${encodeURIComponent(type.propertyId)}`}
-            className="inline-flex h-10 flex-1 items-center justify-center gap-2 rounded-md border border-line bg-white px-4 text-sm font-medium text-fg transition-colors hover:border-brand-line hover:text-brand"
+            href={`/admin/units?propertyId=${encodeURIComponent(type.propertyId)}&unitTypeId=${encodeURIComponent(type.id)}`}
+            className="inline-flex h-10 flex-1 items-center justify-center gap-2 rounded-full border border-line-strong bg-white px-4 text-sm font-medium text-fg transition-colors hover:bg-hover"
           >
-            <Icon name={adminPageIcons.properties} size={17} />
             {ti("viewRooms")}
+            <span className="tabular-nums text-fg-muted">{row.total}</span>
           </Link>
           <IconAction
             icon="edit"

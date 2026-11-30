@@ -13,7 +13,8 @@ import { Icon } from "@/components/shared/Icon";
 import { cn } from "@/lib/utils";
 
 interface LanguageSwitcherProps {
-  variant?: "navbar" | "sidebar";
+  /** "pill": the public-site 44px outline pill (redesign/26). */
+  variant?: "navbar" | "sidebar" | "pill";
   /** When true, navbar trigger uses styles for a light/solid navbar background. */
   isSolid?: boolean;
 }
@@ -72,23 +73,30 @@ export function LanguageSwitcher({
       {/* Trigger — flag plus code, so it reads as a language switch */}
       <motion.button
         type="button"
-        whileHover={{ scale: 1.08 }}
-        whileTap={{ scale: 0.93 }}
+        whileHover={variant === "pill" ? undefined : { scale: 1.08 }}
+        whileTap={variant === "pill" ? undefined : { scale: 0.93 }}
         onClick={() => setIsOpen(!isOpen)}
         aria-label={`Current language: ${currentLanguage.name}. Click to change.`}
         aria-expanded={isOpen}
         className={cn(
-          "flex items-center justify-center rounded-xl transition-all duration-300",
-          variant === "navbar"
+          "flex items-center justify-center rounded-[16px] transition-all duration-300",
+          variant === "pill"
             ? cn(
-                "h-9 gap-1.5 px-2",
-                isSolid ? "hover:bg-white/70" : "hover:bg-white/15",
+                "h-[44px] gap-2 rounded-full border px-3.5 font-ih-sans",
+                isSolid
+                  ? "border-ih-line bg-white text-ds-ink hover:bg-ih-gray"
+                  : "border-white/40 text-white hover:bg-white/10",
               )
-            : "h-10 gap-1.5 px-2.5 hover:bg-subtle",
+            : variant === "navbar"
+              ? cn(
+                  "h-9 gap-1.5 px-2",
+                  isSolid ? "hover:bg-white/70" : "hover:bg-white/15",
+                )
+              : "h-10 gap-1.5 px-2.5 hover:bg-subtle",
         )}
       >
         <span className={`fi fi-${currentLanguage.countryCode} text-xl`} />
-        <span className="text-xs font-semibold tracking-wide">
+        <span className="text-xs font-medium tracking-wide">
           {currentLanguage.code.toUpperCase()}
         </span>
       </motion.button>
@@ -101,7 +109,12 @@ export function LanguageSwitcher({
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -8, scale: 0.95 }}
             transition={{ duration: 0.15 }}
-            className="glass-overlay absolute right-0 top-full z-[80] mt-2 w-44 overflow-hidden rounded-xl p-1.5"
+            className={cn(
+              "absolute right-0 top-full z-[80] mt-2 w-48 overflow-hidden p-1.5",
+              variant === "pill"
+                ? "rounded-[18px] border border-ih-line bg-white font-ih-sans text-ds-ink shadow-[0_18px_40px_-18px_rgba(20,24,43,0.35)]"
+                : "glass-overlay rounded-[16px]",
+            )}
           >
             <div className="space-y-0.5">
               {LANGUAGES.map((language) => {
@@ -112,10 +125,14 @@ export function LanguageSwitcher({
                     type="button"
                     onClick={() => handleLanguageChange(language.code)}
                     className={cn(
-                      "flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors",
-                      isActive
-                        ? "admin-btn-primary"
-                        : "text-fg hover:bg-subtle",
+                      "flex w-full items-center gap-3 rounded-full px-3 py-2.5 text-sm font-medium transition-colors",
+                      variant === "pill"
+                        ? isActive
+                          ? "bg-ds-ink text-white"
+                          : "text-ds-ink hover:bg-ih-gray"
+                        : isActive
+                          ? "admin-btn-primary"
+                          : "text-fg hover:bg-subtle",
                     )}
                   >
                     <span className={`fi fi-${language.countryCode} text-xl`} />

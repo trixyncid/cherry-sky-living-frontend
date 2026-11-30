@@ -22,15 +22,8 @@ import { searchFiltersToApiParams } from "@/lib/api/public/search-contract";
 import { MONTHLY_DURATION_DAYS } from "@/lib/billing";
 import { getContactWhatsAppNumber } from "@/lib/contact";
 import { publicKeys } from "@/lib/query/keys";
+import { roomSlugs, toSlug } from "@/lib/slug";
 import type { Kost, SearchFilters, SearchUnitTypeResult } from "../types";
-
-function toSlug(value: string) {
-  return value
-    .toLowerCase()
-    .trim()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/(^-|-$)/g, "");
-}
 
 function finitePrices(pricings: PublicPricing[] | undefined): number[] {
   return (pricings ?? [])
@@ -69,7 +62,7 @@ function mapRoomTypePricings(pricings: PublicPricing[] | undefined) {
 }
 
 /** Placeholder only when a property/unit type has no uploaded images. */
-const EMPTY_IMAGE_PLACEHOLDER =
+export const EMPTY_IMAGE_PLACEHOLDER =
   "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=1200&h=800&fit=crop";
 
 function formatCapacityFromOccupancy(occupancies: number[]): string {
@@ -103,7 +96,9 @@ function mapPublicPropertyToKost(
   const propertyImageUrls =
     property.propertyAttachments?.map((a) => a.url).filter(Boolean) ?? [];
 
-  const roomTypes = unitTypes.map((ut) => {
+  const slugs = roomSlugs(unitTypes.map((ut) => ut.name));
+  const roomTypes = unitTypes.map((ut, i) => {
+    const slug = slugs[i] as string;
     const price = minPriceOf(publicDisplayPrices(ut.pricings)) || minPrice;
     const totalCount = ut.units?.length ?? 0;
     const availableCount = (ut.units ?? []).filter(
@@ -132,6 +127,16 @@ function mapPublicPropertyToKost(
       waitlistEnabled: false,
       images: unitTypeImages.length > 0 ? unitTypeImages : propertyImageUrls,
       description: ut.description?.trim() || undefined,
+      slug,
+      maxOccupants: occupancies.length ? Math.max(...occupancies) : 0,
+      web: {
+        descriptionEn: ut.descriptionEn,
+        taglineId: ut.taglineId,
+        taglineEn: ut.taglineEn,
+        bedType: ut.bedType,
+        bathroom: ut.bathroom,
+        features: ut.features ?? [],
+      },
     };
   });
 
@@ -150,8 +155,7 @@ function mapPublicPropertyToKost(
     id: property.id,
     name: property.name,
     slug: toSlug(property.name),
-    // Property gender/type is not in the public API yet.
-    type: undefined,
+    type: property.gender ?? undefined,
     description,
     location: {
       address: property.address,
@@ -161,13 +165,39 @@ function mapPublicPropertyToKost(
     images,
     thumbnail,
     roomTypes,
-    facilities: [],
+    facilities: (property.facilities ?? []).map((f, i) => ({
+      id: `facility-${i}`,
+      name: f.id || f.en,
+      nameEn: f.en || undefined,
+      icon: "check_circle",
+      category: "building" as const,
+      isPremium: false,
+    })),
     highlights: [],
+    tagline:
+      property.taglineId || property.taglineEn
+        ? { id: property.taglineId ?? "", en: property.taglineEn ?? "" }
+        : undefined,
+    localizedRules: property.rules ?? [],
+    mapsUrl: property.mapsUrl ?? undefined,
+    web: {
+      descriptionId: property.descriptionId,
+      descriptionEn: property.descriptionEn,
+      nearby: property.nearby ?? [],
+      goodFor: property.goodFor ?? [],
+      parking: property.parking,
+      kitchen: property.kitchen,
+      petsAllowed: property.petsAllowed,
+      housekeepingId: property.housekeepingId,
+      housekeepingEn: property.housekeepingEn,
+    },
     totalRooms,
     availableRooms,
     isFeatured: index < 2,
     whatsappNumber: getContactWhatsAppNumber(),
     deposit: property.depositAmount ?? undefined,
+    paymentDueDay: property.paymentDueDay,
+    lateFeePerDay: property.lateFeePerDay,
     createdAt: new Date(),
     updatedAt: new Date(),
   };

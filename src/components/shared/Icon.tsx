@@ -47,8 +47,13 @@ export function Icon({
     return <WhatsAppGlyph size={size} className={className} />;
   }
 
+  // The glyph is ligature text ("search", "chat"): hide it from screen
+  // readers unless the caller gives it a real label.
+  const labelled = Boolean(props["aria-label"]);
   return (
     <span
+      aria-hidden={labelled ? undefined : true}
+      role={labelled ? "img" : undefined}
       className={cn("material-symbols-outlined select-none", className)}
       style={{
         fontVariationSettings: `'FILL' ${filled ? 1 : 0}, 'wght' ${weight}, 'GRAD' 0, 'opsz' ${size}`,

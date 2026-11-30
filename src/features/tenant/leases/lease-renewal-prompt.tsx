@@ -1,6 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
+import { buttonClass } from "@/components/ds/Button";
 import { Icon } from "@/components/shared/Icon";
 import { formatDate } from "@/features/admin/lib/format";
 import {
@@ -106,7 +107,7 @@ export function LeaseRenewalPrompt({
               type="button"
               disabled={pending}
               onClick={() => void handleCancelRequest()}
-              className="mt-3 inline-flex items-center gap-1.5 rounded-md glass-control px-4 py-2 text-sm font-semibold text-fg-2 transition-colors hover:bg-white/80 disabled:opacity-50"
+              className={cn(buttonClass({ variant: "secondary" }), "mt-3")}
             >
               {pending ? t("submitting") : t("cancelRequest")}
             </button>
@@ -156,16 +157,15 @@ export function LeaseRenewalPrompt({
                 type="button"
                 disabled={pending}
                 onClick={() => void handleRenew()}
-                className="admin-btn-primary inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-sm font-semibold disabled:opacity-50"
+                className={buttonClass({})}
               >
-                <Icon name="check" size={18} />
                 {pending ? t("submitting") : t("yesRenew")}
               </button>
               <button
                 type="button"
                 disabled={pending}
                 onClick={() => void handleDismiss()}
-                className="glass-control inline-flex items-center gap-1.5 rounded-md px-4 py-2 text-sm font-semibold text-fg-2 transition-colors hover:bg-white/80 disabled:opacity-50"
+                className={buttonClass({ variant: "secondary" })}
               >
                 {pending ? t("submitting") : t("noRenew")}
               </button>
@@ -174,10 +174,9 @@ export function LeaseRenewalPrompt({
           {compact && (
             <Link
               href="/tenant/lease-renewals"
-              className="mt-2 inline-flex items-center gap-1 text-sm font-semibold text-brand hover:underline"
+              className="mt-2 inline-flex items-center gap-1.5 font-ih-sans text-[14px] font-medium text-ds-ink underline decoration-ds-ink/30 underline-offset-[5px] hover:decoration-ds-ink"
             >
               {t("respondNow")}
-              <Icon name="arrow_forward" size={16} />
             </Link>
           )}
         </div>

@@ -2,10 +2,11 @@
 
 import { useLocale, useTranslations } from "next-intl";
 import { useMemo } from "react";
+import { ButtonLink } from "@/components/ds/Button";
 import { Icon } from "@/components/shared/Icon";
 import { AdminAlert } from "@/features/admin/components/admin-alert";
 import { LeaseStatusBadge } from "@/features/admin/components/status-badge";
-import { Photo, panel, rupiah } from "@/features/admin/inventory/inventory-kit";
+import { Photo, panel } from "@/features/admin/inventory/inventory-kit";
 import { getErrorMessage } from "@/features/admin/lib/errors";
 import { formatDate, formatIdrTable } from "@/features/admin/lib/format";
 import { daysUntil, TermProgress } from "@/features/admin/operations/ops-kit";
@@ -24,6 +25,20 @@ import { cn } from "@/lib/utils";
 import { generateWhatsAppURL } from "@/lib/utils/format";
 
 type Phase = "current" | "upcoming" | "past";
+type PayTone = "paid" | "review" | "late" | "due" | "upcoming";
+
+const CARD = cn(panel, "flex flex-col p-5 sm:p-7");
+const CARD_TITLE =
+  "text-[13px] font-medium uppercase tracking-[0.08em] text-fg-muted";
+const TONE: Record<PayTone, string> = {
+  paid: "bg-success-soft text-success",
+  review: "bg-ih-gray text-fg-2",
+  late: "bg-danger-soft text-danger",
+  due: "bg-warning-soft text-warning",
+  upcoming: "bg-ih-gray text-fg-2",
+};
+
+const idr = (n: number) => `Rp ${formatIdrTable(n)}`;
 
 function phaseOf(lease: Lease, today: string): Phase {
   const start = lease.startDate.slice(0, 10);
@@ -39,9 +54,9 @@ function greetingKey(): "morning" | "afternoon" | "evening" {
 }
 
 /**
- * Tenant home — everything a resident checks most: where they live, what
- * they owe (and a one-tap WhatsApp to send proof), how long is left on the
- * lease, renewal decisions, and their lease history.
+ * Tenant home. One primary action (pay / send proof) sits beside the room,
+ * the stay timeline second, then a single help line. Navigation lives in the
+ * header, so the page carries no duplicate shortcut tiles.
  */
 export function TenantHome() {
   const t = useTranslations("tenant.home");
@@ -66,14 +81,18 @@ export function TenantHome() {
   const property = lease?.property ?? lease?.unit?.property;
   const kost = kosts.find((k) => k.id === lease?.propertyId);
   const firstName = user.name.split(" ")[0] || user.name;
+  const greeting = t("greeting", {
+    greeting: t(`greet.${isClient ? greetingKey() : "morning"}`),
+    name: firstName,
+  });
 
   if (isLoading) {
     return (
-      <div className="space-y-4">
-        <div className={cn(panel, "h-56 animate-pulse bg-white/70")} />
-        <div className="grid gap-4 md:grid-cols-2">
-          <div className={cn(panel, "h-48 animate-pulse bg-white/70")} />
-          <div className={cn(panel, "h-48 animate-pulse bg-white/70")} />
+      <div className="space-y-4" aria-busy>
+        <div className="h-64 animate-pulse rounded-[28px] bg-white/70" />
+        <div className="grid gap-4 lg:grid-cols-2">
+          <div className={cn(panel, "h-72 animate-pulse bg-white/70")} />
+          <div className={cn(panel, "h-72 animate-pulse bg-white/70")} />
         </div>
       </div>
     );
@@ -92,28 +111,24 @@ export function TenantHome() {
             "flex flex-col items-center gap-3 px-6 py-16 text-center",
           )}
         >
-          <span className="flex size-16 items-center justify-center rounded-full bg-brand-soft text-brand">
-            <Icon name="key" size={30} />
+          <span className="flex size-16 items-center justify-center rounded-full bg-ih-gray text-fg">
+            <Icon name="key" size={30} weight={300} />
           </span>
-          <h1 className="text-2xl font-medium tracking-tight">
-            {t("greeting", {
-              greeting: t(`greet.${isClient ? greetingKey() : "morning"}`),
-              name: firstName,
-            })}
+          <h1 className="text-[28px] leading-tight" suppressHydrationWarning>
+            {greeting}
           </h1>
-          <p className="text-lg font-medium text-fg">{t("noLease")}</p>
+          <p className="text-lg text-fg">{t("noLease")}</p>
           <p className="max-w-md text-[15px] text-fg-muted">
             {t("noLeaseHint")}
           </p>
-          <a
+          <ButtonLink
             href={generateWhatsAppURL(getContactWhatsAppNumber())}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-2 inline-flex h-11 items-center gap-2 rounded-md bg-[#25D366] px-5 text-[15px] font-medium text-white"
+            external
+            variant="whatsapp"
+            className="mt-2"
           >
-            <Icon name="whatsapp" size={18} />
             {t("contactManagement")}
-          </a>
+          </ButtonLink>
         </div>
       </div>
     );
@@ -131,108 +146,133 @@ export function TenantHome() {
       ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${propertyName}, ${address}`)}`
       : null;
 
-  // Payment — the bills due now (monthly leases), not the whole stay.
+  // Payment: the bills due now (monthly leases), not the whole stay.
   const payment = tenantPaymentView(lease);
-  const status = payment.status;
-  const late = payment.daysLate;
   const lateFee = payment.lateFee;
   const totalDue = payment.amount + lateFee;
+  const dueIn = payment.dueDate ? daysUntil(payment.dueDate) : null;
+  const tone: PayTone =
+    payment.status === "paid"
+      ? "paid"
+      : payment.status === "waiting_for_review"
+        ? "review"
+        : payment.daysLate > 0
+          ? "late"
+          : dueIn !== null && dueIn > 0
+            ? "upcoming"
+            : "due";
+  const toneLabel =
+    tone === "late"
+      ? t("lateBy", { count: payment.daysLate })
+      : tone === "upcoming"
+        ? t("state.upcoming", { count: dueIn ?? 0 })
+        : t(`state.${tone}`);
+
   const waIntro = { name: user.name, unit: unitName, property: propertyName };
   const proofUrl = generateWhatsAppURL(
     getContactWhatsAppNumber(),
-    t("waProof", { ...waIntro, amount: `Rp ${formatIdrTable(totalDue)}` }),
+    payment.dueDate
+      ? t("waProof", {
+          ...waIntro,
+          amount: idr(totalDue),
+          date: formatDate(payment.dueDate, locale),
+        })
+      : t("waProofNoDate", { ...waIntro, amount: idr(totalDue) }),
   );
   const helloUrl = generateWhatsAppURL(
     getContactWhatsAppNumber(),
     t("waHello", waIntro),
   );
 
-  // Lease time
+  // Stay
   const end = lease.endDate;
   const left = end ? daysUntil(end) : null;
-  const startsIn =
-    focus?.phase === "upcoming" ? daysUntil(lease.startDate) : null;
+  const upcoming = focus?.phase === "upcoming";
+  const startsIn = upcoming ? daysUntil(lease.startDate) : null;
   const showRenewal = getTenantRenewalView(lease) !== "none";
+  const monthlyRent = lease.unitPricing?.price ?? lease.amountDue ?? 0;
 
   return (
     <div className="space-y-4">
       <TenantIdentityReminder />
+
       {/* Hero: where you live */}
-      <section className="relative overflow-hidden rounded-lg bg-ink text-white">
+      <section className="relative isolate overflow-hidden rounded-[28px] bg-ds-ink text-white">
         <Photo
           src={kost?.thumbnail}
           alt=""
           sizes="(min-width: 1024px) 1200px, 100vw"
-          className="absolute inset-0 h-full w-full opacity-60"
+          className="absolute inset-0 -z-10 h-full w-full"
         />
-        <div className="absolute inset-0 bg-[linear-gradient(100deg,rgb(28_11_10/0.95)_0%,rgb(28_11_10/0.75)_45%,rgb(28_11_10/0.25)_100%)]" />
-        <div className="relative flex flex-col gap-6 p-5 sm:p-8 lg:flex-row lg:items-end lg:justify-between">
+        <div
+          aria-hidden
+          className="absolute inset-0 -z-10 bg-[linear-gradient(0deg,rgb(20_24_43/0.92)_0%,rgb(20_24_43/0.6)_60%,rgb(20_24_43/0.25)_100%)] lg:bg-[linear-gradient(90deg,rgb(20_24_43/0.92)_0%,rgb(20_24_43/0.7)_50%,rgb(20_24_43/0.2)_100%)]"
+        />
+        <div className="flex min-h-[15rem] flex-col justify-end gap-6 p-6 sm:min-h-[17rem] sm:p-8 lg:flex-row lg:items-end lg:justify-between lg:p-10">
           <div className="max-w-xl">
-            <p className="text-sm text-white/70" suppressHydrationWarning>
-              {t("greeting", {
-                greeting: t(`greet.${isClient ? greetingKey() : "morning"}`),
-                name: firstName,
-              })}
+            <p className="text-[15px] text-white/75" suppressHydrationWarning>
+              {greeting}
             </p>
-            <h1 className="mt-2 text-[clamp(1.75rem,3.2vw,2.6rem)] font-medium leading-[1.08] tracking-[-0.03em]">
+            <h1 className="mt-2 text-[clamp(2rem,3.6vw,2.9rem)] leading-[1.05]">
               {t("roomLine", { unit: unitName })}
-              <span className="block text-white/60">{propertyName}</span>
+              <span className="text-white/55"> · {propertyName}</span>
             </h1>
-            {address ? (
-              <p className="mt-3 flex items-start gap-1.5 text-[15px] text-white/80">
-                <Icon
-                  name="location_on"
-                  size={18}
-                  className="mt-0.5 shrink-0"
-                />
-                {address}
-              </p>
-            ) : null}
+            <p className="mt-3 flex flex-wrap items-center gap-x-2 gap-y-1 text-[15px] text-white/80">
+              {lease.unit?.unitType?.name ? (
+                <span>{lease.unit.unitType.name}</span>
+              ) : null}
+              {lease.unit?.unitType?.name && address ? (
+                <span aria-hidden className="text-white/40">
+                  ·
+                </span>
+              ) : null}
+              {address ? <span>{address}</span> : null}
+            </p>
           </div>
-          <div className="flex flex-wrap gap-2">
-            {lease.unit?.unitType?.name ? (
-              <span className="inline-flex h-10 items-center gap-1.5 rounded-md border border-white/15 bg-white/10 px-4 text-sm backdrop-blur-md">
-                <Icon name="bed" size={16} />
-                {lease.unit.unitType.name}
-              </span>
-            ) : null}
-            {mapsUrl ? (
-              <a
-                href={mapsUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex h-10 items-center gap-1.5 rounded-md bg-white px-4 text-sm font-medium text-brand hover:bg-brand-soft"
-              >
-                <Icon name="directions" size={16} />
-                {t("directions")}
-              </a>
-            ) : null}
-          </div>
+          {mapsUrl ? (
+            <ButtonLink
+              href={mapsUrl}
+              external
+              onDark
+              icon="directions"
+              className="self-start lg:self-auto"
+            >
+              {t("directions")}
+            </ButtonLink>
+          ) : null}
         </div>
       </section>
 
       {showRenewal ? <LeaseRenewalPrompt lease={lease} /> : null}
 
-      <div className="grid gap-4 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
-        {/* Payment */}
-        <section className={cn(panel, "flex flex-col gap-4 p-5 sm:p-6")}>
-          <div className="flex items-start justify-between gap-3">
-            <h2 className="text-lg font-medium tracking-tight">
+      <div className="grid gap-4 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
+        {/* Payment: the page's one primary action */}
+        <section aria-labelledby="pay-title" className={CARD}>
+          <div className="flex items-center justify-between gap-3">
+            <h2 id="pay-title" className={CARD_TITLE}>
               {t("payment")}
             </h2>
-            <LeaseStatusBadge status={status} />
+            <span
+              className={cn(
+                "rounded-full px-3 py-1 text-[13px] font-medium",
+                TONE[tone],
+              )}
+            >
+              {toneLabel}
+            </span>
           </div>
-          {status === "paid" ? (
-            <div className="flex items-center gap-4 rounded-2xl bg-success-soft p-4">
+
+          {tone === "paid" ? (
+            <div className="mt-6 flex items-start gap-4">
               <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-success-soft text-success">
-                <Icon name="verified" size={26} />
+                <Icon name="check" size={24} />
               </span>
               <div>
-                <p className="text-lg font-medium text-success">{t("paid")}</p>
-                <p className="text-sm text-fg-2">
+                <p className="text-[22px] leading-tight text-fg">{t("paid")}</p>
+                <p className="mt-1 text-[15px] text-fg-muted">
                   {payment.next
                     ? t("nextBill", {
-                        amount: rupiah(payment.next.amount),
+                        amount: idr(payment.next.amount),
                         date: formatDate(payment.next.dueDate, locale),
                       })
                     : t("paidHint")}
@@ -241,79 +281,71 @@ export function TenantHome() {
             </div>
           ) : (
             <>
-              <div>
-                <p className="text-sm text-fg-muted">
-                  {status === "waiting_for_review"
-                    ? t("reviewLabel")
-                    : t("dueLabel")}
+              <p className="mt-6 text-[15px] text-fg-muted">
+                {tone === "review" ? t("reviewLabel") : t("dueLabel")}
+              </p>
+              <p className="mt-1 font-[family-name:var(--font-outfit)] text-[clamp(2.25rem,4vw,3rem)] leading-none tracking-[-0.03em] tabular-nums">
+                {idr(totalDue)}
+              </p>
+              {payment.dueDate ? (
+                <p className="mt-3 text-[15px] text-fg-2">
+                  {t("dueBy", { date: formatDate(payment.dueDate, locale) })}
                 </p>
-                <p className="mt-1 text-[clamp(1.9rem,3vw,2.4rem)] font-medium leading-none tracking-[-0.03em] tabular-nums">
-                  Rp {formatIdrTable(totalDue)}
-                </p>
-                <div className="mt-3 flex flex-wrap gap-2 text-sm">
-                  {payment.dueDate ? (
-                    <span className="rounded-full bg-subtle px-3 py-1 text-fg-2">
-                      {t("dueBy", {
-                        date: formatDate(payment.dueDate, locale),
-                      })}
-                    </span>
-                  ) : null}
-                  {late > 0 ? (
-                    <span className="rounded-md bg-brand-soft px-3 py-1 font-medium text-danger">
-                      {t("lateBy", { count: late })}
-                    </span>
-                  ) : null}
-                  {lateFee > 0 ? (
-                    <span className="rounded-full bg-brand-soft px-3 py-1 text-danger">
-                      {t("lateFee", { amount: rupiah(lateFee) })}
-                    </span>
-                  ) : null}
-                </div>
+              ) : null}
+              {lateFee > 0 ? (
+                <dl className="mt-4 space-y-1.5 rounded-2xl bg-ih-gray p-4 text-[14px]">
+                  <div className="flex justify-between">
+                    <dt className="text-fg-muted">{t("rent")}</dt>
+                    <dd className="tabular-nums">{idr(payment.amount)}</dd>
+                  </div>
+                  <div className="flex justify-between text-danger">
+                    <dt>{t("lateFeeLabel")}</dt>
+                    <dd className="tabular-nums">{idr(lateFee)}</dd>
+                  </div>
+                </dl>
+              ) : null}
+              <div className="mt-6">
+                {tone === "review" ? (
+                  <p className="flex items-start gap-3 rounded-2xl bg-ih-gray p-4 text-[15px] text-fg-2">
+                    <Icon
+                      name="hourglass_top"
+                      size={20}
+                      weight={300}
+                      className="mt-0.5 shrink-0"
+                    />
+                    {t("reviewHint")}
+                  </p>
+                ) : (
+                  <ButtonLink href={proofUrl} external variant="whatsapp" full>
+                    {t("sendProof")}
+                  </ButtonLink>
+                )}
               </div>
-              {status === "waiting_for_review" ? (
-                <p className="flex items-center gap-2 rounded-lg border border-brand-line bg-brand-tint p-4 text-[15px] text-fg-2">
-                  <Icon
-                    name="hourglass_top"
-                    size={20}
-                    className="shrink-0 text-brand"
-                  />
-                  {t("reviewHint")}
-                </p>
-              ) : (
-                <a
-                  href={proofUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex h-12 items-center justify-center gap-2 rounded-md bg-[#25D366] px-5 text-[15px] font-medium text-white transition-opacity hover:opacity-90"
-                >
-                  <Icon name="whatsapp" size={20} />
-                  {t("sendProof")}
-                </a>
-              )}
             </>
           )}
-          <p className="mt-auto text-sm text-fg-muted">
-            {t("monthlyRent")}:{" "}
-            <span className="font-medium text-fg">
-              {rupiah(lease.unitPricing?.price ?? lease.amountDue ?? 0)}
-            </span>
-          </p>
+
+          <div className="mt-auto pt-6">
+            <div className="flex justify-between gap-4 border-t border-line pt-4 text-[14px]">
+              <span className="text-fg-muted">{t("monthlyRent")}</span>
+              <span className="tabular-nums">{idr(monthlyRent)}</span>
+            </div>
+          </div>
         </section>
 
-        {/* Lease time */}
-        <section className={cn(panel, "flex flex-col gap-4 p-5 sm:p-6")}>
-          <h2 className="text-lg font-medium tracking-tight">
+        {/* Stay */}
+        <section aria-labelledby="stay-title" className={CARD}>
+          <h2 id="stay-title" className={CARD_TITLE}>
             {t("leaseTime")}
           </h2>
-          <div className="flex items-end gap-3">
-            <p className="text-[clamp(2.4rem,4vw,3.2rem)] font-medium leading-none tracking-[-0.04em] tabular-nums text-brand">
+          <div className="mt-6 flex items-end gap-3">
+            <p className="font-[family-name:var(--font-outfit)] text-[clamp(2.75rem,5vw,3.5rem)] leading-none tracking-[-0.04em] tabular-nums">
               {startsIn !== null
                 ? startsIn
                 : left !== null
                   ? Math.max(0, left)
                   : "—"}
             </p>
-            <p className="pb-1 text-[15px] text-fg-2">
+            <p className="pb-1.5 text-[15px] text-fg-2">
               {startsIn !== null
                 ? t("daysUntilStart")
                 : left !== null && left < 0
@@ -321,97 +353,81 @@ export function TenantHome() {
                   : t("daysLeft")}
             </p>
           </div>
-          {end ? (
-            <TermProgress start={lease.startDate} end={end} className="h-2" />
+          {end && !upcoming ? (
+            <TermProgress
+              start={lease.startDate}
+              end={end}
+              className="mt-5 h-1.5"
+            />
           ) : null}
-          <div className="flex justify-between text-sm text-fg-muted">
-            <span>{formatDate(lease.startDate, locale)}</span>
-            <span>{end ? formatDate(end, locale) : "—"}</span>
-          </div>
-          <div className="mt-auto grid grid-cols-1 gap-2 min-[420px]:grid-cols-2">
-            <Link
+          <dl className="mt-5 grid grid-cols-2 gap-4 border-t border-line pt-4">
+            <div>
+              <dt className="text-[13px] text-fg-muted">{t("moveIn")}</dt>
+              <dd className="mt-0.5 text-[15px]">
+                {formatDate(lease.startDate, locale)}
+              </dd>
+            </div>
+            <div className="text-right">
+              <dt className="text-[13px] text-fg-muted">{t("moveOut")}</dt>
+              <dd className="mt-0.5 text-[15px]">
+                {end ? formatDate(end, locale) : "—"}
+              </dd>
+            </div>
+          </dl>
+          <div className="mt-auto pt-6">
+            <ButtonLink
               href={`/tenant/leases/${lease.id}`}
-              className="inline-flex h-11 items-center justify-center gap-2 rounded-md bg-brand px-4 text-[15px] font-medium text-white hover:bg-brand-hover"
+              variant="secondary"
+              full
             >
-              <Icon name="description" size={18} />
               {t("viewLease")}
-            </Link>
-            <a
-              href={helloUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex h-11 items-center justify-center gap-2 rounded-md border border-line bg-white px-4 text-[15px] font-medium text-fg hover:border-brand-line hover:text-brand"
-            >
-              <Icon name="chat" size={18} />
-              {t("contactManagement")}
-            </a>
+            </ButtonLink>
           </div>
         </section>
       </div>
 
-      {/* Quick links */}
-      <section className="hidden grid-cols-4 gap-3 lg:grid">
-        {(
-          [
-            ["description", "/tenant/leases", "myLeases"],
-            ["autorenew", "/tenant/lease-renewals", "renewals"],
-            ["folder_open", `/tenant/leases/${lease.id}`, "documents"],
-            ["person", "/tenant/profile", "profile"],
-          ] as const
-        ).map(([icon, href, key]) => (
-          <Link
-            key={key}
-            href={href}
-            className={cn(
-              panel,
-              "group flex items-center gap-3 p-4 transition-colors",
-            )}
-          >
-            <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-subtle text-brand transition-colors group-hover:bg-brand group-hover:text-white">
-              <Icon name={icon} size={20} />
-            </span>
-            <span className="text-[15px] font-medium text-fg">
-              {t(`quick.${key}`)}
-            </span>
-          </Link>
-        ))}
+      {/* Help */}
+      <section className="flex flex-col gap-4 rounded-[20px] border border-line p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
+        <div>
+          <h2 className="text-[18px] leading-snug">{t("help.title")}</h2>
+          <p className="mt-1 text-[15px] text-fg-muted">{t("help.body")}</p>
+        </div>
+        <ButtonLink
+          href={helloUrl}
+          external
+          variant="secondary"
+          icon="chat"
+          className="shrink-0 bg-white"
+        >
+          {t("contactManagement")}
+        </ButtonLink>
       </section>
 
       {/* History */}
       {history.length > 1 ? (
-        <section className={cn(panel, "p-5 sm:p-6")}>
-          <h2 className="mb-4 text-lg font-medium tracking-tight">
+        <section aria-labelledby="history-title" className={CARD}>
+          <h2 id="history-title" className={cn(CARD_TITLE, "mb-4")}>
             {t("history")}
           </h2>
-          <ol className="relative space-y-3 before:absolute before:bottom-3 before:left-[0.6rem] before:top-3 before:w-px before:bg-line">
+          <ul className="divide-y divide-line">
             {history.map(({ lease: l, phase }) => (
-              <li key={l.id} className="relative flex items-start gap-4 pl-8">
-                <span
-                  className={cn(
-                    "absolute left-0 top-1.5 size-5 rounded-full border-4 border-white",
-                    phase === "current"
-                      ? "bg-brand"
-                      : phase === "upcoming"
-                        ? "bg-brand-line"
-                        : "bg-line-strong",
-                  )}
-                />
+              <li key={l.id}>
                 <Link
                   href={`/tenant/leases/${l.id}`}
-                  className="flex flex-1 flex-wrap items-center justify-between gap-2 rounded-2xl bg-subtle px-4 py-3 hover:bg-hover"
+                  className="-mx-3 flex flex-wrap items-center justify-between gap-2 rounded-2xl px-3 py-3.5 transition-colors hover:bg-ih-gray"
                 >
                   <span>
-                    <span className="block text-[15px] font-medium">
-                      {l.unit?.name ?? "—"} ·{" "}
+                    <span className="block text-[15px]">
+                      {t("roomLine", { unit: l.unit?.name ?? "—" })} ·{" "}
                       {(l.property ?? l.unit?.property)?.name ?? ""}
                     </span>
-                    <span className="block text-sm text-fg-muted">
-                      {formatDate(l.startDate, locale)} →{" "}
+                    <span className="block text-[14px] text-fg-muted">
+                      {formatDate(l.startDate, locale)} –{" "}
                       {l.endDate ? formatDate(l.endDate, locale) : "—"}
                     </span>
                   </span>
                   <span className="flex items-center gap-2">
-                    <span className="rounded-full bg-white px-2.5 py-0.5 text-xs text-fg-2">
+                    <span className="rounded-full bg-ih-gray px-3 py-1 text-[13px] text-fg-2">
                       {t(`phase.${phase}`)}
                     </span>
                     <LeaseStatusBadge status={l.status} />
@@ -419,7 +435,7 @@ export function TenantHome() {
                 </Link>
               </li>
             ))}
-          </ol>
+          </ul>
         </section>
       ) : null}
     </div>

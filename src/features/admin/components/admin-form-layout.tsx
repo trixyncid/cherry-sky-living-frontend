@@ -3,7 +3,6 @@
 import { useTranslations } from "next-intl";
 import { Icon } from "@/components/shared/Icon";
 import { AdminAlert } from "@/features/admin/components/admin-alert";
-import { useCurrentPageIcon } from "@/features/admin/lib/nav-state";
 import { Link } from "@/i18n/routing";
 import { cn } from "@/lib/utils";
 
@@ -39,7 +38,6 @@ export function AdminDetailPage({
   aside?: React.ReactNode;
 }) {
   const t = useTranslations("admin.form");
-  const pageIcon = useCurrentPageIcon();
   const twoCol = Boolean(aside);
 
   return (
@@ -50,46 +48,23 @@ export function AdminDetailPage({
         className,
       )}
     >
+      {/* The top bar already shows Section › Page; here: back, what you're
+          doing, and the title. */}
       <header className="mb-6 flex items-start gap-3 sm:gap-4">
         <Link
           href={backHref}
           aria-label={backLabel}
           title={backLabel}
-          className="mt-1 flex size-11 shrink-0 items-center justify-center rounded-full border border-line bg-white text-fg-2 transition-colors hover:border-brand-line hover:text-brand"
+          className="mt-0.5 flex size-11 shrink-0 items-center justify-center rounded-full border border-line bg-white text-fg-2 transition-colors hover:bg-hover hover:text-fg"
         >
           <Icon name="arrow_back" size={20} />
         </Link>
         <div className="min-w-0 flex-1">
-          <nav
-            aria-label={t("breadcrumb")}
-            className="flex flex-wrap items-center gap-1.5 text-sm text-fg-muted"
-          >
-            <Link
-              href={backHref}
-              className="inline-flex items-center gap-1.5 hover:text-brand"
-            >
-              {pageIcon ? (
-                <Icon name={pageIcon} size={16} className="text-brand" />
-              ) : null}
-              {section ?? backLabel}
-            </Link>
-            {mode ? (
-              <>
-                <Icon name="chevron_right" size={16} aria-hidden />
-                <span
-                  className={cn(
-                    "rounded-full px-2.5 py-0.5 text-xs font-medium",
-                    mode === "create" && "bg-success-soft text-success",
-                    mode === "edit" && "bg-brand-soft text-brand",
-                    mode === "view" && "bg-hover text-fg-2",
-                  )}
-                >
-                  {t(`mode.${mode}`)}
-                </span>
-              </>
-            ) : null}
-          </nav>
-          <h1 className="mt-1 truncate text-[clamp(1.5rem,2.2vw,1.875rem)] font-semibold tracking-[-0.025em] text-fg">
+          <p className="text-sm text-fg-muted">
+            {section ?? backLabel}
+            {mode ? ` · ${t(`mode.${mode}`)}` : null}
+          </p>
+          <h1 className="mt-0.5 truncate text-[clamp(1.5rem,2.2vw,1.875rem)] font-medium tracking-[-0.02em] text-fg">
             {title}
           </h1>
           {description ? (
@@ -103,9 +78,7 @@ export function AdminDetailPage({
       {twoCol ? (
         <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_22rem]">
           <div className="min-w-0">{children}</div>
-          <aside className="space-y-4 max-lg:order-first lg:sticky lg:top-4">
-            {aside}
-          </aside>
+          <aside className="space-y-4 lg:sticky lg:top-4">{aside}</aside>
         </div>
       ) : (
         children
@@ -147,7 +120,7 @@ export function AdminFormSection({
             aria-hidden
             className="form-step-num mt-0.5 hidden size-8 shrink-0 items-center justify-center rounded-full bg-brand text-sm font-semibold text-white"
           />
-          <span className="form-step-icon mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-full bg-hover text-brand">
+          <span className="form-step-icon mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-full bg-hover text-fg-2">
             <Icon name={icon} size={18} />
           </span>
           <div className="min-w-0">
@@ -196,7 +169,7 @@ export function AdminFormActions({
     // phones for the tab bar, pb-12 on desktop) — subtract it so the bar
     // lands just above the tab bar / near the bottom edge.
     <div className="sticky bottom-[calc(max(0.75rem,env(safe-area-inset-bottom))+5.25rem-8rem)] z-20 lg:bottom-[-2rem]">
-      <div className="flex flex-col gap-2 rounded-lg border border-line bg-white/95 p-2.5 sm:gap-3 sm:p-3 shadow-[0_18px_40px_-20px_rgb(22_16_38/0.35)] backdrop-blur-md sm:flex-row sm:items-center sm:justify-between sm:pl-5">
+      <div className="flex flex-col gap-2 rounded-[22px] border border-line bg-white/95 p-2.5 sm:gap-3 sm:p-3 shadow-[0_18px_40px_-20px_rgb(22_16_38/0.35)] backdrop-blur-md sm:flex-row sm:items-center sm:justify-between sm:pl-5">
         <p
           className={cn(
             "items-center gap-2 text-sm text-fg-muted",
@@ -226,7 +199,7 @@ export function AdminFormActions({
           <Link
             href={cancelHref}
             className={cn(
-              "inline-flex h-11 flex-1 items-center justify-center whitespace-nowrap rounded-md border border-line bg-white px-4 text-sm font-medium sm:px-5 sm:text-[15px] text-fg-2 transition-colors hover:border-brand-line hover:text-brand sm:flex-none",
+              "inline-flex h-11 flex-1 items-center justify-center whitespace-nowrap rounded-full border border-line-strong bg-white px-4 text-sm font-medium sm:px-5 sm:text-[15px] text-fg transition-colors hover:bg-hover sm:flex-none",
               pending && "pointer-events-none opacity-50",
             )}
           >
@@ -235,7 +208,7 @@ export function AdminFormActions({
           <button
             type="submit"
             disabled={pending || submitDisabled}
-            className="inline-flex h-11 min-w-0 flex-[2] items-center justify-center gap-2 whitespace-nowrap rounded-md bg-brand px-4 text-sm font-medium sm:px-6 sm:text-[15px] text-white transition-colors hover:bg-brand-hover disabled:cursor-not-allowed disabled:bg-line-strong disabled:shadow-none sm:flex-none"
+            className="inline-flex h-11 min-w-0 flex-[2] items-center justify-center gap-2 whitespace-nowrap rounded-full bg-brand px-4 text-sm font-medium sm:px-6 sm:text-[15px] text-white transition-colors hover:bg-brand-hover disabled:cursor-not-allowed disabled:bg-line-strong disabled:shadow-none sm:flex-none"
           >
             {pending ? (
               <span className="size-4 animate-spin rounded-full border-2 border-white/40 border-t-white" />
@@ -253,4 +226,31 @@ export function AdminFormActions({
 export function AdminFormError({ message }: { message?: string | null }) {
   if (!message) return null;
   return <AdminAlert message={message} />;
+}
+
+/**
+ * A value fixed after creation (e.g. a room's type). Shown as text with a
+ * lock, not a greyed-out select that reads like an empty placeholder.
+ */
+export function AdminLockedValue({
+  id,
+  value,
+  hint,
+}: {
+  id?: string;
+  value: string;
+  hint: string;
+}) {
+  return (
+    <div>
+      <p
+        id={id}
+        className="flex min-h-11 items-center gap-2 rounded-full bg-subtle px-4 text-[15px] text-fg"
+      >
+        <Icon name="lock" size={16} className="shrink-0 text-fg-muted" />
+        <span className="truncate">{value}</span>
+      </p>
+      <p className="mt-1.5 text-xs text-fg-muted">{hint}</p>
+    </div>
+  );
 }

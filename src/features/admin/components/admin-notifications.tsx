@@ -14,6 +14,7 @@ import {
   type AdminTaskKind,
   useAdminTasks,
 } from "@/features/admin/lib/nav-state";
+import { useIsClient } from "@/features/admin/overview/use-is-client";
 import { Link } from "@/i18n/routing";
 import { cn } from "@/lib/utils";
 
@@ -56,34 +57,39 @@ export function AdminNotifications({ className }: { className?: string }) {
   const tasks = useAdminTasks();
   const [open, setOpen] = useState(false);
   const total = tasks.total;
+  const isClient = useIsClient();
+
+  const bell = (
+    <button
+      type="button"
+      className={cn("relative", className)}
+      aria-label={
+        total > 0 ? t("buttonLabelCount", { count: total }) : t("title")
+      }
+    >
+      <Icon name="notifications" size={20} filled={total > 0} />
+      {total > 0 ? (
+        <span className="absolute -right-0.5 -top-0.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-danger px-1 text-xs font-semibold leading-none text-white tabular-nums ring-2 ring-panel">
+          {total > 99 ? "99+" : total}
+        </span>
+      ) : null}
+    </button>
+  );
+  // Radix ids differ between server and client; build the popover after mount.
+  if (!isClient) return bell;
 
   return (
     <Popover open={open} onOpenChange={setOpen}>
-      <PopoverTrigger asChild>
-        <button
-          type="button"
-          className={cn("relative", className)}
-          aria-label={
-            total > 0 ? t("buttonLabelCount", { count: total }) : t("title")
-          }
-        >
-          <Icon name="notifications" size={20} filled={total > 0} />
-          {total > 0 ? (
-            <span className="absolute -right-0.5 -top-0.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-brand px-1 text-xs font-semibold leading-none text-white tabular-nums ring-2 ring-panel">
-              {total > 99 ? "99+" : total}
-            </span>
-          ) : null}
-        </button>
-      </PopoverTrigger>
+      <PopoverTrigger asChild>{bell}</PopoverTrigger>
       <PopoverContent
         align="end"
         sideOffset={8}
-        className="w-[min(23rem,calc(100vw-1.5rem))] rounded-2xl border-line bg-white p-0 shadow-xl"
+        className="w-[min(23rem,calc(100vw-1.5rem))] rounded-[20px] border-line bg-white p-0 shadow-xl"
       >
         <div className="flex items-center justify-between gap-3 border-b border-line px-4 py-3">
           <p className="text-sm font-semibold text-fg">{t("title")}</p>
           {total > 0 ? (
-            <span className="rounded-full bg-brand-soft px-2 py-0.5 text-xs font-semibold text-brand tabular-nums">
+            <span className="rounded-full bg-hover px-2 py-0.5 text-xs font-medium text-fg-2 tabular-nums">
               {t("toDo", { count: total })}
             </span>
           ) : null}
@@ -113,7 +119,7 @@ export function AdminNotifications({ className }: { className?: string }) {
                       <Link
                         href={group.viewAll}
                         onClick={() => setOpen(false)}
-                        className="text-xs font-medium text-brand hover:underline"
+                        className="text-xs font-medium text-fg underline decoration-fg/30 underline-offset-2 hover:decoration-fg"
                       >
                         {t("viewAll")}
                       </Link>
@@ -166,7 +172,7 @@ function TaskRow({
       onClick={onNavigate}
       className="flex items-center gap-3 rounded-xl px-2 py-2 transition-colors hover:bg-hover"
     >
-      <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-brand-soft text-brand">
+      <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-hover text-fg-2">
         <Icon name={icon} size={18} />
       </span>
       <span className="min-w-0 flex-1">

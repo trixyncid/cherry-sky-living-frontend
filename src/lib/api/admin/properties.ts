@@ -2,7 +2,10 @@ import { apiFetch } from "@/lib/api/client";
 import type {
   ApiDataResponse,
   ApiListResponse,
+  LocalizedText,
   Property,
+  PropertyGender,
+  PropertyWebsiteDetails,
 } from "@/lib/types/admin";
 
 export async function listProperties(): Promise<Property[]> {
@@ -26,7 +29,13 @@ export type PropertyPaymentInput = {
   renewalConfirmDaysBeforeEnd?: number;
   /** null clears it. */
   depositAmount?: number | null;
-};
+  taglineId?: string | null;
+  taglineEn?: string | null;
+  gender?: PropertyGender | null;
+  mapsUrl?: string | null;
+  facilities?: LocalizedText[];
+  rules?: LocalizedText[];
+} & PropertyWebsiteDetails;
 
 export async function createProperty(
   input: PropertyPaymentInput,

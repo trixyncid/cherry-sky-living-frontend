@@ -1,471 +1,427 @@
-import { GState, jsPDF } from "jspdf";
+import { jsPDF } from "jspdf";
 import {
+  type BillStatus,
+  type InvoiceT,
   type LeaseInvoiceModel,
   leaseInvoiceFileName,
 } from "@/features/admin/leases/build-lease-invoice";
 
-export type LeaseInvoicePdfLabels = {
-  title: string;
-  invoiceNumber: string;
-  issuedOn: string;
-  billTo: string;
-  property: string;
-  unit: string;
-  period: string;
-  paymentDue: string;
-  status: string;
-  description: string;
-  amount: string;
-  totalDue: string;
-  totalPaid: string;
-  notes: string;
-  thankYou: string;
-  subtotal?: string;
-  /** Totals row label (e.g. "Total"), shown for every status. */
-  total?: string;
-  amountPaid?: string;
-  balanceDue?: string;
-  /** Stamp text for unpaid bills past their due date. */
-  overdueStamp?: string;
-  formatMoney: (amount: number) => string;
-  formatIssuedDate: (value: Date) => string;
-};
+/** Side-by-side logo (ink on transparent), 720×173 px. */
+const LOGO_URL = "/brand/cherry-sky-logo.png";
+const LOGO_RATIO = 173 / 720;
 
-/** Wordmark logo (burgundy on transparent), 720×205 px. */
-const LOGO_URL = "/brand/invoice-logo.png";
-const LOGO_RATIO = 205 / 720;
+/** The portal's typefaces (globals.css .portal-ds): Inter Tight body, Outfit headings. */
+const FONT_FILES = {
+  regular: "/fonts/invoice/InterTight-Regular.ttf",
+  semibold: "/fonts/invoice/InterTight-SemiBold.ttf",
+  display: "/fonts/invoice/Outfit-Medium.ttf",
+} as const;
+type Face = keyof typeof FONT_FILES;
+export type InvoiceAssets = {
+  logo: string | null;
+  /** Base64 TTFs; any missing face falls back to Helvetica. */
+  fonts: Partial<Record<Face, string>>;
+};
 
 const PAGE_W = 210;
 const PAGE_H = 297;
 const M = 20;
 const RIGHT = PAGE_W - M;
 const CONTENT_W = RIGHT - M;
+const FOOT_Y = PAGE_H - 24;
+/** Lowest y body content may reach before the footer. */
+const BODY_END = FOOT_Y - 8;
 
 type Rgb = readonly [number, number, number];
 
-// Brand tokens shared with the website and admin (globals.css --adm-*).
-const INK: Rgb = [11, 11, 13];
-const BODY: Rgb = [40, 40, 44];
-const MUTED: Rgb = [110, 110, 118];
-const RULE: Rgb = [214, 214, 219];
-const HAIRLINE: Rgb = [234, 234, 237];
-const BRAND: Rgb = [122, 22, 48];
-const BRAND_TINT: Rgb = [249, 240, 243];
-const SUCCESS: Rgb = [27, 110, 67];
-const DANGER: Rgb = [180, 35, 24];
+// Portal tokens (globals.css body:has(.portal-ds)).
+const INK: Rgb = [20, 24, 43]; // --adm-ink
+const BODY: Rgb = [61, 61, 69]; // --adm-fg-2
+const MUTED: Rgb = [102, 101, 107]; // --adm-fg-muted
+const LINE: Rgb = [228, 227, 223]; // --adm-line
+const CANVAS: Rgb = [243, 243, 241]; // --adm-canvas
+const GREEN: Rgb = [27, 110, 67];
 
-type Font = "helvetica" | "times";
-type Style = "normal" | "bold" | "italic";
+const STATUS_COLOR: Record<BillStatus, Rgb> = {
+  paid: GREEN,
+  review: [161, 98, 7],
+  overdue: [180, 35, 24],
+  due: [142, 44, 58], // --chart-5 cherry
+  upcoming: MUTED,
+};
 
-function setText(
-  doc: jsPDF,
-  size: number,
-  style: Style,
-  color: Rgb,
-  font: Font = "helvetica",
-) {
-  doc.setFont(font, style);
+type TextOpts = {
+  size?: number;
+  face?: Face;
+  color?: Rgb;
+  align?: "left" | "right";
+};
+
+let loadedFaces = new Set<Face>();
+
+function setFace(doc: jsPDF, face: Face, size: number) {
+  if (loadedFaces.has(face)) doc.setFont(face, "normal");
+  else doc.setFont("helvetica", face === "regular" ? "normal" : "bold");
   doc.setFontSize(size);
-  doc.setTextColor(color[0], color[1], color[2]);
 }
 
-/** Draws text and returns its width; right alignment respects spacing. */
+/** Draws text (one string or wrapped lines) and returns its width. */
 function write(
   doc: jsPDF,
-  value: string,
+  value: string | string[],
   x: number,
   y: number,
-  opts: {
-    size?: number;
-    style?: Style;
-    color?: Rgb;
-    font?: Font;
-    align?: "left" | "right";
-    spacing?: number;
-  } = {},
+  { size = 9.5, face = "regular", color = BODY, align = "left" }: TextOpts = {},
 ) {
-  const {
-    size = 9.5,
-    style = "normal",
-    color = BODY,
-    font = "helvetica",
-    align = "left",
-    spacing = 0,
-  } = opts;
-  setText(doc, size, style, color, font);
-  // jsPDF's own right alignment ignores letter spacing, so place it here.
-  const width =
-    doc.getTextWidth(value) + spacing * Math.max(0, value.length - 1);
-  const left = align === "right" ? x - width : x;
-  doc.text(value, left, y, spacing ? { charSpace: spacing } : undefined);
-  return width;
+  setFace(doc, face, size);
+  doc.setTextColor(color[0], color[1], color[2]);
+  doc.text(value, x, y, { align, lineHeightFactor: 1.4 });
+  return Array.isArray(value) ? 0 : doc.getTextWidth(value);
 }
 
-/** Small spaced capitals used for section labels. */
-function label(
-  doc: jsPDF,
-  value: string,
-  x: number,
-  y: number,
-  align: "left" | "right" = "left",
-  color: Rgb = MUTED,
-) {
-  write(doc, value.toUpperCase(), x, y, {
-    size: 7,
-    style: "bold",
-    color,
-    align,
-    spacing: 0.6,
-  });
-}
-
-function wrap(
-  doc: jsPDF,
-  value: string,
-  width: number,
-  size: number,
-  style: Style = "normal",
-) {
-  doc.setFont("helvetica", style);
-  doc.setFontSize(size);
+function wrap(doc: jsPDF, value: string, width: number, size: number) {
+  setFace(doc, "regular", size);
   return doc.splitTextToSize(value, width) as string[];
 }
 
-function rule(
-  doc: jsPDF,
-  y: number,
-  color: Rgb,
-  width: number,
-  x1 = M,
-  x2 = RIGHT,
-) {
+/** Height of `n` wrapped lines at `size` pt, in mm. */
+const linesH = (n: number, size: number) => n * size * 0.3528 * 1.4;
+
+function rule(doc: jsPDF, y: number, color: Rgb = LINE, x1 = M, x2 = RIGHT) {
   doc.setDrawColor(color[0], color[1], color[2]);
-  doc.setLineWidth(width);
+  doc.setLineWidth(color === LINE ? 0.25 : 0.4);
   doc.line(x1, y, x2, y);
 }
 
-/**
- * Rubber stamp ("PAID" / "OVERDUE"): a tilted double-bordered box in the
- * status colour, slightly transparent like ink on paper.
- */
-function stamp(doc: jsPDF, text: string, cx: number, cy: number, color: Rgb) {
-  const angle = 10;
-  const rad = (angle * Math.PI) / 180;
-  // y grows downwards in jsPDF, so "up the slope" is negative y.
-  const dir = { x: Math.cos(rad), y: -Math.sin(rad) };
-  const perp = { x: Math.sin(rad), y: Math.cos(rad) };
-  const spacing = 1.6;
-  setText(doc, 17, "bold", color);
-  const textW = doc.getTextWidth(text) + spacing * (text.length - 1);
-  const halfH = 6.5;
-
-  const box = (inset: number) => {
-    const w = textW / 2 + 6 - inset;
-    const h = halfH - inset;
-    const pts = [
-      [cx - dir.x * w - perp.x * h, cy - dir.y * w - perp.y * h],
-      [cx + dir.x * w - perp.x * h, cy + dir.y * w - perp.y * h],
-      [cx + dir.x * w + perp.x * h, cy + dir.y * w + perp.y * h],
-      [cx - dir.x * w + perp.x * h, cy - dir.y * w + perp.y * h],
-    ];
-    const [start] = pts;
-    const segments = pts
-      .slice(1)
-      .map((p, i) => [p[0] - pts[i][0], p[1] - pts[i][1]]);
-    doc.lines(segments, start[0], start[1], [1, 1], "S", true);
-  };
-
-  doc.saveGraphicsState();
-  doc.setGState(new GState({ opacity: 0.85, "stroke-opacity": 0.85 }));
-  doc.setDrawColor(color[0], color[1], color[2]);
-  doc.setLineWidth(0.8);
-  box(0);
-  doc.setLineWidth(0.3);
-  box(1.4);
-  // Baseline a little below the centre line so caps sit in the middle.
-  const startX = cx - dir.x * (textW / 2) + perp.x * 1.4;
-  const startY = cy - dir.y * (textW / 2) + perp.y * 1.4;
-  doc.text(text, startX, startY, { angle, charSpace: spacing });
-  doc.restoreGraphicsState();
+function fill(
+  doc: jsPDF,
+  color: Rgb,
+  x: number,
+  y: number,
+  w: number,
+  h: number,
+  r = 0,
+) {
+  doc.setFillColor(color[0], color[1], color[2]);
+  if (r) doc.roundedRect(x, y, w, h, r, r, "F");
+  else doc.rect(x, y, w, h, "F");
 }
 
-async function loadLogo(): Promise<string | null> {
+/** Coloured dot + label, e.g. "● Overdue · 24 days". */
+function status(
+  doc: jsPDF,
+  text: string,
+  kind: BillStatus,
+  x: number,
+  y: number,
+  size: number,
+) {
+  const color = STATUS_COLOR[kind];
+  const d = size * 0.2;
+  // Centre the dot on the x-height (about 35% of the pt size in mm).
+  fill(doc, color, x, y - size * 0.3528 * 0.35 - d / 2, d, d, d / 2);
+  write(doc, text, x + d + 1.8, y, { size, face: "semibold", color });
+}
+
+async function fetchBase64(url: string): Promise<string | null> {
   try {
-    const res = await fetch(LOGO_URL);
+    const res = await fetch(url);
     if (!res.ok) return null;
-    const blob = await res.blob();
-    return await new Promise((resolve) => {
-      const reader = new FileReader();
-      reader.onload = () => resolve(reader.result as string);
-      reader.onerror = () => resolve(null);
-      reader.readAsDataURL(blob);
-    });
+    const bytes = new Uint8Array(await res.arrayBuffer());
+    let binary = "";
+    for (let i = 0; i < bytes.length; i += 0x8000) {
+      binary += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+    }
+    return btoa(binary);
   } catch {
     return null;
   }
 }
 
+export async function loadInvoiceAssets(): Promise<InvoiceAssets> {
+  const faces = Object.keys(FONT_FILES) as Face[];
+  const [logo, ...fonts] = await Promise.all([
+    fetchBase64(LOGO_URL),
+    ...faces.map((face) => fetchBase64(FONT_FILES[face])),
+  ]);
+  return {
+    logo: logo ? `data:image/png;base64,${logo}` : null,
+    fonts: Object.fromEntries(
+      faces.flatMap((face, i) => (fonts[i] ? [[face, fonts[i]]] : [])),
+    ),
+  };
+}
+
 /**
- * A printable, traditional invoice: letterhead, billed-to and invoice
- * details, an itemised table, a totals column ending in the balance due,
- * and a stamp when the bill is paid or overdue. Burgundy is used sparingly.
+ * The invoice: header, a summary card (status + amount to pay), who and
+ * which room, the bill lines with totals, the payment schedule, and a
+ * footer with contacts.
  */
-export async function downloadLeaseInvoicePdf(
+export function renderLeaseInvoicePdf(
   invoice: LeaseInvoiceModel,
-  labels: LeaseInvoicePdfLabels,
-): Promise<void> {
+  t: InvoiceT,
+  money: (amount: number) => string,
+  assets: InvoiceAssets,
+): jsPDF {
   const doc = new jsPDF({ orientation: "portrait", unit: "mm", format: "a4" });
-  const logo = await loadLogo();
-  const money = labels.formatMoney;
-  const isPaid = invoice.statusTone === "paid";
-  const isOverdue = !isPaid && invoice.daysLate > 0;
+  loadedFaces = new Set();
+  for (const [face, data] of Object.entries(assets.fonts) as [Face, string][]) {
+    const file = `${face}.ttf`;
+    doc.addFileToVFS(file, data);
+    doc.addFont(file, face, "normal");
+    loadedFaces.add(face);
+  }
 
-  // ── Letterhead ────────────────────────────────────────────────────────
+  // ── Header ────────────────────────────────────────────────────────────
   let y = M;
-  const logoW = 56;
-  const logoH = logoW * LOGO_RATIO;
-  if (logo) {
-    doc.addImage(logo, "PNG", M, y, logoW, logoH, undefined, "FAST");
-  } else {
-    write(doc, invoice.brandName, M, y + 9, {
-      size: 15,
-      style: "bold",
-      color: BRAND,
-    });
+  const logoW = 44;
+  if (assets.logo) {
+    doc.addImage(
+      assets.logo,
+      "PNG",
+      M,
+      y,
+      logoW,
+      logoW * LOGO_RATIO,
+      undefined,
+      "FAST",
+    );
   }
-  write(doc, labels.title.toUpperCase(), RIGHT, y + 9, {
+  write(doc, t("title"), RIGHT, y + 8, {
     size: 24,
-    style: "bold",
+    face: "display",
     color: INK,
     align: "right",
-    spacing: 2.2,
   });
-  write(doc, invoice.invoiceNumber, RIGHT, y + 15.5, {
-    size: 9.5,
-    style: "bold",
-    color: BRAND,
-    align: "right",
-  });
-
-  y += logoH + 5;
-  write(
-    doc,
-    [invoice.brandPhone, invoice.brandEmail].filter(Boolean).join("     "),
-    M,
-    y,
-    { size: 8.5, color: MUTED },
-  );
-  y += 6;
-  rule(doc, y, BRAND, 0.7);
-
-  // ── Billed to (left) · invoice details (right) ───────────────────────
-  y += 11;
-  const leftW = 82;
-  const metaX = RIGHT - 74;
-
-  label(doc, labels.billTo, M, y);
-  let ly = y + 6;
-  write(doc, invoice.tenantName, M, ly, {
-    size: 11.5,
-    style: "bold",
-    color: INK,
-  });
-  ly += 5;
-  if (invoice.tenantEmail && invoice.tenantEmail !== "—") {
-    write(doc, invoice.tenantEmail, M, ly, { size: 9, color: MUTED });
-    ly += 9;
-  } else {
-    ly += 4;
-  }
-  label(doc, labels.property, M, ly);
-  ly += 5.5;
-  write(doc, invoice.propertyName, M, ly, {
-    size: 9.5,
-    style: "bold",
-    color: INK,
-  });
-  ly += 4.6;
-  const address = wrap(doc, invoice.propertyAddress, leftW, 9);
-  write(doc, address.join("\n"), M, ly, { size: 9, color: MUTED });
-  ly += address.length * 4 + 0.6;
-  const unitLabel = invoice.unitTypeName
-    ? `${invoice.unitName} · ${invoice.unitTypeName}`
-    : invoice.unitName;
-  const prefixW = write(doc, `${labels.unit}  `, M, ly, {
+  write(doc, invoice.invoiceNumber, RIGHT, y + 14.5, {
     size: 9,
     color: MUTED,
-  });
-  write(doc, unitLabel, M + prefixW, ly, { size: 9, color: BODY });
-
-  const meta: [string, string, Rgb?][] = [
-    [labels.issuedOn, labels.formatIssuedDate(invoice.issuedAt)],
-    [labels.paymentDue, invoice.paymentDueDate ?? "—"],
-    [labels.period, `${invoice.periodStart} – ${invoice.periodEnd}`],
-    [
-      labels.status,
-      invoice.statusLabel,
-      isPaid ? SUCCESS : isOverdue ? DANGER : BODY,
-    ],
-  ];
-  let my = y;
-  for (const [key, value, color] of meta) {
-    write(doc, key, metaX, my, { size: 8.5, color: MUTED });
-    write(doc, value, RIGHT, my, {
-      size: 9,
-      style: "bold",
-      color: color ?? INK,
-      align: "right",
-    });
-    my += 3.6;
-    rule(doc, my, HAIRLINE, 0.2, metaX, RIGHT);
-    my += 4.8;
-  }
-
-  // ── Items ─────────────────────────────────────────────────────────────
-  y = Math.max(ly, my) + 12;
-  const descX = M + 10;
-  rule(doc, y, INK, 0.5);
-  y += 5;
-  label(doc, "#", M, y, "left", INK);
-  label(doc, labels.description, descX, y, "left", INK);
-  label(doc, labels.amount, RIGHT, y, "right", INK);
-  y += 3;
-  rule(doc, y, RULE, 0.25);
-
-  invoice.lines.forEach((line, i) => {
-    y += 6.5;
-    write(doc, String(i + 1).padStart(2, "0"), M, y, {
-      size: 9,
-      color: MUTED,
-    });
-    write(doc, line.label, descX, y, { size: 9.5, style: "bold", color: INK });
-    write(doc, money(line.amount), RIGHT, y, {
-      size: 9.5,
-      color: line.amount < 0 ? SUCCESS : INK,
-      align: "right",
-    });
-    if (line.description) {
-      const desc = wrap(doc, line.description, CONTENT_W - 60, 8.5);
-      y += 4.4;
-      write(doc, desc.join("\n"), descX, y, { size: 8.5, color: MUTED });
-      y += (desc.length - 1) * 3.8;
-    }
-    y += 4;
-    if (i < invoice.lines.length - 1) rule(doc, y, HAIRLINE, 0.2);
-  });
-  rule(doc, y, INK, 0.5);
-
-  // ── Totals (right) · stamp and notes (left) ──────────────────────────
-  y += 9;
-  const totalsTop = y;
-  const totX = RIGHT - 78;
-  const rentLine = invoice.lines.find((l) => l.key === "rent");
-  const discountLine = invoice.lines.find((l) => l.key === "discount");
-  const lateLine = invoice.lines.find((l) => l.key === "late_fee");
-
-  const totalRow = (key: string, value: string, color: Rgb = BODY) => {
-    write(doc, key, totX, y, { size: 9, color: MUTED });
-    write(doc, value, RIGHT, y, { size: 9.5, color, align: "right" });
-    y += 6;
-  };
-  totalRow(
-    labels.subtotal ?? "Subtotal",
-    money(rentLine?.amount ?? invoice.rentAmount),
-  );
-  if (discountLine) {
-    totalRow(discountLine.label, money(discountLine.amount), SUCCESS);
-  }
-  if (lateLine) totalRow(lateLine.label, money(lateLine.amount));
-  y -= 1.5;
-  rule(doc, y, RULE, 0.25, totX, RIGHT);
-  y += 6;
-  write(doc, labels.total ?? labels.totalDue, totX, y, {
-    size: 10,
-    style: "bold",
-    color: INK,
-  });
-  write(doc, money(invoice.totalAmount), RIGHT, y, {
-    size: 10.5,
-    style: "bold",
-    color: INK,
     align: "right",
   });
-  y += 6;
-  if (isPaid) {
-    totalRow(
-      labels.amountPaid ?? labels.totalPaid,
-      money(-invoice.totalAmount),
-      SUCCESS,
-    );
-  }
-
-  // Balance due band
-  y += 1;
-  const bandH = 12;
-  doc.setFillColor(BRAND_TINT[0], BRAND_TINT[1], BRAND_TINT[2]);
-  doc.rect(totX - 4, y, RIGHT - totX + 4, bandH, "F");
-  doc.setFillColor(BRAND[0], BRAND[1], BRAND[2]);
-  doc.rect(totX - 4, y, 1, bandH, "F");
-  label(
-    doc,
-    labels.balanceDue ?? labels.totalDue,
-    totX,
-    y + 7.4,
-    "left",
-    BRAND,
-  );
-  write(doc, money(isPaid ? 0 : invoice.totalAmount), RIGHT - 3, y + 8, {
-    size: 13,
-    style: "bold",
-    color: BRAND,
-    align: "right",
-  });
-  const totalsBottom = y + bandH;
-
-  // Left column: stamp, then notes
-  let ny = totalsTop;
-  const noteW = totX - M - 14;
-  if (isPaid || isOverdue) {
-    const stampText = isPaid
-      ? invoice.statusLabel
-      : (labels.overdueStamp ?? "Overdue");
-    stamp(
-      doc,
-      stampText.toUpperCase(),
-      M + 30,
-      ny + 7,
-      isPaid ? SUCCESS : DANGER,
-    );
-    ny += 24;
-  }
-  const note = invoice.notes[0];
-  if (note) {
-    label(doc, labels.notes, M, ny);
-    const noteLines = wrap(doc, note, noteW, 8.5);
-    write(doc, noteLines.join("\n"), M, ny + 5, { size: 8.5, color: BODY });
-  }
-
-  // ── Sign-off and footer ───────────────────────────────────────────────
-  const signY = Math.max(totalsBottom + 22, PAGE_H - 46);
-  write(doc, labels.thankYou, M, signY, {
-    size: 13,
-    style: "italic",
-    color: BRAND,
-    font: "times",
-  });
-  write(doc, invoice.brandName, M, signY + 6, { size: 8.5, color: MUTED });
-
-  const footY = PAGE_H - 18;
-  rule(doc, footY, RULE, 0.25);
-  // One address per line so neither breaks mid-way.
-  invoice.brandAddressLines.forEach((line, i) => {
-    write(doc, line, M, footY + 5 + i * 3.6, { size: 7.5, color: MUTED });
-  });
-  write(doc, invoice.invoiceNumber, RIGHT, footY + 5, {
-    size: 7.5,
+  write(doc, invoice.issuedOn, RIGHT, y + 19, {
+    size: 9,
     color: MUTED,
     align: "right",
   });
 
+  // ── Summary card: status, what to do, amount ─────────────────────────
+  y += 30;
+  const [amountLabel, amount] =
+    invoice.tone === "paid"
+      ? [t("paid"), invoice.total]
+      : invoice.amountToPay <= 0
+        ? [t("inReview"), invoice.settled.reduce((acc, s) => acc + s.amount, 0)]
+        : [t("amountToPay"), invoice.amountToPay];
+  const body = wrap(doc, invoice.banner.body, CONTENT_W - 82, 9.5);
+  const cardH = Math.max(28, 19 + linesH(body.length, 9.5));
+  fill(doc, CANVAS, M, y, CONTENT_W, cardH, 4);
+  status(doc, invoice.banner.title, invoice.tone, M + 7, y + 10, 10);
+  write(doc, body, M + 7, y + 16.5, { size: 9.5, color: BODY });
+  write(doc, amountLabel, RIGHT - 7, y + 10, {
+    size: 9,
+    color: MUTED,
+    align: "right",
+  });
+  write(doc, money(amount), RIGHT - 7, y + 20, {
+    size: 22,
+    face: "display",
+    color: INK,
+    align: "right",
+  });
+  y += cardH + 12;
+
+  // ── Billed to · room ──────────────────────────────────────────────────
+  const colX = M + CONTENT_W / 2 + 5;
+  const colW = CONTENT_W / 2 - 5;
+  const small = { size: 8.5, face: "semibold" as const, color: MUTED };
+  write(doc, t("billTo"), M, y, small);
+  write(doc, t("stay"), colX, y, small);
+  const name = { size: 11, face: "semibold" as const, color: INK };
+  write(doc, invoice.tenantName, M, y + 6, name);
+  write(doc, invoice.propertyName, colX, y + 6, name);
+  const contact = invoice.tenantContact
+    ? wrap(doc, invoice.tenantContact, colW - 4, 9.5)
+    : [];
+  write(doc, contact, M, y + 11.5, { size: 9.5, color: MUTED });
+  const stay = [invoice.roomLabel, invoice.propertyAddress, invoice.leasePeriod]
+    .filter(Boolean)
+    .flatMap((line) => wrap(doc, line, colW, 9.5));
+  write(doc, stay, colX, y + 11.5, { size: 9.5, color: MUTED });
+  y += 11.5 + linesH(Math.max(contact.length, stay.length), 9.5) + 8;
+
+  // ── Bill lines ────────────────────────────────────────────────────────
+  write(doc, t("description"), M, y, small);
+  write(doc, t("amount"), RIGHT, y, { ...small, align: "right" });
+  y += 3;
+  rule(doc, y, INK);
+
+  invoice.items.forEach((item, i) => {
+    const isExtra = item.kind !== "rent";
+    const detail = isExtra ? [] : wrap(doc, item.detail, CONTENT_W - 45, 9);
+    const rowH = isExtra ? 6 : 10 + linesH(detail.length, 9);
+    if (y + rowH > BODY_END) {
+      doc.addPage();
+      y = M;
+    }
+    if (isExtra) {
+      // Discount / late fee: one line under its rent row.
+      y += invoice.items[i - 1]?.kind === "rent" ? 7 : 5.5;
+      const w = write(doc, item.title, M + 4, y, { size: 9.5, color: BODY });
+      if (item.detail) {
+        const [first] = wrap(doc, `· ${item.detail}`, CONTENT_W - 50 - w, 9);
+        write(doc, first, M + 4 + w + 1.5, y, { size: 9, color: MUTED });
+      }
+      write(doc, money(item.amount), RIGHT, y, {
+        size: 9.5,
+        color: item.amount < 0 ? GREEN : BODY,
+        align: "right",
+      });
+      return;
+    }
+    if (i > 0) {
+      y += 3;
+      rule(doc, y);
+    }
+    y += 6.5;
+    write(doc, item.title, M, y, { size: 10, face: "semibold", color: INK });
+    write(doc, money(item.amount), RIGHT, y, {
+      size: 10,
+      face: "semibold",
+      color: INK,
+      align: "right",
+    });
+    write(doc, detail, M, y + 4.8, { size: 9, color: MUTED });
+    y += linesH(detail.length, 9);
+  });
+  y += 4;
+  rule(doc, y);
+
+  // ── Totals ────────────────────────────────────────────────────────────
+  if (y + 32 + invoice.settled.length * 6 > BODY_END) {
+    doc.addPage();
+    y = M;
+  }
+  const totX = RIGHT - 78;
+  const row = (key: string, value: number, color: Rgb = BODY) => {
+    y += 6;
+    write(doc, key, totX, y, { size: 9.5, color: MUTED });
+    write(doc, money(value), RIGHT, y, { size: 9.5, color, align: "right" });
+  };
+  y += 2;
+  // A breakdown only when there is something besides rent.
+  if (invoice.discount > 0 || invoice.lateFee > 0) {
+    row(t("subtotal"), invoice.subtotal);
+    if (invoice.discount > 0) row(t("item.discount"), -invoice.discount, GREEN);
+    if (invoice.lateFee > 0) row(t("item.lateFee"), invoice.lateFee);
+  }
+  row(t("total"), invoice.total, INK);
+  for (const s of invoice.settled) row(s.label, -s.amount, GREEN);
+  y += 4;
+  rule(doc, y, INK, totX, RIGHT);
+  y += 7.5;
+  write(doc, t("amountToPay"), totX, y, {
+    size: 10.5,
+    face: "semibold",
+    color: INK,
+  });
+  write(doc, money(invoice.amountToPay), RIGHT, y + 0.5, {
+    size: 15,
+    face: "display",
+    color: INK,
+    align: "right",
+  });
+  y += 6;
+
+  // ── Payment schedule: every bill and whether it is paid ──────────────
+  if (invoice.schedule.length) {
+    if (y + 34 > BODY_END) {
+      doc.addPage();
+      y = M;
+    }
+    y += 12;
+    write(doc, t("schedule.title"), M, y, {
+      size: 13,
+      face: "display",
+      color: INK,
+    });
+    write(doc, invoice.scheduleSummary, RIGHT, y, {
+      size: 9,
+      color: MUTED,
+      align: "right",
+    });
+    y += 7;
+    const cols = { period: M + 24, amount: M + 112, status: M + 120 };
+    const header = () => {
+      write(doc, t("schedule.billColumn"), M + 2, y, small);
+      write(doc, t("periodColumn"), cols.period, y, small);
+      write(doc, t("amount"), cols.amount, y, { ...small, align: "right" });
+      write(doc, t("schedule.statusColumn"), cols.status, y, small);
+      y += 3;
+      rule(doc, y, INK);
+    };
+    header();
+
+    for (const r of invoice.schedule) {
+      if (y + 7 > BODY_END) {
+        doc.addPage();
+        y = M + 4;
+        header();
+      }
+      // Bills on this invoice get a light band.
+      if (r.onInvoice) fill(doc, CANVAS, M, y + 0.5, CONTENT_W, 6.5);
+      y += 5;
+      const face: Face = r.onInvoice ? "semibold" : "regular";
+      write(doc, r.label, M + 2, y, { size: 9, face, color: INK });
+      write(doc, r.period, cols.period, y, { size: 9, color: BODY });
+      write(doc, money(r.amount), cols.amount, y, {
+        size: 9,
+        face,
+        color: INK,
+        align: "right",
+      });
+      status(doc, r.statusLabel, r.status, cols.status, y, 9);
+      y += 2;
+      rule(doc, y);
+    }
+  }
+
+  // ── Footer on every page ──────────────────────────────────────────────
+  const pages = doc.getNumberOfPages();
+  for (let p = 1; p <= pages; p++) {
+    doc.setPage(p);
+    rule(doc, FOOT_Y);
+    write(doc, t("thankYou"), M, FOOT_Y + 5.5, {
+      size: 9,
+      face: "semibold",
+      color: INK,
+    });
+    write(
+      doc,
+      t("questions", { phone: invoice.brandPhone, email: invoice.brandEmail }),
+      M,
+      FOOT_Y + 10,
+      { size: 8.5, color: MUTED },
+    );
+    write(
+      doc,
+      pages > 1
+        ? `${invoice.invoiceNumber} · ${p}/${pages}`
+        : invoice.invoiceNumber,
+      RIGHT,
+      FOOT_Y + 5.5,
+      { size: 8.5, color: MUTED, align: "right" },
+    );
+  }
+
+  return doc;
+}
+
+export async function downloadLeaseInvoicePdf(
+  invoice: LeaseInvoiceModel,
+  t: InvoiceT,
+  money: (amount: number) => string,
+): Promise<void> {
+  const assets = await loadInvoiceAssets();
+  const doc = renderLeaseInvoicePdf(invoice, t, money, assets);
   doc.save(leaseInvoiceFileName(invoice));
 }

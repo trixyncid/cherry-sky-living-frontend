@@ -2,6 +2,7 @@
 
 import { useLocale, useTranslations } from "next-intl";
 import { useMemo, useState } from "react";
+import { chipClass } from "@/components/ds/Fields";
 import { Icon } from "@/components/shared/Icon";
 import { AdminAlert } from "@/features/admin/components/admin-alert";
 import { AdminSelect } from "@/features/admin/components/admin-field";
@@ -10,10 +11,7 @@ import {
   AdminToolbar,
   usePropertyToolbarFilter,
 } from "@/features/admin/components/admin-toolbar";
-import {
-  LeaseBillingBadge,
-  LeaseStatusBadge,
-} from "@/features/admin/components/status-badge";
+import { LeaseStandingBadge } from "@/features/admin/components/status-badge";
 import { adminPageIcons } from "@/features/admin/constants/nav-items";
 import { useAdminLookups } from "@/features/admin/hooks/use-admin-lookups";
 import { useAdminPropertyFilter } from "@/features/admin/hooks/use-admin-property-filter";
@@ -23,7 +21,6 @@ import {
 } from "@/features/admin/hooks/use-admin-queries";
 import {
   EmptyPanel,
-  IconAction,
   panel,
   rupiah,
   SkeletonCards,
@@ -43,54 +40,47 @@ import {
   Avatar,
   DueChip,
   daysUntil,
-  TermProgress,
 } from "@/features/admin/operations/ops-kit";
 import { Segmented } from "@/features/admin/overview/dashboard-widgets";
 import { Link } from "@/i18n/routing";
-import type { Lease, LeaseInvoice, LeaseStatus } from "@/lib/types/admin";
+import type { Lease, LeaseInvoice } from "@/lib/types/admin";
 import { cn } from "@/lib/utils";
 
 const BASE = "/admin/leases";
 const COLUMN_PREVIEW = 8;
+const LIST_PAGE = 50;
 
-const STATUS_LABEL = {
-  unpaid: "statusUnpaid",
-  waiting_for_review: "statusReview",
-  paid: "statusPaid",
-} as const;
+/** Where a lease sits, by what the manager has to do about it. */
+type Group = "due" | "review" | "upcoming" | "ok";
 
-const COLUMNS: {
-  status: LeaseStatus;
-  key: "colUnpaid" | "colReview" | "colPaid";
-  icon: string;
-  accent: string;
+const GROUPS: {
+  id: Group;
+  key: "colDue" | "colReview" | "colUpcoming" | "colPaid";
+  dot: string;
 }[] = [
-  {
-    status: "unpaid",
-    key: "colUnpaid",
-    icon: "money_off",
-    accent: "bg-danger",
-  },
-  {
-    status: "waiting_for_review",
-    key: "colReview",
-    icon: "rate_review",
-    accent: "bg-warning",
-  },
-  { status: "paid", key: "colPaid", icon: "verified", accent: "bg-success" },
+  { id: "due", key: "colDue", dot: "bg-danger" },
+  { id: "review", key: "colReview", dot: "bg-warning" },
+  { id: "upcoming", key: "colUpcoming", dot: "bg-fg-faint" },
+  { id: "ok", key: "colPaid", dot: "bg-success" },
 ];
 
 /**
- * Board column from where the tenant stands on their payment schedule:
- * anything due / overdue / move-in not paid → Unpaid; a receipt to check →
- * Awaiting review; nothing due yet or paid in full → On track ("Lancar").
+ * Due now = overdue or due today; To review = a receipt to check; Not due
+ * yet = nothing paid and the first bill still ahead; On track = paid so far.
+ * Falls back to the stored status for responses without a schedule.
  */
-function boardColumnFor(lease: Lease): LeaseStatus {
+function groupFor(lease: Lease): Group {
   const state = lease.billing?.state;
-  if (!state) return lease.status;
-  if (state === "review") return "waiting_for_review";
-  if (state === "current" || state === "paid") return "paid";
-  return "unpaid";
+  if (!state)
+    return lease.status === "waiting_for_review"
+      ? "review"
+      : lease.status === "paid"
+        ? "ok"
+        : "due";
+  if (state === "overdue" || state === "due") return "due";
+  if (state === "review") return "review";
+  if (state === "upcoming") return "upcoming";
+  return "ok";
 }
 
 /** The bill a card is about: the most urgent open bill. */
@@ -104,23 +94,26 @@ function focusInvoice(lease: Lease): LeaseInvoice | null {
   );
 }
 
+const byDue = (a: Lease, b: Lease) =>
+  (focusInvoice(a)?.dueDate ?? "").localeCompare(
+    focusInvoice(b)?.dueDate ?? "",
+  );
+
 /**
- * Leases — a payment board. Each tenant sits in Unpaid / Awaiting review /
- * Paid based on their bills (most days late first), with the bill that
- * matters on the card. Phones get the columns as tabs; "List" is compact.
+ * Leases: a payment board grouped by what needs doing (most urgent first),
+ * or a paged table. Cards open the lease; actions show only where they apply.
  */
 export function LeasesList() {
   const t = useTranslations("admin.crud");
   const tp = useTranslations("admin.pages.leases");
   const to = useTranslations("admin.pages.operations");
+  const tt = useTranslations("admin.toolbar");
   const { propertyId: propertyFilter, setPropertyId: setPropertyFilter } =
     useAdminPropertyFilter();
   const [search, setSearch] = useState("");
   const [view, setView] = useState<"board" | "list">("board");
-  const [statusFilter, setStatusFilter] = useState<"" | LeaseStatus>("");
-  const tt = useTranslations("admin.toolbar");
-  const td = useTranslations("admin.pages.overview.dash");
-  const [mobileColumn, setMobileColumn] = useState<LeaseStatus>("unpaid");
+  const [groupFilter, setGroupFilter] = useState<"" | Group>("");
+  const [mobileGroup, setMobileGroup] = useState<Group | null>(null);
   const {
     data = [],
     isLoading,
@@ -132,11 +125,11 @@ export function LeasesList() {
 
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
-    const byStatus = statusFilter
-      ? data.filter((l) => boardColumnFor(l) === statusFilter)
+    const byGroup = groupFilter
+      ? data.filter((l) => groupFor(l) === groupFilter)
       : data;
-    if (!q) return byStatus;
-    return byStatus.filter((lease) =>
+    if (!q) return byGroup;
+    return byGroup.filter((lease) =>
       [
         lease.unit?.name ?? lease.unitId,
         resolveLeasePropertyName(lease, lookups),
@@ -147,20 +140,20 @@ export function LeasesList() {
         .toLowerCase()
         .includes(q),
     );
-  }, [data, search, lookups, statusFilter]);
+  }, [data, search, lookups, groupFilter]);
 
-  const columns = useMemo(() => {
-    const by: Record<LeaseStatus, Lease[]> = {
-      unpaid: [],
-      waiting_for_review: [],
-      paid: [],
+  const groups = useMemo(() => {
+    const by: Record<Group, Lease[]> = {
+      due: [],
+      review: [],
+      upcoming: [],
+      ok: [],
     };
-    for (const l of filtered) by[boardColumnFor(l)]?.push(l);
-    by.unpaid.sort((a, b) => (b.daysLate ?? 0) - (a.daysLate ?? 0));
-    by.waiting_for_review.sort((a, b) =>
-      a.updatedAt.localeCompare(b.updatedAt),
-    );
-    by.paid.sort((a, b) =>
+    for (const l of filtered) by[groupFor(l)].push(l);
+    by.due.sort((a, b) => (b.daysLate ?? 0) - (a.daysLate ?? 0) || byDue(a, b));
+    by.review.sort((a, b) => a.updatedAt.localeCompare(b.updatedAt));
+    by.upcoming.sort(byDue);
+    by.ok.sort((a, b) =>
       (getLeaseEndDateValue(a) ?? "").localeCompare(
         getLeaseEndDateValue(b) ?? "",
       ),
@@ -168,28 +161,33 @@ export function LeasesList() {
     return by;
   }, [filtered]);
 
-  const kpis = useMemo(() => {
-    const unpaid = columns.unpaid;
-    return {
+  const kpis = useMemo(
+    () => ({
       outstanding: filtered.reduce(
         (s, l) => s + (l.billing?.outstandingAmount ?? 0),
         0,
       ),
-      overdue: unpaid.filter((l) => (l.billing?.overdueCount ?? 0) > 0).length,
-      review: columns.waiting_for_review.length,
-      ending: columns.paid.filter((l) => {
+      overdue: groups.due.filter((l) => (l.billing?.overdueCount ?? 0) > 0)
+        .length,
+      review: groups.review.length,
+      ending: filtered.filter((l) => {
         const end = getLeaseEndDateValue(l);
         if (!end) return false;
         const d = daysUntil(end);
         return d >= 0 && d <= 30;
       }).length,
-    };
-  }, [columns, filtered]);
+    }),
+    [groups, filtered],
+  );
 
   const propertyToolbar = usePropertyToolbarFilter(
     propertyFilter,
     setPropertyFilter,
   );
+  const ordered = GROUPS.flatMap((g) => groups[g.id]);
+  // Until the user picks, phones open on the first group with leases.
+  const activeGroup =
+    mobileGroup ?? GROUPS.find((g) => groups[g.id].length > 0)?.id ?? "due";
 
   return (
     <>
@@ -206,25 +204,24 @@ export function LeasesList() {
       <div className="mb-5 grid grid-cols-2 gap-3 lg:grid-cols-4">
         <Kpi
           icon="account_balance_wallet"
-          tone="red"
+          alert={kpis.outstanding > 0}
           label={to("outstanding")}
           value={rupiah(kpis.outstanding)}
         />
         <Kpi
           icon="warning"
-          tone="red"
+          alert={kpis.overdue > 0}
           label={to("overdue")}
           value={String(kpis.overdue)}
         />
         <Kpi
           icon="rate_review"
-          tone="sand"
+          alert={kpis.review > 0}
           label={to("awaitingReview")}
           value={String(kpis.review)}
         />
         <Kpi
           icon="event_upcoming"
-          tone="neutral"
           label={to("endingSoon")}
           value={String(kpis.ending)}
         />
@@ -241,21 +238,25 @@ export function LeasesList() {
           {
             key: "status",
             label: tt("status"),
-            active: statusFilter !== "",
-            chip: statusFilter ? td(STATUS_LABEL[statusFilter]) : undefined,
-            onClear: () => setStatusFilter(""),
+            active: groupFilter !== "",
+            chip: groupFilter
+              ? to(GROUPS.find((g) => g.id === groupFilter)?.key ?? "colDue")
+              : undefined,
+            onClear: () => setGroupFilter(""),
             width: "w-48",
             control: (
               <AdminSelect
-                value={statusFilter}
+                value={groupFilter}
                 onChange={(e) =>
-                  setStatusFilter(e.target.value as typeof statusFilter)
+                  setGroupFilter(e.target.value as typeof groupFilter)
                 }
               >
                 <option value="">{tt("all")}</option>
-                <option value="unpaid">{td("statusUnpaid")}</option>
-                <option value="waiting_for_review">{td("statusReview")}</option>
-                <option value="paid">{to("colPaid")}</option>
+                {GROUPS.map((g) => (
+                  <option key={g.id} value={g.id}>
+                    {to(g.key)}
+                  </option>
+                ))}
               </AdminSelect>
             ),
           },
@@ -281,55 +282,57 @@ export function LeasesList() {
       ) : null}
 
       {isLoading ? (
-        <SkeletonCards count={3} className="lg:grid-cols-3" />
+        <SkeletonCards count={4} className="lg:grid-cols-4" />
       ) : filtered.length === 0 ? (
         <EmptyPanel icon={adminPageIcons.leases} title={t("empty")} />
       ) : view === "board" ? (
         <>
-          {/* Phones: one column at a time */}
-          <div className="mb-3 lg:hidden">
-            <Segmented
-              label={to("board")}
-              value={mobileColumn}
-              onChange={setMobileColumn}
-              options={COLUMNS.map((c) => ({
-                id: c.status,
-                label: `${to(c.key)} · ${columns[c.status].length}`,
-              }))}
-            />
+          {/* Phones: one group at a time, chips wrap instead of scrolling. */}
+          <div
+            role="tablist"
+            aria-label={to("board")}
+            className="mb-3 flex flex-wrap gap-2 xl:hidden"
+          >
+            {GROUPS.map((g) => (
+              <button
+                key={g.id}
+                type="button"
+                role="tab"
+                aria-selected={activeGroup === g.id}
+                onClick={() => setMobileGroup(g.id)}
+                className={chipClass(activeGroup === g.id)}
+              >
+                {to(g.key)}
+                <span className="ml-1.5 tabular-nums opacity-70">
+                  {groups[g.id].length}
+                </span>
+              </button>
+            ))}
           </div>
-          <div className="grid gap-4 lg:grid-cols-3">
-            {COLUMNS.map((col) => (
+          <div className="grid gap-3 xl:grid-cols-4">
+            {GROUPS.map((g) => (
               <BoardColumn
-                key={col.status}
-                column={col}
-                leases={columns[col.status]}
-                hiddenOnMobile={mobileColumn !== col.status}
+                key={g.id}
+                group={g}
+                leases={groups[g.id]}
+                hiddenOnMobile={activeGroup !== g.id}
               />
             ))}
           </div>
         </>
       ) : (
-        <section className={cn(panel, "divide-y divide-line overflow-hidden")}>
-          {[
-            ...columns.unpaid,
-            ...columns.waiting_for_review,
-            ...columns.paid,
-          ].map((lease) => (
-            <ListRow key={lease.id} lease={lease} />
-          ))}
-        </section>
+        <LeaseTable leases={ordered} />
       )}
     </>
   );
 }
 
 function BoardColumn({
-  column,
+  group,
   leases,
   hiddenOnMobile,
 }: {
-  column: (typeof COLUMNS)[number];
+  group: (typeof GROUPS)[number];
   leases: Lease[];
   hiddenOnMobile: boolean;
 }) {
@@ -339,17 +342,18 @@ function BoardColumn({
 
   return (
     <section
+      aria-label={to(group.key)}
       className={cn(
-        "flex flex-col rounded-lg bg-hover/70 p-2",
-        hiddenOnMobile && "hidden lg:flex",
+        "flex min-w-0 flex-col rounded-[20px] bg-hover/60 p-2",
+        hiddenOnMobile && "hidden xl:flex",
       )}
     >
-      <header className="flex items-center justify-between px-3 pb-2 pt-2.5">
-        <h3 className="flex items-center gap-2 text-[15px] font-medium text-fg">
-          <span className={cn("size-2.5 rounded-full", column.accent)} />
-          {to(column.key)}
+      <header className="flex items-center justify-between px-2.5 pb-2 pt-1.5">
+        <h3 className="flex items-center gap-2 text-[15px] text-fg">
+          <span className={cn("size-2 rounded-full", group.dot)} />
+          {to(group.key)}
         </h3>
-        <span className="rounded-full bg-white px-2.5 py-0.5 text-sm tabular-nums text-fg-2">
+        <span className="text-sm tabular-nums text-fg-muted">
           {leases.length}
         </span>
       </header>
@@ -359,14 +363,16 @@ function BoardColumn({
             {to("emptyColumn")}
           </li>
         ) : (
-          shown.map((lease) => <LeaseCard key={lease.id} lease={lease} />)
+          shown.map((lease) => (
+            <LeaseCard key={lease.id} lease={lease} group={group.id} />
+          ))
         )}
       </ul>
       {leases.length > COLUMN_PREVIEW ? (
         <button
           type="button"
           onClick={() => setExpanded((v) => !v)}
-          className="mx-auto mt-2 rounded-full px-4 py-2 text-sm font-medium text-brand hover:bg-white"
+          className="mx-auto mt-2 rounded-full px-4 py-2 text-sm font-medium text-fg hover:bg-white"
         >
           {expanded ? to("showLess") : to("showAll", { count: leases.length })}
         </button>
@@ -375,13 +381,16 @@ function BoardColumn({
   );
 }
 
-function LeaseCard({ lease }: { lease: Lease }) {
+const SMALL_BTN =
+  "relative z-10 inline-flex h-9 items-center gap-1.5 rounded-full px-4 text-sm font-medium transition-colors disabled:opacity-50";
+
+function LeaseCard({ lease, group }: { lease: Lease; group: Group }) {
   const tp = useTranslations("admin.pages.leases");
   const to = useTranslations("admin.pages.operations");
+  const tb = useTranslations("admin.pages.leases.billing");
   const locale = useLocale();
   const lookups = useAdminLookups();
   const mutations = useLeaseMutations();
-  const tb = useTranslations("admin.pages.leases.billing");
   const tenant = resolveLeaseTenantLabel(lease);
   const end = getLeaseEndDateValue(lease);
   const bill = focusInvoice(lease);
@@ -416,18 +425,28 @@ function LeaseCard({ lease }: { lease: Lease }) {
     }
   }
 
-  const dueSoon =
-    !!bill &&
-    (late > 0 ||
-      new Date(bill.dueDate).getTime() - Date.now() <= 7 * 24 * 60 * 60 * 1000);
+  const renewalAsked =
+    lease.leaseRenewal?.isRenewLease && !lease.leaseRenewal.isConfirmed;
+  const showActions = group === "due" || inReview;
 
   return (
-    <li className="group rounded-2xl bg-white p-3.5 shadow-[0_1px_0_rgb(0_0_0/0.03)]">
+    <li className="relative rounded-2xl bg-white p-3.5 transition-shadow hover:shadow-[0_2px_10px_rgb(20_24_43/0.08)]">
       <div className="flex items-start gap-3">
-        <Avatar name={tenant} seed={lease.userId} />
+        <Avatar
+          name={tenant}
+          seed={lease.userId}
+          muted
+          className="size-9 text-xs"
+        />
         <div className="min-w-0 flex-1">
-          <p className="flex min-w-0 items-center gap-1.5 text-[15px] font-medium text-fg">
-            <span className="truncate">{tenant}</span>
+          <p className="flex min-w-0 items-center gap-1.5 text-[15px] text-fg">
+            {/* Stretched link: the whole card opens the lease. */}
+            <Link
+              href={`${BASE}/${lease.id}/edit`}
+              className="truncate font-medium after:absolute after:inset-0 after:rounded-2xl focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-fg/30"
+            >
+              {tenant}
+            </Link>
             <RoommatesChip lease={lease} />
           </p>
           <p className="truncate text-xs text-fg-muted">
@@ -437,46 +456,43 @@ function LeaseCard({ lease }: { lease: Lease }) {
         </div>
       </div>
 
-      {bill ? (
-        <p className="mt-2.5 flex flex-wrap items-center gap-x-1.5 text-xs text-fg-2">
-          <span className="font-medium text-fg">
-            {tb("billLabel", { n: bill.sequence })} ·{" "}
-            <span className="tabular-nums">{rupiah(bill.amount)}</span>
-          </span>
-          <span className="text-fg-muted">·</span>
-          {tb("dueOn", { date: formatDate(bill.dueDate, locale) })}
-          {billing && billing.invoiceCount > 1 ? (
-            <>
-              <span className="text-fg-muted">·</span>
-              <span className="text-fg-muted">
-                {tb("summaryPaid", {
-                  paid: billing.paidCount,
-                  total: billing.invoiceCount,
-                })}
+      <div className="mt-3 flex flex-wrap items-center gap-1.5 text-xs text-fg-2">
+        {bill ? (
+          <>
+            <span className="text-[15px] tabular-nums text-fg">
+              {rupiah(bill.amount + (bill.lateFeeAmount ?? 0))}
+            </span>
+            <span>
+              {tb("billLabel", { n: bill.sequence })} ·{" "}
+              {tb("dueOn", { date: formatDate(bill.dueDate, locale) })}
+            </span>
+            {bill.status === "unpaid" && late > 0 ? (
+              <span className="inline-flex items-center gap-1 rounded-full bg-danger-soft px-2 py-0.5 font-medium text-danger">
+                {to("daysLate", { count: late })}
+                {bill.lateFeeAmount > 0
+                  ? ` · +${rupiah(bill.lateFeeAmount)}`
+                  : null}
               </span>
-            </>
-          ) : null}
-        </p>
-      ) : null}
-
-      <div className="mt-3">
-        <div className="mb-1.5 flex items-center justify-between text-xs text-fg-muted">
-          <span>{formatDate(lease.startDate, locale)}</span>
-          <span>{end ? formatDate(end, locale) : "—"}</span>
-        </div>
-        {end ? <TermProgress start={lease.startDate} end={end} /> : null}
-      </div>
-
-      <div className="mt-3 flex flex-wrap items-center gap-2">
-        {bill && bill.status === "unpaid" && late > 0 ? (
-          <span className="inline-flex items-center gap-1 rounded-full bg-danger-soft px-2.5 py-1 text-xs font-medium text-danger">
-            <Icon name="warning" size={14} />
-            {to("daysLate", { count: late })}
-            {bill.lateFeeAmount > 0 ? ` · ${rupiah(bill.lateFeeAmount)}` : null}
+            ) : bill.status === "unpaid" ? (
+              <DueChip date={bill.dueDate} className="px-2 py-0.5" />
+            ) : null}
+          </>
+        ) : end ? (
+          <>
+            <span>{to("endsOn", { date: formatDate(end, locale) })}</span>
+            <DueChip date={end} warnWithin={30} className="px-2 py-0.5" />
+          </>
+        ) : null}
+        {billing && billing.invoiceCount > 1 ? (
+          <span className="text-fg-muted">
+            {tb("summaryPaid", {
+              paid: billing.paidCount,
+              total: billing.invoiceCount,
+            })}
           </span>
         ) : null}
         {bill?.lateFeeWaived ? (
-          <span className="inline-flex items-center rounded-full bg-hover px-2.5 py-1 text-xs font-medium text-fg-2">
+          <span className="rounded-full bg-hover px-2 py-0.5 text-fg-2">
             {bill.lateFeeWaivedAmount
               ? tb("feeWaivedDetail", {
                   amount: rupiah(bill.lateFeeWaivedAmount),
@@ -485,128 +501,154 @@ function LeaseCard({ lease }: { lease: Lease }) {
               : tb("feeWaived")}
           </span>
         ) : null}
-        {bill && (dueSoon || bill.proofAttachmentId) ? (
-          <span
-            className={cn(
-              "inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-medium",
-              bill.proofAttachmentId
-                ? "bg-success-soft text-success"
-                : "bg-hover text-fg-muted",
-            )}
-          >
-            <Icon
-              name={bill.proofAttachmentId ? "receipt_long" : "hourglass_empty"}
-              size={14}
-            />
-            {bill.proofAttachmentId ? to("proofAttached") : to("noProof")}
+        {inReview && bill?.proofAttachmentId ? (
+          <span className="inline-flex items-center gap-1 rounded-full bg-success-soft px-2 py-0.5 font-medium text-success">
+            <Icon name="receipt_long" size={14} />
+            {to("proofAttached")}
           </span>
-        ) : !bill && end ? (
-          <DueChip date={end} warnWithin={30} />
         ) : null}
-        {lease.leaseRenewal?.isRenewLease && !lease.leaseRenewal.isConfirmed ? (
-          <span className="inline-flex items-center gap-1 rounded-full bg-hover px-2.5 py-1 text-xs font-medium text-fg-2">
+        {renewalAsked ? (
+          <span className="inline-flex items-center gap-1 rounded-full bg-hover px-2 py-0.5 font-medium text-fg-2">
             <Icon name={adminPageIcons.leaseRenewals} size={14} />
             {to("renewalAsked")}
           </span>
         ) : null}
       </div>
 
-      <div className="mt-3 flex items-center gap-2 border-t border-line pt-3">
-        {canConfirm ? (
-          <button
-            type="button"
-            disabled={busy}
-            onClick={() => void run("confirm")}
-            className="inline-flex h-9 items-center gap-1.5 rounded-md bg-brand px-3.5 text-sm font-medium text-white hover:bg-brand-hover disabled:opacity-50"
-          >
-            <Icon name="check" size={16} />
-            {tp("confirmPaid")}
-          </button>
-        ) : bill && !inReview ? (
-          <Link
-            href={`${BASE}/${lease.id}/edit#pembayaran`}
-            className={cn(
-              "inline-flex h-9 items-center gap-1.5 rounded-md px-3.5 text-sm font-medium",
-              // Loud only when the bill is due within a week or late.
-              dueSoon
-                ? "bg-brand text-white hover:bg-brand-hover"
-                : "border border-line-strong text-fg-2 hover:bg-hover",
-            )}
-          >
-            <Icon name="payments" size={16} />
-            {tb("recordPayment")}
-          </Link>
-        ) : null}
-        {inReview ? (
-          <button
-            type="button"
-            disabled={busy}
-            onClick={() => void run("reject")}
-            className="inline-flex h-9 items-center gap-1.5 rounded-md border border-danger-soft px-3 text-sm font-medium text-danger hover:bg-danger-soft disabled:opacity-50"
-          >
-            <Icon name="close" size={16} />
-            {to("reject")}
-          </button>
-        ) : null}
-        <div className="ml-auto flex gap-1.5">
-          <IconAction
-            icon="open_in_new"
-            label={to("openLease")}
-            href={`${BASE}/${lease.id}/edit`}
-          />
+      {showActions ? (
+        <div className="mt-3 flex flex-wrap items-center gap-2">
+          {canConfirm ? (
+            <button
+              type="button"
+              disabled={busy}
+              onClick={() => void run("confirm")}
+              className={cn(SMALL_BTN, "bg-fg text-white hover:bg-ink-2")}
+            >
+              <Icon name="check" size={16} />
+              {tp("confirmPaid")}
+            </button>
+          ) : bill && !inReview ? (
+            <Link
+              href={`${BASE}/${lease.id}/edit#pembayaran`}
+              className={cn(SMALL_BTN, "bg-fg text-white hover:bg-ink-2")}
+            >
+              <Icon name="payments" size={16} />
+              {tb("recordPayment")}
+            </Link>
+          ) : null}
+          {inReview ? (
+            <button
+              type="button"
+              disabled={busy}
+              onClick={() => void run("reject")}
+              className={cn(
+                SMALL_BTN,
+                "border border-line-strong bg-white text-danger hover:border-danger/40 hover:bg-danger-soft",
+              )}
+            >
+              <Icon name="close" size={16} />
+              {to("reject")}
+            </button>
+          ) : null}
         </div>
-      </div>
+      ) : null}
     </li>
   );
 }
 
-function ListRow({ lease }: { lease: Lease }) {
+/** List view: a real table on desktop, stacked rows on phones, paged by 50. */
+function LeaseTable({ leases }: { leases: Lease[] }) {
   const to = useTranslations("admin.pages.operations");
+  const td = useTranslations("admin.pages.overview.dash");
   const locale = useLocale();
   const lookups = useAdminLookups();
-  const tenant = resolveLeaseTenantLabel(lease);
-  const end = getLeaseEndDateValue(lease);
+  const [limit, setLimit] = useState(LIST_PAGE);
+  const shown = leases.slice(0, limit);
+
   return (
-    <div className="grid grid-cols-[auto_1fr_auto] items-center gap-x-3 gap-y-1 px-4 py-3 sm:grid-cols-[auto_minmax(0,1.3fr)_minmax(0,1fr)_auto_auto_auto] sm:gap-x-5 sm:px-5">
-      <Avatar name={tenant} seed={lease.userId} />
-      <div className="min-w-0">
-        <p className="flex min-w-0 items-center gap-1.5 font-medium text-fg">
-          <span className="truncate">{tenant}</span>
-          <RoommatesChip lease={lease} />
-        </p>
-        <p className="truncate text-xs text-fg-muted">
-          {lease.unit?.name ?? "—"} · {resolveLeasePropertyName(lease, lookups)}
-        </p>
-      </div>
-      <p className="col-span-3 row-start-2 text-sm text-fg-2 sm:col-span-1 sm:row-start-auto">
-        {formatDate(lease.startDate, locale)} →{" "}
-        {end ? formatDate(end, locale) : "—"}
-      </p>
-      <span className="hidden sm:block">
-        {lease.billing ? (
-          <LeaseBillingBadge
-            state={lease.billing.state}
-            overdueCount={lease.billing.overdueCount}
-          />
-        ) : (
-          <LeaseStatusBadge status={lease.status} />
-        )}
-      </span>
-      <p className="text-right font-medium tabular-nums text-fg">
-        {rupiah(
-          lease.billing && lease.billing.outstandingAmount > 0
-            ? lease.billing.outstandingAmount
-            : (lease.amountDue ?? 0),
-        )}
-      </p>
-      <div className="hidden gap-1.5 sm:flex">
-        <IconAction
-          icon="open_in_new"
-          label={to("openLease")}
-          href={`${BASE}/${lease.id}/edit`}
-        />
-      </div>
-    </div>
+    <section className={cn(panel, "overflow-hidden")}>
+      <table className="w-full text-left text-sm">
+        <thead className="hidden border-b border-line bg-subtle text-xs uppercase tracking-wide text-fg-muted md:table-header-group">
+          <tr>
+            <th scope="col" className="px-5 py-3 font-medium">
+              {td("colTenant")}
+            </th>
+            <th scope="col" className="px-3 py-3 font-medium">
+              {td("colTerm")}
+            </th>
+            <th scope="col" className="px-3 py-3 font-medium">
+              {td("colStatus")}
+            </th>
+            <th scope="col" className="px-5 py-3 text-right font-medium">
+              {td("colAmount")}
+            </th>
+          </tr>
+        </thead>
+        <tbody className="divide-y divide-line">
+          {shown.map((lease) => {
+            const tenant = resolveLeaseTenantLabel(lease);
+            const end = getLeaseEndDateValue(lease);
+            const amount =
+              lease.billing && lease.billing.outstandingAmount > 0
+                ? lease.billing.outstandingAmount
+                : (lease.amountDue ?? 0);
+            return (
+              <tr
+                key={lease.id}
+                className="relative grid grid-cols-[1fr_auto] gap-x-3 gap-y-1 px-4 py-3 transition-colors hover:bg-subtle md:table-row md:p-0"
+              >
+                <td className="min-w-0 md:px-5 md:py-3">
+                  <span className="flex items-center gap-3">
+                    <Avatar
+                      name={tenant}
+                      seed={lease.userId}
+                      muted
+                      className="size-9 text-xs"
+                    />
+                    <span className="min-w-0">
+                      <span className="flex min-w-0 items-center gap-1.5">
+                        <Link
+                          href={`${BASE}/${lease.id}/edit`}
+                          className="truncate font-medium text-fg after:absolute after:inset-0"
+                        >
+                          {tenant}
+                        </Link>
+                        <RoommatesChip lease={lease} />
+                      </span>
+                      <span className="block truncate text-xs text-fg-muted">
+                        {lease.unit?.name ?? "—"} ·{" "}
+                        {resolveLeasePropertyName(lease, lookups)}
+                      </span>
+                    </span>
+                  </span>
+                </td>
+                <td className="col-span-2 row-start-2 whitespace-nowrap pl-12 text-xs text-fg-2 md:table-cell md:px-3 md:py-3 md:text-sm">
+                  {formatDate(lease.startDate, locale)} –{" "}
+                  {end ? formatDate(end, locale) : "—"}
+                </td>
+                <td className="col-span-2 row-start-3 pl-12 md:table-cell md:px-3 md:py-3">
+                  <LeaseStandingBadge lease={lease} />
+                </td>
+                <td className="text-right font-medium tabular-nums text-fg md:px-5 md:py-3">
+                  {rupiah(amount)}
+                </td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+      {leases.length > limit ? (
+        <div className="border-t border-line p-3 text-center">
+          <button
+            type="button"
+            onClick={() => setLimit((n) => n + LIST_PAGE)}
+            className="rounded-full px-4 py-2 text-sm font-medium text-fg hover:bg-hover"
+          >
+            {to("showMore", { shown: limit, total: leases.length })}
+          </button>
+        </div>
+      ) : null}
+    </section>
   );
 }
 
@@ -614,28 +656,27 @@ function Kpi({
   icon,
   label,
   value,
-  tone,
+  alert,
 }: {
   icon: string;
   label: string;
   value: string;
-  tone: "red" | "sand" | "neutral";
+  /** Red only when the number means work to do. */
+  alert?: boolean;
 }) {
   return (
     <div className={cn(panel, "flex items-center gap-3 p-4")}>
       <span
         className={cn(
           "flex size-10 shrink-0 items-center justify-center rounded-full",
-          tone === "red" && "bg-danger-soft text-danger",
-          tone === "sand" && "bg-brand-soft text-brand",
-          tone === "neutral" && "bg-hover text-brand",
+          alert ? "bg-danger-soft text-danger" : "bg-hover text-fg-2",
         )}
       >
         <Icon name={icon} size={20} />
       </span>
       <div className="min-w-0">
         <p className="truncate text-sm text-fg-muted">{label}</p>
-        <p className="truncate text-xl font-medium tracking-tight tabular-nums text-fg">
+        <p className="truncate font-[family-name:var(--font-outfit)] text-xl tracking-tight tabular-nums text-fg">
           {value}
         </p>
       </div>
@@ -652,7 +693,7 @@ function RoommatesChip({ lease }: { lease: Lease }) {
   return (
     <span
       title={tp("sharedWith", { names })}
-      className="inline-flex shrink-0 items-center gap-0.5 rounded-full bg-brand-tint px-1.5 py-0.5 text-xs font-semibold text-brand"
+      className="relative z-10 inline-flex shrink-0 items-center gap-0.5 rounded-full bg-hover px-1.5 py-0.5 text-xs font-medium text-fg-2"
     >
       <Icon name="group" size={12} />+{roommates.length}
       <span className="sr-only">{tp("sharedWith", { names })}</span>

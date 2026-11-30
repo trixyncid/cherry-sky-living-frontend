@@ -2,6 +2,7 @@
 
 import { useLocale, useTranslations } from "next-intl";
 import { useMemo, useState } from "react";
+import { chipClass } from "@/components/ds/Fields";
 import { Icon } from "@/components/shared/Icon";
 import {
   Dialog,
@@ -73,7 +74,9 @@ const QUICK_ACTIONS: ManualPettyCashType[] = [
 ];
 
 const secondaryBtn =
-  "inline-flex h-10 items-center gap-2 rounded-md border border-line-strong bg-panel px-4 text-sm font-medium text-fg transition-colors hover:border-fg hover:bg-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand";
+  "inline-flex h-10 items-center gap-2 rounded-full border border-line-strong bg-panel px-4 text-sm font-medium text-fg transition-colors hover:border-fg hover:bg-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand";
+const primaryBtn =
+  "admin-btn-primary inline-flex h-10 items-center gap-2 rounded-full px-5 text-sm font-medium disabled:opacity-50";
 
 function signedRupiah(amount: number): string {
   return `${amount > 0 ? "+" : amount < 0 ? "−" : ""}${formatIdr(Math.abs(amount))}`;
@@ -97,6 +100,11 @@ export function PettyCashList() {
   const [search, setSearch] = useState("");
   const [showVoided, setShowVoided] = useState(false);
   const [countOpen, setCountOpen] = useState(false);
+  const [countFor, setCountFor] = useState("");
+  const openCount = (id = "") => {
+    setCountFor(id);
+    setCountOpen(true);
+  };
   const [voidTarget, setVoidTarget] = useState<PettyCashEntry | null>(null);
 
   const filters = useMemo(
@@ -138,6 +146,11 @@ export function PettyCashList() {
           href: newHref("expense"),
           icon: PETTY_CASH_TYPE_ICON.expense,
         }}
+        secondaryAction={{
+          label: tp("actions.count"),
+          onClick: () => openCount(propertyId),
+          icon: PETTY_CASH_TYPE_ICON.adjustment,
+        }}
         className="mb-5"
       />
 
@@ -148,24 +161,13 @@ export function PettyCashList() {
             {tp(`actions.${action}`)}
           </Link>
         ))}
-        <button
-          type="button"
-          onClick={() => setCountOpen(true)}
-          className={secondaryBtn}
-        >
-          <Icon name={PETTY_CASH_TYPE_ICON.adjustment} size={18} />
-          {tp("actions.count")}
-        </button>
       </div>
 
       {/* Cash in each box */}
-      <section className="mb-5 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+      <section className="mb-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {isLoading && !summary
           ? [0, 1].map((i) => (
-              <div
-                key={i}
-                className={cn(panel, "h-36 animate-pulse border border-line")}
-              />
+              <div key={i} className={cn(panel, "h-40 animate-pulse")} />
             ))
           : summary?.balances.map((box) => (
               <BalanceCard
@@ -173,10 +175,11 @@ export function PettyCashList() {
                 name={box.propertyName}
                 balance={box.balance}
                 lastCountedAt={box.lastCountedAt}
+                onCount={() => openCount(box.propertyId)}
               />
             ))}
         {summary ? (
-          <div className="flex flex-col justify-between rounded-2xl border border-line bg-panel p-5">
+          <div className="flex flex-col justify-between rounded-[20px] bg-panel p-5">
             <p className="text-xs text-fg-muted">
               {startDate || endDate ? tp("periodHint") : tp("periodAll")}
             </p>
@@ -265,15 +268,14 @@ export function PettyCashList() {
         ]}
         trailing={
           voidedCount > 0 ? (
-            <label className="flex items-center gap-2 text-sm text-fg-2">
-              <input
-                type="checkbox"
-                checked={showVoided}
-                onChange={(e) => setShowVoided(e.target.checked)}
-                className="size-4 accent-[var(--adm-brand)]"
-              />
+            <button
+              type="button"
+              aria-pressed={showVoided}
+              onClick={() => setShowVoided((v) => !v)}
+              className={chipClass(showVoided)}
+            >
               {tp("showVoided")} ({voidedCount})
-            </label>
+            </button>
           ) : undefined
         }
         resultCount={isLoading ? undefined : entries.length}
@@ -296,8 +298,8 @@ export function PettyCashList() {
             // First step is counting the cash already there, not a top-up from the bank.
             <button
               type="button"
-              onClick={() => setCountOpen(true)}
-              className="admin-btn-primary inline-flex h-10 items-center gap-2 rounded-md px-5 text-sm font-medium"
+              onClick={() => openCount(propertyId)}
+              className={primaryBtn}
             >
               <Icon name="calculate" size={18} />
               {tp("countNow")}
@@ -318,9 +320,10 @@ export function PettyCashList() {
       )}
 
       <CountCashDialog
+        key={countFor}
         open={countOpen}
         onOpenChange={setCountOpen}
-        defaultPropertyId={propertyId}
+        defaultPropertyId={countFor || propertyId}
         balances={summary?.balances ?? []}
       />
       <VoidEntryDialog entry={voidTarget} onClose={() => setVoidTarget(null)} />
@@ -332,10 +335,12 @@ function BalanceCard({
   name,
   balance,
   lastCountedAt,
+  onCount,
 }: {
   name: string;
   balance: number;
   lastCountedAt: string | null;
+  onCount: () => void;
 }) {
   const tp = useTranslations("admin.pages.pettyCash");
   const locale = useLocale();
@@ -344,45 +349,52 @@ function BalanceCard({
   const low = !negative && !empty && balance < PETTY_CASH_LOW_BALANCE;
 
   return (
-    <div className="relative overflow-hidden rounded-2xl bg-ink p-5 text-white">
-      <div className="relative">
-        <p className="flex items-center justify-between gap-2 text-sm text-white/70">
-          <span className="truncate">{name}</span>
-          {negative || low || empty ? (
-            <span
-              className={cn(
-                "shrink-0 rounded-full px-2 py-0.5 text-xs font-semibold",
-                negative
-                  ? "bg-danger text-white"
-                  : empty
-                    ? "bg-white/15 text-white"
-                    : "bg-warning-soft text-warning",
-              )}
-            >
-              {negative
-                ? tp("negative")
+    <div className="flex flex-col rounded-[20px] bg-panel p-5">
+      <p className="flex items-center justify-between gap-2 text-sm text-fg-2">
+        <span className="truncate">{name}</span>
+        {negative || low || empty ? (
+          <span
+            className={cn(
+              "shrink-0 rounded-full px-2.5 py-0.5 text-xs font-medium",
+              negative
+                ? "bg-danger-soft text-danger"
                 : empty
-                  ? tp("emptyBalance")
-                  : tp("lowBalance")}
-            </span>
-          ) : null}
-        </p>
-        <p className="mt-1 text-xs text-white/50">{tp("balance")}</p>
-        <p
-          className={cn(
-            "mt-0.5 text-[clamp(1.5rem,2.2vw,1.9rem)] font-semibold tracking-tight tabular-nums",
-            negative && "text-brand-bright",
-          )}
-        >
-          {negative ? "−" : ""}
-          {formatIdr(Math.abs(balance))}
-        </p>
-        <p className="mt-3 flex items-center gap-1.5 text-xs text-white/55">
-          <Icon name={PETTY_CASH_TYPE_ICON.adjustment} size={14} />
+                  ? "bg-hover text-fg-2"
+                  : "bg-warning-soft text-warning",
+            )}
+          >
+            {negative
+              ? tp("negative")
+              : empty
+                ? tp("emptyBalance")
+                : tp("lowBalance")}
+          </span>
+        ) : null}
+      </p>
+      <p className="mt-2 text-xs text-fg-muted">{tp("balance")}</p>
+      <p
+        className={cn(
+          "font-[family-name:var(--font-outfit)] text-[clamp(1.6rem,2.2vw,2rem)] leading-tight tracking-[-0.02em] tabular-nums",
+          negative ? "text-danger" : "text-fg",
+        )}
+      >
+        {negative ? "−" : ""}
+        {formatIdr(Math.abs(balance))}
+      </p>
+      <div className="mt-auto flex items-center justify-between gap-2 pt-4">
+        <span className="text-xs text-fg-muted">
           {lastCountedAt
             ? tp("lastCounted", { date: formatDate(lastCountedAt, locale) })
             : tp("neverCounted")}
-        </p>
+        </span>
+        <button
+          type="button"
+          onClick={onCount}
+          className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-full border border-line-strong px-3 text-xs font-medium text-fg transition-colors hover:bg-hover"
+        >
+          <Icon name={PETTY_CASH_TYPE_ICON.adjustment} size={14} />
+          {tp("countShort")}
+        </button>
       </div>
     </div>
   );
@@ -444,7 +456,7 @@ function EntryRow({
           {fromBill && entry.invoice ? (
             <Link
               href={`/admin/leases/${entry.invoice.leaseId}/edit`}
-              className="inline-flex items-center gap-1 font-medium text-brand hover:underline"
+              className="inline-flex items-center gap-1 font-medium text-fg underline decoration-fg/30 underline-offset-2 hover:decoration-fg"
             >
               · {tp("fromBill", { n: entry.invoice.sequence })}
             </Link>
@@ -454,7 +466,7 @@ function EntryRow({
               href={receipt.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-0.5 font-medium text-brand hover:underline"
+              className="inline-flex items-center gap-0.5 font-medium text-fg underline decoration-fg/30 underline-offset-2 hover:decoration-fg"
             >
               <Icon name="attach_file" size={13} />
               {tp("receipt")}
@@ -638,7 +650,7 @@ function CountCashDialog({
             type="button"
             disabled={!counted.trim() || mutations.count.isPending}
             onClick={() => void submit()}
-            className="admin-btn-primary inline-flex h-10 items-center gap-2 rounded-md px-5 text-sm font-medium disabled:opacity-50"
+            className={primaryBtn}
           >
             <Icon name={PETTY_CASH_TYPE_ICON.adjustment} size={18} />
             {td("confirm")}
@@ -704,7 +716,7 @@ function VoidEntryDialog({
             type="button"
             disabled={mutations.void.isPending}
             onClick={() => void submit()}
-            className="inline-flex h-10 items-center gap-2 rounded-md bg-danger px-5 text-sm font-medium text-white transition-opacity hover:opacity-90 disabled:opacity-50"
+            className="inline-flex h-10 items-center gap-2 rounded-full bg-danger px-5 text-sm font-medium text-white transition-opacity hover:opacity-90 disabled:opacity-50"
           >
             {td("confirm")}
           </button>

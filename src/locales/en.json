@@ -99,74 +99,6 @@
     }
   },
   "home": {
-    "properties": {
-      "eyebrow": "Available now",
-      "title": "Find your room in Medan",
-      "description": "Compare CHERRY KOST and SKYKOST — real vacancy, clear pricing, and rooms you can visit before you decide.",
-      "browseAll": "Browse all rooms",
-      "roomsOpen": "{count} rooms currently open"
-    },
-    "intro": {
-      "title": "A place you can settle into — not just sleep in",
-      "description": "Cherry Sky Living looks after two residences for students and professionals who want comfort without the hassle of setting up from scratch.",
-      "storyEyebrow": "Life in the house",
-      "story": "Rooms arrive furnished so your first week is about living — not shopping for basics. We keep the houses quiet, secure, and looked after, with a team reachable from viewing through to keys.",
-      "photoCherry": "CHERRY KOST residence exterior",
-      "photoSky": "SKYKOST residence exterior",
-      "points": {
-        "furnished": "Furnished rooms with what you use every day",
-        "security": "24/7 security so the house stays calm",
-        "support": "A team with you from viewing to move-in"
-      },
-      "eyebrow": "About us"
-    },
-    "journey": {
-      "eyebrow": "How it works",
-      "title": "From first message to move-in",
-      "description": "No guesswork. Four clear steps — and a human on the other side of WhatsApp.",
-      "step": "Step {n}",
-      "visit": {
-        "title": "Book a viewing",
-        "description": "Tell us when you can come. We’ll confirm a time so someone is there to walk you through the room."
-      },
-      "lease": {
-        "title": "Agree the terms",
-        "description": "Once a room fits, we confirm availability, deposit, and duration in writing — before anything is paid."
-      },
-      "movein": {
-        "title": "Move in ready",
-        "description": "Arrive to a furnished room, Wi-Fi, and a team that stays reachable after you have the keys."
-      },
-      "titleLead": "From first message",
-      "titleAccent": "to your own keys.",
-      "hours": "Viewings Mon–Sat · 08:00–17:00 WIB",
-      "choose": {
-        "title": "Pick a room",
-        "description": "Browse live availability and monthly prices. Every room shows exactly what is included."
-      }
-    },
-    "cta": {
-      "eyebrow": "Ready to visit?",
-      "title": "See a room before you commit",
-      "description": "Viewings run Monday–Saturday, 08:00–17:00 WIB. Pick a time and we’ll meet you at the property.",
-      "schedule": "Book a viewing",
-      "whatsapp": "Message us",
-      "liveTitle": "{count, plural, =0 {Be first in line for the next room.} one {# room is open today.} other {# rooms are open today.}}",
-      "titleAccent": "Come and see it in person.",
-      "seeRooms": "See available rooms",
-      "reachOut": "Reach out",
-      "getInTouch": "Get in touch",
-      "whatsappLabel": "WhatsApp",
-      "emailLabel": "Email",
-      "hoursLabel": "Viewing hours"
-    },
-    "neighborhood": {
-      "eyebrow": "Locations",
-      "title": "Close to daily life in Medan",
-      "description": "SKYKOST and CHERRY KOST sit in practical neighborhoods — easy to reach, easy to settle into. Pin a property, then request a visit.",
-      "requestVisit": "Request a visit",
-      "roomsAvailable": "{available} of {total} rooms open"
-    },
     "faq": {
       "eyebrow": "Before you decide",
       "title": "Questions tenants ask first",
@@ -231,154 +163,11 @@
           "a": ""
         }
       },
-      "surveyDialog": {
-        "title": "Schedule a room viewing",
-        "description": "Viewings are available Monday–Saturday, 08:00–17:00 WIB. Fill in your details and we will open WhatsApp with a prepared message for our team.",
-        "name": "Full name",
-        "namePlaceholder": "Your full name",
-        "phone": "Phone number",
-        "phonePlaceholder": "e.g. 081269175252",
-        "surveyDate": "Viewing date",
-        "surveyDatePlaceholder": "Select a date",
-        "surveyTime": "Viewing time",
-        "surveyTimePlaceholder": "Select a time",
-        "unit": "Room type to view",
-        "unitPlaceholder": "Select a room type",
-        "unitSelectPropertyFirst": "Select a property first",
-        "unitsLoading": "Loading room types…",
-        "noUnitsAvailable": "No room types available for this property",
-        "property": "Property",
-        "propertyPlaceholder": "Select property",
-        "propertiesLoading": "Loading properties…",
-        "submit": "Continue to WhatsApp",
-        "required": "This field is required",
-        "invalidPhone": "Please enter a valid phone number",
-        "invalidDate": "Choose a Monday–Saturday date from today onward",
-        "message": "Hi there 👋 I'm {name} and I'd love to come see a room.\n\n📅 {viewingDay} at {viewingTime} WIB\n🏠 {roomType} at {property}\n📱 {phone}\n\nCould you confirm that works? Thanks so much 🙏"
-      },
       "cardTitle": "Talk to the owner",
       "cardSub": "Replies personally on WhatsApp",
       "cardHours": "Replies {days}, {time}",
       "cardChat": "Chat on WhatsApp",
       "cardForm": "Send a message"
-    },
-    "amenities": {
-      "badge": "Included for residents",
-      "title": "What makes living here easier",
-      "description": "The essentials are already in place — so you can focus on work, campus, and rest.",
-      "items": {
-        "wifi": {
-          "title": "High-speed Wi-Fi",
-          "description": "Free internet on every floor, with multiple routers for steady coverage."
-        },
-        "ac": {
-          "title": "Air-conditioned rooms",
-          "description": "Every room has AC so Medan’s heat stays outside."
-        },
-        "security": {
-          "title": "24/7 security",
-          "description": "CCTV and on-site presence so the house stays calm and looked after."
-        },
-        "parking": {
-          "title": "Resident parking",
-          "description": "Dedicated space for motorcycles and cars belonging to residents."
-        }
-      },
-      "titleLead": "Move in with a suitcase,",
-      "titleAccent": "not a moving truck.",
-      "photoCaption": "Every room arrives ready to live in.",
-      "included": "Included in your rent",
-      "paidSeparately": "Paid separately",
-      "electricity": "Electricity: a prepaid token at your own room meter, so you only pay for what you use.",
-      "deposit": "Refundable deposit: Rp 400.000 at Cherry Kost or Rp 300.000 at Sky Kost.",
-      "noAgent": "No agent fees. You deal with the owner directly.",
-      "extra": {
-        "furnished": {
-          "title": "Fully furnished",
-          "description": "Bed, wardrobe and the everyday basics are already in the room."
-        },
-        "support": {
-          "title": "A team that answers",
-          "description": "Message us on WhatsApp and a real person from the house replies."
-        }
-      },
-      "seeRooms": "See available rooms"
-    },
-    "residences": {
-      "eyebrow": "Available now",
-      "titleLead": "Hand-picked rooms,",
-      "titleAccent": "ready to move into.",
-      "description": "Real vacancy, clear monthly prices, and every room open for a viewing before you decide.",
-      "browseAll": "Browse all rooms",
-      "updated": "Availability updated {date}",
-      "availableCount": "{count, plural, one {# room available} other {# rooms available}}",
-      "fullyBooked": "Fully booked",
-      "roomsOfTotal": "{available} of {total} open",
-      "perMonth": "/month",
-      "noPrice": "Price on request",
-      "bookViewing": "Book a viewing",
-      "joinWaitlist": "Join waitlist",
-      "viewRoom": "View {name}",
-      "emptyTitle": "Every room is taken right now.",
-      "emptyDescription": "Rooms open up regularly. Message us and we'll tell you the moment one is free.",
-      "emptyCta": "Join the waitlist",
-      "live": "Live availability",
-      "prev": "Previous rooms",
-      "next": "Next rooms"
-    },
-    "houses": {
-      "eyebrow": "Two residences",
-      "titleLead": "Two houses,",
-      "titleAccent": "one standard of care.",
-      "description": "Both residences are owned and looked after directly: same team, same house rules, same quick replies. Pick the one that fits your day.",
-      "roomsOpen": "{available} of {total} rooms open",
-      "fullyBooked": "Fully booked right now",
-      "monthlyRent": "Monthly rent",
-      "roomTypes": "Room types",
-      "viewRooms": "View rooms",
-      "requestVisit": "Request a visit",
-      "directions": "Directions",
-      "loadMap": "Show map",
-      "mapHint": "The map loads only when you open it, to keep this page fast.",
-      "askAvailability": "Ask us about availability",
-      "deposit": "Refundable deposit"
-    },
-    "floating": {
-      "seeRooms": "See rooms",
-      "whatsapp": "WhatsApp",
-      "chatLabel": "Chat with us on WhatsApp",
-      "call": "Call us",
-      "bookViewing": "Book a viewing"
-    },
-    "continuation": {
-      "lead": "Whether you're starting university, beginning a new job, or simply want a calmer place to live,",
-      "accent": "we help you find a furnished room that fits your budget, your routine and the way you like to live.",
-      "iconRooms": "Browse rooms",
-      "iconChat": "Chat on WhatsApp",
-      "iconLocation": "See location",
-      "photoRoom": "A furnished room at {name}",
-      "photoHouse": "{name} residence"
-    },
-    "overview": {
-      "pill": "Overview",
-      "titleLead": "Live close to everything.",
-      "titleAccent": "Come home to calm, furnished rooms.",
-      "cta": "Explore rooms",
-      "tag": "Furnished · 24/7 security",
-      "cardDesc": "{types} room types from {price} a month, Wi-Fi on every floor, and a team that answers.",
-      "cardDescNoPrice": "Furnished rooms, Wi-Fi on every floor, and a team that answers. Ask us about availability.",
-      "specLocation": "Location",
-      "specRooms": "Rooms open",
-      "specRent": "Monthly rent",
-      "specFor": "Perfect for",
-      "forValue": "Students & professionals",
-      "ask": "Ask us",
-      "roomsValue": "{available} of {total}",
-      "switchTo": "Show {name}",
-      "promiseLabel": "Our promise",
-      "promise": "We reply to you personally, show you the room before anything is paid, and put every term in writing.",
-      "promiseBy": "The Cherry Sky Living team",
-      "promiseLink": "See how it works"
     }
   },
   "roomTypes": {
@@ -522,85 +311,6 @@
       "logout": "Logout"
     }
   },
-  "search": {
-    "title": "Find a room in Medan",
-    "eyebrow": "SKYKOST · CHERRY KOST",
-    "subtitle": "Filter by property, price, and availability — then book a viewing with the team.",
-    "heroRoomsOpen": "{count} rooms open",
-    "heroFromPrice": "From {price}/month",
-    "resultsEyebrow": "Room types",
-    "resultsTitle": "Available rooms",
-    "placeholder": "Search location, kost name...",
-    "location": "Location",
-    "priceRange": "Price Range",
-    "facilities": "Facilities",
-    "roomType": "Room Type",
-    "bathroomType": "Bathroom Type",
-    "availability": "Availability",
-    "noResults": "No kost found",
-    "tryDifferentFilters": "Try using different filters",
-    "resultsCount": "Showing {count} properties ({total} rooms matched)",
-    "unitTypeResultsCount": "Showing {count} of {total} room types ({units} matching rooms)",
-    "updating": "Updating…",
-    "loadError": "Could not load search results. Check that the API is running and try again.",
-    "filtersTitle": "Search filters",
-    "propertyLabel": "Property",
-    "propertyAny": "All properties",
-    "availabilityVacant": "Vacant only",
-    "availabilityAll": "All rooms",
-    "sortLabel": "Sort by",
-    "sortProperty": "Property name",
-    "sortPriceAsc": "Price: Low to high",
-    "sortPriceDesc": "Price: High to low",
-    "sortNewest": "Newest",
-    "reset": "Reset",
-    "clearAll": "Clear all",
-    "removeFilter": "Remove {label} filter",
-    "apply": "Search",
-    "findProperties": "Find Properties",
-    "lookingFor": "Looking for",
-    "priceAny": "Any price",
-    "priceUnder1m": "Under Rp 1 jt",
-    "price1to2m": "Rp 1–2 jt",
-    "price2to3m": "Rp 2–3 jt",
-    "price3mPlus": "Rp 3 jt+",
-    "roomsLabel": "Availability",
-    "filterAll": "All",
-    "filterAvailable": "Available",
-    "filterMonthly": "Monthly",
-    "paginationShowing": "Showing {start}–{end} of {total}",
-    "paginationPrevious": "Previous page",
-    "paginationNext": "Next page",
-    "durationLabel": "Rent duration (days)",
-    "durationAny": "Any duration",
-    "duration7": "7 days",
-    "duration12": "12 days",
-    "duration30": "per month",
-    "durationDaysCount": "{days, plural, one {# day} other {# days}}",
-    "unitTypes": "Unit Types",
-    "unitsAvailable": "{count} rooms available",
-    "noPricing": "Pricing not available",
-    "moveInFrom": "Move in {date}",
-    "viewGrid": "Grid",
-    "viewTable": "Table",
-    "viewLabel": "Display",
-    "colRoom": "Room",
-    "colResidence": "Residence",
-    "colSize": "Size",
-    "colPrice": "Monthly",
-    "colStatus": "Status",
-    "colAction": "",
-    "pageEyebrow": "Rooms",
-    "titleLead": "Find a room in Medan,",
-    "titleAccent": "filtered your way.",
-    "statRooms": "Rooms open now",
-    "statFrom": "Monthly rent from",
-    "emptyTitle": "No rooms match these filters",
-    "emptyDescription": "Try a wider budget or another residence, or join the waitlist and we'll message you when something fits.",
-    "emptyWaitlist": "Join the waitlist",
-    "resultsHint": "Prices are per month. Every room shows what's included.",
-    "duration1": "Daily"
-  },
   "property": {
     "flagship": "Flagship Property",
     "premium": "Premium",
@@ -609,26 +319,6 @@
     "details": "Property Details",
     "rules": "Rules",
     "amenities": "Amenities"
-  },
-  "propertyDetail": {
-    "notFound": "Property not found",
-    "notFoundDescription": "The property you are looking for is not available",
-    "loadError": "Could not load this property",
-    "loadErrorDescription": "Check your connection and try again.",
-    "breadcrumbHome": "Home",
-    "breadcrumbSearch": "Search Kost",
-    "aboutProperty": "About this property",
-    "unitTypes": "Room Types",
-    "unitTypesDescription": "Choose a room type to view details and availability",
-    "otherRoomTypes": "Other room types at this property",
-    "otherRoomTypesDescription": "Explore other options before you book",
-    "noUnitTypes": "No room types available for this property yet",
-    "availableRooms": "{available} of {total} rooms available",
-    "backToProperty": "Back to Property",
-    "unitTypeNotFound": "Room type not found",
-    "photos": "Photos",
-    "inquiryTitle": "Stay with us",
-    "inquiryHint": "Message the team to book a viewing. You won’t be charged yet."
   },
   "footer": {
     "tagline": "Finding comfortable living for a better life",
@@ -667,80 +357,7 @@
     "about": "Two well-kept residences in Medan for students and professionals: furnished rooms, 24/7 security, and a team that stays with you from viewing to keys."
   },
   "whatsapp": {
-    "inquiry": "Hi there 👋 I'm checking out {propertyName} and would love to know more. Thanks! 🙏",
-    "roomInquiry": "Hi there 👋 Is the {roomType} at {propertyName} still available? What would be the next step to rent it? Thanks! 🙏",
-    "generalInquiry": "Hi there 👋 I'm looking for a room. Could you share which rooms are available and the prices? Thanks! 🙏",
-    "visitSchedule": "Hi there 👋 I'd love to drop by {propertyName} to see the rooms. When would be a good time? Thanks! 🙏",
-    "inquiryDialog": {
-      "title": "Ask about this room",
-      "description": "Leave your name and WhatsApp number and our team will answer personally. Everything else is optional.",
-      "name": "Full name",
-      "namePlaceholder": "Your full name",
-      "phone": "WhatsApp number",
-      "phonePlaceholder": "e.g. 0812 3456 7890",
-      "visitDate": "Visit date",
-      "visitDatePlaceholder": "Pick a date",
-      "visitTime": "Visit time",
-      "visitTimePlaceholder": "Pick a time",
-      "visitHint": "Pick a slot and we'll confirm on WhatsApp. Viewings Monday–Saturday, 08:00–17:00 WIB.",
-      "checkInDate": "Preferred move-in date",
-      "checkInDatePlaceholder": "Select move-in date",
-      "depositNote": "A refundable deposit of {amount} applies if you decide to rent. We'll walk you through the details before anything is paid.",
-      "submit": "Send my question on WhatsApp",
-      "required": "This field is required",
-      "invalidPhone": "Enter a valid Indonesian mobile number (e.g. 0812…)",
-      "invalidVisitDate": "Pick a Monday–Saturday from today onwards",
-      "optional": "(optional)",
-      "question": "What would you like to know?",
-      "questionPlaceholder": "e.g. Is the room still available next month? Is parking included?",
-      "visitTitle": "Want to see it in person?",
-      "visitDateNeeded": "Pick a date for the time you chose",
-      "visitTimeNeeded": "Pick a time for this date",
-      "submitNote": "WhatsApp opens with your message ready. Nothing is sent until you press send.",
-      "message": {
-        "intro": "Hi there 👋 I'm {name}, and I'm interested in the {roomType} at {propertyName}.",
-        "defaultQuestion": "Could you tell me more about this room?",
-        "visit": "📅 I'd like to view it: {visitDay} at {visitTime} WIB",
-        "moveIn": "🔑 Planning to move in: {date}",
-        "phone": "📱 My number: {phone}",
-        "deposit": "💳 I've noted the {deposit} deposit.",
-        "closing": "Looking forward to hearing from you, thanks! 🙏"
-      }
-    },
-    "roomViewing": "Hi there 👋 I'd love to see the {roomType} at {propertyName}. When would be a good time? Thanks! 🙏",
-    "waitlist": "Hi there 👋 Looks like the {roomType} at {propertyName} is full right now. Could you let me know when one opens up? Thanks! 🙏",
-    "forgotPassword": "Hi there 👋 I can't sign in to the tenant portal. Could you help me reset my password? Thanks! 🙏",
-    "leadForm": {
-      "greeting": "Hi there 👋 I'm {name}.",
-      "inquiryDefault": "I'd like to ask about your rooms.",
-      "waitlistDefault": "Could you let me know when a {room} at {property} opens up?",
-      "room": "🛏️ Room: {value}",
-      "property": "🏠 Residence: {value}",
-      "moveIn": "🔑 Planning to move in: {value}",
-      "budget": "💰 Budget: {value} / month",
-      "phone": "📱 My number: {value}",
-      "closing": "Thanks! 🙏"
-    }
-  },
-  "roomDetail": {
-    "title": "Room Details",
-    "aboutPlace": "About this place",
-    "roomDetails": "Room Details",
-    "size": "Size",
-    "capacity": "Capacity",
-    "availability": "Room Availability",
-    "availableRooms": "{available} of {total} rooms available",
-    "viewAllPhotos": "View all {count} photos",
-    "morePhotos": "+{count} more",
-    "deposit": "Deposit {amount}",
-    "notChargedYet": "You won't be charged yet",
-    "saved": "Saved",
-    "save": "Save",
-    "share": "Share",
-    "backToHome": "Back to Home",
-    "viewOnMap": "View on Map",
-    "verified": "Verified",
-    "depositLabel": "Refundable deposit"
+    "forgotPassword": "Hello Cherry Sky Living, I can't sign in to the tenant portal and need my password reset.\n\nName: \nRoom and residence: "
   },
   "common": {
     "brand": {
@@ -786,7 +403,7 @@
       "numberLabel": "Phone number {n}",
       "numberPlaceholder": "08…",
       "labelLabel": "Label for phone number {n}",
-      "labelPlaceholder": "Label (optional), e.g. WhatsApp",
+      "labelPlaceholder": "Label, e.g. WA",
       "loginBadge": "Login number",
       "useForLogin": "Use for login",
       "add": "Add another number",
@@ -906,19 +523,6 @@
     }
   },
   "contact": {
-    "hero": {
-      "title": "Let’s find you a room",
-      "subtitle": "We'd love to hear from you",
-      "description": "Questions about a listing, a viewing, or moving in? WhatsApp is fastest — or write us and we’ll reply during business hours.",
-      "eyebrow": "Cherry Sky Living",
-      "reachTitle": "Reach us directly",
-      "whatsapp": "WhatsApp",
-      "call": "Call",
-      "email": "Email",
-      "hours": "Hours",
-      "writeUs": "Write a message",
-      "responseTime": "Usually replies within a few hours, Monday–Saturday."
-    },
     "info": {
       "title": "How to reach us",
       "subtitle": "Direct contacts",
@@ -937,49 +541,6 @@
       "emailSecondary": "support@cherryskykost.com",
       "viewMap": "View Map",
       "contactCta": "Contact"
-    },
-    "form": {
-      "title": "Send a message",
-      "subtitle": "We’ll get back to you soon",
-      "name": "Your Name",
-      "namePlaceholder": "Enter your full name",
-      "email": "Email Address",
-      "emailPlaceholder": "your@email.com",
-      "phone": "Phone Number",
-      "phonePlaceholder": "Your phone number",
-      "message": "Message",
-      "messagePlaceholder": "Tell us how we can help you...",
-      "subject": "Subject",
-      "subjectPlaceholder": "What is your question about?",
-      "sendViaWhatsApp": "Send via WhatsApp",
-      "sendViaEmail": "Send via Email",
-      "whatsappMessage": "Hi there 👋 I'm {name} and I have a question about {subject}.\n\n{message}\n\n📱 {phone}\n✉️ {email}\n\nThanks so much! 🙏",
-      "sending": "Sending...",
-      "sent": "Message sent successfully!",
-      "error": "Error sending message. Please try again.",
-      "required": "This field is required",
-      "invalidEmail": "Please enter a valid email address"
-    },
-    "map": {
-      "title": "Our locations",
-      "subtitle": "Visit the residences",
-      "directionsButton": "Get directions",
-      "coordinates": "Coordinates",
-      "visitTitle": "Planning a visit?",
-      "visitDescription": "Come during business hours — message us first so someone is ready to show you around.",
-      "visitCta": "Book a viewing"
-    },
-    "page": {
-      "titleLead": "Let's find you",
-      "titleAccent": "a room.",
-      "whatsappSub": "Fastest way to reach us",
-      "callSub": "During viewing hours",
-      "emailSub": "For documents and longer questions",
-      "hoursSub": "Viewings by appointment",
-      "formTitle": "Write a message",
-      "formSub": "Leave your number and we'll reply on WhatsApp. Your message is saved, so nothing gets lost.",
-      "visitTitle": "Visit the residences",
-      "openWhatsapp": "Open WhatsApp"
     }
   },
   "terms": {
@@ -1590,14 +1151,17 @@
           "noLeases": "No leases in this view.",
           "quickActions": "Quick actions",
           "greeting": "{greeting}, {name}",
-          "deadlinePassed": "Confirmation deadline passed ({date})"
+          "deadlinePassed": "Confirmation deadline passed ({date})",
+          "spentMonth": "Spent this month",
+          "recentLeases": "Recent leases",
+          "viewAll": "View all"
         }
       },
       "properties": {
         "title": "Buildings",
         "description": "Manage kost buildings.",
         "formDescription": "Add the building details first. After you save, you can choose listing photos on the same page.",
-        "editDescription": "Update the building details, or choose photos and click Upload. Photo upload is separate from Save details.",
+        "editDescription": "Update the building's details. Photos save as soon as you add them.",
         "identityTitle": "Property details",
         "identityHint": "Name and location shown to tenants on the public listing.",
         "photosTitle": "Listing photos",
@@ -1626,7 +1190,66 @@
         "deposit": "Deposit",
         "depositPlaceholder": "e.g. Rp. 300.000",
         "depositHint": "Refundable deposit shown on the website. Leave blank to hide it.",
-        "deleteConsequence": "Everything inside goes with it: {units} rooms and {types} room types with their prices."
+        "deleteConsequence": "Everything inside goes with it: {units} rooms and {types} room types with their prices.",
+        "websiteTitle": "On the website",
+        "websiteHint": "Fill in Indonesian and English. Anything left blank is not shown on the website.",
+        "taglineId": "Short tagline (Indonesian)",
+        "taglineEn": "Short tagline (English)",
+        "taglineIdPlaceholder": "e.g. Klasik, terang, dan tenang.",
+        "taglineEnPlaceholder": "e.g. Classic, bright and calm.",
+        "gender": "For",
+        "genderNone": "Not shown",
+        "genderPutra": "Men",
+        "genderPutri": "Women",
+        "genderCampur": "Mixed",
+        "mapsUrl": "Google Maps link",
+        "mapsUrlHint": "Optional. Open the place in Google Maps → Share → Copy link.",
+        "facilities": "Building facilities",
+        "facilityIdPlaceholder": "Facility (Indonesian), e.g. Dapur bersama",
+        "facilityEnPlaceholder": "Facility (English), e.g. Shared kitchen",
+        "addFacility": "Add facility",
+        "rules": "House rules",
+        "ruleIdPlaceholder": "Rule (Indonesian), e.g. Tamu sampai jam 22.00",
+        "ruleEnPlaceholder": "Rule (English), e.g. Guests until 10 pm",
+        "addRule": "Add rule",
+        "removeRow": "Remove this row",
+        "detailsTitle": "Residence page details",
+        "detailsHint": "Shown on the residence pages and the comparison table. Leave blank to hide.",
+        "descriptionId": "About the residence (Indonesian)",
+        "descriptionEn": "About the residence (English)",
+        "parking": "Parking",
+        "parkingOption": {
+          "car": "Car",
+          "motorbike": "Motorbike",
+          "both": "Car & motorbike",
+          "none": "No parking"
+        },
+        "kitchen": "Kitchen access",
+        "petsAllowed": "Pets allowed",
+        "yes": "Yes",
+        "no": "No",
+        "notShown": "Not shown",
+        "housekeepingId": "Housekeeping (Indonesian)",
+        "housekeepingEn": "Housekeeping (English)",
+        "housekeepingIdPlaceholder": "mis. Seminggu sekali",
+        "housekeepingEnPlaceholder": "e.g. Once a week",
+        "goodFor": "Good for",
+        "goodForIdPlaceholder": "mis. Pekerja kantor di pusat kota",
+        "goodForEnPlaceholder": "e.g. Professionals working in the city centre",
+        "addGoodFor": "Add a line",
+        "nearby": "Nearby places",
+        "nearbyNameId": "Place (Indonesian)",
+        "nearbyNameEn": "Place (English)",
+        "nearbyMinutes": "Minutes",
+        "walk": "Walk",
+        "drive": "Drive",
+        "nearbyGroup": {
+          "transit": "Transit",
+          "offices": "Offices",
+          "daily": "Daily needs",
+          "dining": "Dining & leisure"
+        },
+        "addNearby": "Add a place"
       },
       "unitTypes": {
         "title": "Room types",
@@ -1635,8 +1258,8 @@
         "emptyScoped": "No unit types for this property yet. Add one to define room categories.",
         "emptyInventory": "No unit types found across properties.",
         "formDescription": "Define the room category for a property first. After you save, you can choose photos on the same page.",
-        "editDescription": "Update the room category, or choose photos and click Upload. Photo upload is separate from Save details.",
-        "identityTitle": "Unit type details",
+        "editDescription": "Update the room type's details and prices. Photos save as soon as you add them.",
+        "identityTitle": "Room type details",
         "identityHint": "Name, property, and description shown on the public listing. Each type belongs to one property.",
         "photosTitle": "Room photos",
         "photosHint": "Photos upload as soon as you add them and appear on the public listing.",
@@ -1650,7 +1273,31 @@
         "imageHint": "Optional. Upload an image for this unit type.",
         "uploadImage": "Upload image",
         "uploadingImage": "Uploading…",
-        "imageRequired": "Please choose an image file first."
+        "imageRequired": "Please choose an image file first.",
+        "websiteTitle": "On the website",
+        "websiteHint": "Shown on the room page. Leave blank to hide. The description above is the Indonesian text.",
+        "taglineId": "One-line summary (Indonesian)",
+        "taglineEn": "One-line summary (English)",
+        "descriptionEn": "Description (English)",
+        "bedType": "Bed",
+        "bed": {
+          "single": "Single",
+          "double": "Double",
+          "queen": "Queen",
+          "king": "King"
+        },
+        "bathroom": "Bathroom",
+        "bath": {
+          "private": "Private",
+          "shared": "Shared"
+        },
+        "notShown": "Not shown",
+        "features": "Room features",
+        "featureIdPlaceholder": "Fitur (Indonesia), mis. Meja kerja",
+        "featureEnPlaceholder": "Feature (English), e.g. Work desk",
+        "addFeature": "Add a feature",
+        "removeRow": "Remove this row",
+        "lockedPropertyHint": "Set when the room type was created."
       },
       "units": {
         "title": "Rooms",
@@ -1659,7 +1306,7 @@
         "empty": "No units found.",
         "formDescription": "Add or update a rentable unit.",
         "editDescription": "Update the room name, occupancy, or status.",
-        "identityTitle": "Unit details",
+        "identityTitle": "Room details",
         "identityHint": "The room number or name tenants see on their lease.",
         "occupancyHint": "Optional. Maximum people this room can hold.",
         "statusHint": "Occupied rooms usually have an active lease.",
@@ -1744,7 +1391,15 @@
         },
         "roomNumber": "Room number",
         "roomNumberPlaceholder": "e.g. 305",
-        "roomNumberHint": "The first digit is the floor (305 → floor 3)."
+        "roomNumberHint": "The first digit is the floor (305 → floor 3).",
+        "allTypes": "All room types",
+        "tenantFrom": "from {date}",
+        "statusChip": {
+          "all": "All",
+          "vacant": "Vacant",
+          "occupied": "Occupied"
+        },
+        "lockedTypeHint": "Set when the room was created. To move it, add the room under the other type."
       },
       "users": {
         "title": "Tenants",
@@ -2019,43 +1674,95 @@
         "allowPaidOverride": "Allow changing dates or pricing on this paid lease.",
         "invoice": {
           "sectionTitle": "Tenant invoice",
-          "sectionHint": "Download a PDF invoice with rent, late fees, and payment details to send to the tenant.",
+          "sectionHint": "A PDF for the tenant with every bill that is due now (or the next one), late fees and the amount to pay. Once everything is paid it works as a receipt.",
           "downloadPdf": "Download PDF invoice",
           "generating": "Generating…",
           "downloadSuccess": "Invoice PDF downloaded.",
           "downloadFailed": "Could not generate the invoice PDF.",
-          "pdfTitle": "INVOICE",
-          "invoiceNumber": "Invoice no.",
-          "issuedOn": "Issued on",
-          "billTo": "Bill to",
-          "property": "Property",
-          "unit": "Unit",
-          "period": "Lease period",
-          "paymentDue": "Payment due",
-          "status": "Status",
-          "description": "Description",
-          "amount": "Amount",
-          "totalDue": "Total to pay",
-          "totalPaid": "Total paid",
-          "notes": "Notes",
-          "thankYou": "Thank you for staying with us.",
-          "rentLine": "Lease rent",
-          "rentLineDescription": "Billed amount for this lease period.",
-          "lateFeeLine": "Late fee",
-          "lateFeeLineDescription": "{days} overdue day(s) × {perDay} per day",
-          "statusPaid": "Paid",
-          "statusUnpaid": "Unpaid",
-          "statusWaitingForReview": "Waiting for review",
-          "notePaid": "This invoice is marked as paid. No further payment is required for this lease period.",
-          "noteDue": "Please settle the total amount by the payment due date. Contact the office if you need payment instructions.",
-          "noteReview": "Payment has been submitted and is waiting for office confirmation. The total includes any late fee accrued until confirmation.",
-          "noteOverdue": "This invoice is {days} day(s) overdue. The total includes the accrued late fee.",
-          "discountLine": "Discount",
-          "subtotal": "Subtotal",
-          "amountPaid": "Amount paid",
-          "balanceDue": "Balance due",
-          "overdueStamp": "Overdue",
-          "total": "Total"
+          "pdf": {
+            "title": "Invoice",
+            "billTo": "Billed to",
+            "stay": "Room",
+            "roomLine": "Room {room} · {type}",
+            "roomOnly": "Room {room}",
+            "description": "Description",
+            "periodColumn": "Period",
+            "amount": "Amount",
+            "subtotal": "Subtotal",
+            "total": "Total",
+            "amountToPay": "Amount to pay",
+            "paid": "Paid",
+            "inReview": "Sent, being checked",
+            "thankYou": "Thank you for staying with us.",
+            "questions": "Questions about this invoice? WhatsApp {phone} or email {email}.",
+            "item": {
+              "rent": "Rent",
+              "rentOf": "Rent · bill {n} of {count}",
+              "due": "Due {date}",
+              "dueLate": "Due {date} · {days, plural, one {# day} other {# days}} late",
+              "inReview": "Payment sent, being checked by our office",
+              "paidOn": "Paid {date}{method, select, bank_transfer { · bank transfer} cash { · cash} other {}}",
+              "discount": "Discount",
+              "lateFee": "Late fee",
+              "lateFeeMaths": "{days, plural, one {# day} other {# days}} × {perDay} per day",
+              "lateFeeCharged": "Charged when paid"
+            },
+            "banner": {
+              "overdue": {
+                "title": "Overdue by {days, plural, one {# day} other {# days}}",
+                "body": "Please pay {amount} as soon as you can. A late fee of {perDay} is added for every day it stays unpaid."
+              },
+              "due": {
+                "title": "Due today",
+                "body": "Please pay {amount} today. From tomorrow a late fee of {perDay} per day applies.",
+                "bodyNoFee": "Please pay {amount} today."
+              },
+              "upcoming": {
+                "title": "Due {date}",
+                "body": "Please pay {amount} by {date}. After that, a late fee of {perDay} per day applies.",
+                "bodyNoFee": "Please pay {amount} by {date}."
+              },
+              "review": {
+                "title": "Payment received, being checked",
+                "body": "We have your payment proof and our office is checking it. There is nothing more to pay for now."
+              },
+              "paid": {
+                "title": "Paid in full",
+                "body": "Paid on {paidOn}. Thank you, there is nothing more to pay for this period."
+              }
+            },
+            "schedule": {
+              "title": "Payment schedule",
+              "summary": "{paid} of {count} bills paid",
+              "bill": "Bill {n}",
+              "billColumn": "Bill",
+              "statusColumn": "Status",
+              "status": {
+                "paid": "Paid {date}",
+                "review": "Being checked",
+                "overdue": "Overdue · {days, plural, one {# day} other {# days}}",
+                "due": "Due today",
+                "upcoming": "Due {date}"
+              }
+            },
+            "issuedLine": "Issued {date}",
+            "leaseLine": "Lease {range}"
+          },
+          "choiceLabel": "Which bill",
+          "choiceAuto": "Due now ({bills})",
+          "choiceBill": "Bill {n} · {date} · {status}",
+          "choiceHint": "The first option picks what the tenant needs now: every unpaid bill that is due, otherwise the next bill. Pick a bill to send it on its own, e.g. a receipt for a paid month.",
+          "billsOne": "bill {n}",
+          "billsRange": "bills {from}–{to}",
+          "statusShort": {
+            "paid": "Paid",
+            "review": "Being checked",
+            "overdue": "Overdue",
+            "due": "Due today",
+            "upcoming": "Not due yet"
+          },
+          "choiceAutoNext": "Next bill ({bills})",
+          "choiceAutoReceipt": "Latest receipt ({bills})"
         },
         "stats": {
           "totalBadge": "Total",
@@ -2195,7 +1902,9 @@
         "paidUnlocked": "Unlocked: dates and price can be changed.",
         "unlock": "Unlock",
         "relock": "Lock again",
-        "deleteHint": "Delete this lease only if it was entered by mistake."
+        "deleteHint": "Delete this lease only if it was entered by mistake.",
+        "partiesEditTitle": "Tenant & roommates",
+        "partiesEditHint": "The tenant is fixed for this lease. Roommates save as soon as you add or remove them."
       },
       "leaseRenewals": {
         "title": "Lease renewals",
@@ -2297,7 +2006,7 @@
         "title": "Bank account",
         "description": "Money in and out through the bank account (transfers). For cash, use Petty cash.",
         "formDescription": "Record a financial transaction.",
-        "editDescription": "Update the entry, or add receipt photos and click Upload.",
+        "editDescription": "Update this entry. Receipt photos save as soon as you add them.",
         "detailsTitle": "Entry details",
         "detailsHint": "Type, amount, and when it happened.",
         "photosTitle": "Receipts",
@@ -2388,7 +2097,11 @@
         "missingPrices": "Room types without a price",
         "allPriced": "Every room type has a price.",
         "rateCard": "Rate card",
-        "monthlySaves": "Monthly saves {pct}%"
+        "monthlySaves": "Monthly saves {pct}%",
+        "roomsVacantShort": "{vacant} of {total} rooms vacant",
+        "allLet": "{total, plural, one {The only room is let} other {All # rooms let}}",
+        "ofPotential": "of {amount}",
+        "fromLabel": "Monthly from"
       },
       "operations": {
         "today": "Today",
@@ -2429,7 +2142,7 @@
         "until": "Until {date}",
         "noRoom": "No active lease right now",
         "whatsapp": "WhatsApp",
-        "waGreeting": "Hi {name}, this is Cherry Sky Living.",
+        "waGreeting": "Hi {name}, this is the Cherry Sky Living management.\n\n",
         "profile": "Profile",
         "joined": "Joined {date}",
         "rolesGuide": "Who can do what",
@@ -2437,7 +2150,11 @@
           "superadmin": "Everything, including adding, editing and removing staff accounts.",
           "admin": "Day-to-day work: properties, rooms, leases, renewals, tenants and bookkeeping."
         },
-        "superadminOnly": "Only a superadmin can change staff accounts."
+        "superadminOnly": "Only a superadmin can change staff accounts.",
+        "colDue": "Due now",
+        "colUpcoming": "Not due yet",
+        "endsOn": "Ends {date}",
+        "showMore": "Show more ({shown} of {total})"
       },
       "ledger": {
         "addIncome": "Record money in",
@@ -2549,7 +2266,8 @@
         "countNow": "Count the cash now",
         "balanceAfter": "Left: {amount}",
         "periodAll": "All dates",
-        "searchPlaceholder": "Search description…"
+        "searchPlaceholder": "Search description…",
+        "countShort": "Count"
       },
       "activity": {
         "title": "Change history",
@@ -2728,7 +2446,7 @@
       "copied": "Copied",
       "whatsapp": "Send via WhatsApp",
       "done": "Done",
-      "message": "Hi {name}, your Cherry Sky account is ready.\nSign in with: {login}\nPassword: {password}\nPlease change the password after signing in."
+      "message": "Hi {name}, your Cherry Sky Living account is ready.\n\nSign in at: {url}\nPhone or email: {login}\nTemporary password: {password}\n\nPlease change your password after you sign in, and don't share this message."
     }
   },
   "tenant": {
@@ -3015,8 +2733,8 @@
       "lateBy": "{count, plural, one {# day late} other {# days late}}",
       "lateFee": "Late fee {amount}",
       "sendProof": "Send payment proof on WhatsApp",
-      "waProof": "Hi, I'm {name} from room {unit} at {property}. Here is my payment proof for {amount}.",
-      "waHello": "Hi, I'm {name} from room {unit} at {property}.",
+      "waProof": "Hello Cherry Sky Living, I'm {name}, tenant of room {unit} at {property}.\n\nI've paid {amount} for the bill due {date}. I'll send the transfer receipt right after this message.\n\nCould you please confirm it?",
+      "waHello": "Hello Cherry Sky Living, I'm {name}, tenant of room {unit} at {property}.\n\n",
       "monthlyRent": "Monthly rent",
       "leaseTime": "Your stay",
       "daysLeft": "days left on your lease",
@@ -3024,12 +2742,6 @@
       "ended": "Your lease has ended",
       "viewLease": "Lease details",
       "contactManagement": "Chat with management",
-      "quick": {
-        "myLeases": "My leases",
-        "renewals": "Renewals",
-        "documents": "Documents",
-        "profile": "My profile"
-      },
       "history": "Lease history",
       "phase": {
         "current": "Current",
@@ -3038,7 +2750,22 @@
       },
       "noLease": "You don't have a lease yet",
       "noLeaseHint": "Once management sets up your lease, your room, payments and documents will show up here.",
-      "nextBill": "Next payment {amount}, due {date}."
+      "nextBill": "Next payment {amount}, due {date}.",
+      "state": {
+        "paid": "Paid",
+        "review": "In review",
+        "due": "Due now",
+        "upcoming": "{count, plural, one {Due tomorrow} other {Due in # days}}"
+      },
+      "rent": "Rent",
+      "lateFeeLabel": "Late fee",
+      "moveIn": "Move in",
+      "moveOut": "Move out",
+      "help": {
+        "title": "Need anything?",
+        "body": "Questions about your room, bills or repairs? Message management on WhatsApp."
+      },
+      "waProofNoDate": "Hello Cherry Sky Living, I'm {name}, tenant of room {unit} at {property}.\n\nI've paid {amount}. I'll send the transfer receipt right after this message.\n\nCould you please confirm it?"
     },
     "mobile": {
       "home": "Home",
@@ -3078,56 +2805,6 @@
       "reminderRejectedBody": "The manager asked for a new photo. Tap to see why."
     }
   },
-  "leads": {
-    "name": "Your name",
-    "namePlaceholder": "Full name",
-    "phone": "WhatsApp number",
-    "phonePlaceholder": "e.g. 0812 3456 7890",
-    "moreDetails": "Add a question or details (optional)",
-    "property": "Preferred residence",
-    "anyProperty": "Any residence",
-    "moveIn": "Preferred move-in date",
-    "moveInPlaceholder": "Pick a date",
-    "budget": "Monthly budget (Rp)",
-    "budgetPlaceholder": "e.g. 2000000",
-    "message": "Your question",
-    "messagePlaceholder": "e.g. Which rooms are free next month? Is parking available?",
-    "consent": "Sending opens WhatsApp with your message ready — nothing is sent until you press send there.",
-    "privacy": "Privacy policy",
-    "submit": {
-      "inquiry": "Send via WhatsApp",
-      "waitlist": "Join waitlist via WhatsApp"
-    },
-    "sending": "Sending…",
-    "errors": {
-      "name": "Please enter your name.",
-      "phone": "Enter a valid Indonesian mobile number (e.g. 0812…).",
-      "generic": "Something went wrong. You can still reach us on WhatsApp.",
-      "rateLimited": "Too many attempts. Please try again in a few minutes, or message us on WhatsApp."
-    },
-    "success": {
-      "title": "WhatsApp is open, {name}!",
-      "body": "Press send in WhatsApp and we'll reply during viewing hours ({hours}).",
-      "bodyWithTime": "Press send in WhatsApp and we'll reply within {time}.",
-      "openWhatsApp": "WhatsApp didn't open? Tap here",
-      "another": "Send another"
-    },
-    "waitlist": {
-      "title": "Join the waitlist",
-      "description": "Leave your number and we'll message you as soon as {room} opens up.",
-      "descriptionGeneric": "Leave your number and we'll message you as soon as a room opens up."
-    },
-    "inquiry": {
-      "title": "Ask us anything",
-      "description": "Leave your number and we'll get back to you on WhatsApp."
-    },
-    "orWhatsApp": "Prefer to chat right now?",
-    "perks": {
-      "free": "Free viewing",
-      "noCommitment": "No commitment",
-      "fastReply": "Personal reply on WhatsApp"
-    }
-  },
   "location": {
     "eyebrow": "Location",
     "titleLead": "Close to daily life,",
@@ -3137,43 +2814,6 @@
     "directions": "Get directions",
     "requestVisit": "Request a visit",
     "mapTitle": "Cherry Sky Living locations in Medan"
-  },
-  "explore": {
-    "eyebrow": "Explore more",
-    "facilities": {
-      "title": "Facilities",
-      "description": "What's included in your rent, and what isn't."
-    },
-    "location": {
-      "title": "Location",
-      "description": "Addresses, directions and the map."
-    },
-    "faq": {
-      "title": "FAQ",
-      "description": "Deposits, electricity, visits and more."
-    }
-  },
-  "pages": {
-    "residences": {
-      "title": "Residences",
-      "description": "Cherry Kost and Sky Kost in Medan: live availability, monthly prices and room types."
-    },
-    "facilities": {
-      "title": "Facilities",
-      "description": "Furnished rooms with Wi-Fi, AC, 24/7 security and parking. See exactly what your rent includes."
-    },
-    "location": {
-      "title": "Location",
-      "description": "Where Cherry Kost and Sky Kost are in Medan, with directions and viewing hours."
-    },
-    "faq": {
-      "title": "FAQ",
-      "description": "Answers about viewings, deposits, electricity, Wi-Fi and availability."
-    },
-    "howItWorks": {
-      "title": "How it works",
-      "description": "From first message to move-in: pick a room, book a viewing, agree the terms in writing, and move in ready."
-    }
   },
   "trust": {
     "owner": "Managed directly by the owner",
@@ -3189,190 +2829,624 @@
     ]
   },
   "detail": {
-    "overview": "Overview",
-    "rooms": "Rooms",
-    "facilities": "Facilities",
-    "location": "Location",
-    "rules": "House rules",
-    "share": "Share",
-    "linkCopied": "Link copied",
-    "mapTitle": "Map of {name}",
-    "directions": "Get directions",
-    "call": "Call",
-    "depositFor": "Refundable deposit: {amount}",
-    "replyHint": "We reply on WhatsApp during viewing hours ({hours}).",
-    "similarTitle": "Other rooms",
-    "similarAccent": "you may like.",
-    "priceBreakdown": "Price packages",
-    "perPeriod": "per {period}",
-    "bookingCardTitle": "Book a viewing",
-    "noCharge": "Free to ask. Nothing is charged until you agree the terms.",
-    "roomsOpenAt": "{available} of {total} rooms open",
-    "joinWaitlist": "Join the waitlist",
-    "backToResidence": "Back to {name}",
-    "photosCount": "{count} photos",
-    "sizeLabel": "Room size",
-    "capacityLabel": "Capacity",
-    "statusLabel": "Status",
-    "minStay": "Minimum stay",
-    "propertyLabel": "Residence",
-    "readMore": "Read more",
-    "readLess": "Show less"
+    "mapTitle": "Map of {name}"
   },
-  "legal": {
-    "onThisPage": "On this page",
-    "backToTop": "Back to top",
-    "questions": "Questions about this document?",
-    "questionsSub": "Message us and we'll explain anything that's unclear."
-  },
-  "landing": {
-    "meta": {
-      "title": "Boarding houses in Medan — Cherry Kost & Sky Kost | Cherry Sky Living",
-      "description": "Two well-kept boarding houses in Medan with move-in ready rooms, a lift, shared kitchen and laundry. Check today's availability and ask on WhatsApp.",
-      "keywords": "kost Medan, boarding house Medan, room for rent Medan, kost near campus Medan, Cherry Kost, Sky Kost"
+  "site": {
+    "skip": "Skip to content",
+    "nav": {
+      "main": "Main",
+      "residences": "Residences",
+      "living": "Living",
+      "about": "About",
+      "faq": "FAQ",
+      "contact": "Contact",
+      "call": "Call",
+      "enquire": "Enquire",
+      "enquireWhatsapp": "Enquire now",
+      "menu": "Open menu",
+      "closeMenu": "Close menu",
+      "login": "Resident login",
+      "home": "Home",
+      "gallery": "Gallery"
     },
-    "hero": {
-      "count": "{count, plural, =0 {No rooms open right now at {names}} one {# room available at {names}} other {# rooms available at {names}}}",
-      "whatsapp": "Ask on WhatsApp",
-      "explore": "Choose your home",
-      "statPrice": "Monthly rent from",
-      "statRooms": "Rooms available",
-      "statTypes": "Room types",
-      "statHours": "Viewing hours, {days}",
-      "scroll": "Scroll to explore",
-      "slide": "Show photo {n}: {title}",
-      "searchLabel": "Search rooms"
-    },
-    "search": {
-      "title": "Check room availability",
-      "property": "Property",
-      "all": "All",
-      "roomType": "Room type",
-      "any": "Any",
+    "enquiry": {
+      "title": "Plan your stay",
+      "subtitle": "Tell us a little, and we'll continue on WhatsApp.",
+      "close": "Close",
+      "name": "Your name",
+      "nameRequired": "Please add your name so we know who we're talking to.",
+      "residence": "Residence",
+      "notSure": "Not sure yet",
+      "room": "Room type",
       "moveIn": "Move-in month",
-      "duration": "Duration",
-      "months": "{count, plural, one {# month} other {# months}}",
-      "budget": "Budget / month",
-      "gender": "For",
-      "putra": "Men",
-      "putri": "Women",
-      "campur": "Mixed",
-      "submit": "Check availability",
-      "loading": "Loading rooms…",
-      "results": "{count, plural, =0 {No matching rooms yet} one {# room type available} other {# room types available}}",
-      "reset": "Clear filters",
-      "emptyTitle": "No matching rooms yet",
-      "emptyBody": "Leave your WhatsApp number and we'll message you as soon as a matching room opens.",
-      "waitlistPrefix": "Waitlist for:",
-      "waitlistCta": "Notify me when available",
-      "anyTime": "Any time"
-    },
-    "choose": {
-      "eyebrow": "Choose your home",
-      "titleLead": "Two houses,",
-      "titleAccent": "one standard.",
-      "photoAlt": "{name} exterior",
-      "gender": {
-        "putra": "Men only",
-        "putri": "Women only",
-        "campur": "Mixed"
+      "stay": "Length of stay",
+      "stayOption": {
+        "1": "1 month",
+        "3": "3 months",
+        "6": "6 months",
+        "12": "12 months+"
       },
-      "price": "Monthly rent",
-      "ask": "Ask us",
-      "available": "Available now",
-      "rooms": "{count, plural, =0 {Full} one {# room} other {# rooms}}",
-      "cta": "Step into {name}",
-      "aside": "Two buildings, one owner. Pick one to step inside and see its rooms."
+      "occupants": "Occupants",
+      "notes": "Anything else?",
+      "preview": "Your message",
+      "continue": "Send message",
+      "justHi": "Prefer to just say hi? Open WhatsApp",
+      "message": {
+        "greeting": "Hello Cherry Sky Living, I'm {name}.",
+        "greetingNoName": "Hello Cherry Sky Living.",
+        "interested": "I'm interested in {what}.",
+        "roomAt": "the {room} at {residence}",
+        "moveIn": "Move-in: {month}",
+        "stay": "Length of stay: {months, plural, =1 {1 month} =12 {12 months or more} other {# months}}",
+        "guests": "People staying: {count}",
+        "closing": "Could you let me know what's available and the next step?"
+      },
+      "pickMonth": "Choose a month",
+      "anyStay": "Any length"
     },
-    "journey": {
-      "label": "The walk into {name}",
-      "scroll": "Scroll to step inside",
-      "roomEyebrow": "Your room",
-      "perMonth": "/month",
-      "askRoom": "Ask about this room",
-      "allRooms": "All room types",
-      "skip": "Skip to the room list"
+    "floating": {
+      "label": "Enquire on WhatsApp",
+      "closeTip": "Close",
+      "tipTitle": "Questions about a room?",
+      "tipLine": "Chat with us directly on WhatsApp."
+    },
+    "footer": {
+      "line": "A home above the <em>ordinary.</em>",
+      "enquire": "Enquire on WhatsApp",
+      "residences": "Residences",
+      "explore": "Explore",
+      "contact": "Contact",
+      "hours": "{days}, {time}",
+      "follow": "Follow",
+      "privacy": "Privacy",
+      "terms": "Terms",
+      "designedIn": "Designed in {city}"
+    },
+    "lightbox": {
+      "title": "Photos",
+      "counter": "{n} / {total}",
+      "close": "Close photos",
+      "prev": "Previous photo",
+      "next": "Next photo",
+      "show": "Show photo {n}",
+      "open": "Open photo: {alt}",
+      "viewAll": "View all {count} photos"
+    },
+    "mobileBar": {
+      "from": "from",
+      "perMonth": "/ month",
+      "enquire": "Enquire now"
+    },
+    "picker": {
+      "prevYear": "Previous year",
+      "nextYear": "Next year",
+      "clear": "Clear month"
+    }
+  },
+  "homePage": {
+    "meta": {
+      "title": "Furnished Rooms for Rent in {city}, Monthly Kost | Cherry Sky Living",
+      "description": "Fully furnished private rooms for monthly rent in {city}, from {price}/month. Choose a room at {names}, see photos and prices, then ask us on WhatsApp.",
+      "descriptionNoPrice": "Fully furnished private rooms for monthly rent in {city}. Choose a room at {names}, see photos and prices, then ask us on WhatsApp."
+    },
+    "how": {
+      "eyebrow": "How it works",
+      "title": "Four steps to <em>home.</em>",
+      "steps": {
+        "1": {
+          "title": "Choose your residence",
+          "line": "Compare rooms and prices here, in your own time."
+        },
+        "2": {
+          "title": "Message us on WhatsApp",
+          "line": "Tell us your dates; we answer personally."
+        },
+        "3": {
+          "title": "Schedule a viewing",
+          "line": "See the room in person before you decide."
+        },
+        "4": {
+          "title": "Sign and move in",
+          "line": "We confirm everything with you, then hand over the keys."
+        }
+      },
+      "start": "Get started"
+    },
+    "ih": {
+      "hero": {
+        "title1": "Find your room",
+        "title2": "in {city}",
+        "line": "Fully furnished private rooms in {count, plural, =1 {one residence} other {# residences}} in {city}, chosen for calm, comfort and a fair price.",
+        "searchLabel": "Search rooms",
+        "residence": "Residence",
+        "room": "Room type",
+        "budget": "Monthly budget",
+        "any": "Any",
+        "upTo": "Up to {price}",
+        "search": "Search"
+      },
+      "offers": {
+        "title": "Rooms available now",
+        "line": "Every room type across our residences, open rooms first.",
+        "filtered": "{count, plural, =0 {No rooms match your search.} =1 {1 room matches your search.} other {# rooms match your search.}}",
+        "clear": "Show all",
+        "none": "Nothing matches yet. Try a higher budget or another residence.",
+        "prev": "Previous rooms",
+        "next": "Next rooms",
+        "more": "Show all residences",
+        "available": "Available",
+        "waitlist": "Waitlist",
+        "guests": "Up to {count}",
+        "bath": {
+          "private": "Private bath",
+          "shared": "Shared bath"
+        },
+        "photoAlt": "{room} at {name}",
+        "viewing": "Book a viewing",
+        "contact": "Contact",
+        "viewingMessage": "Hello Cherry Sky Living, I'd like to view the {room} at {name}.\n\nPreferred day and time: "
+      },
+      "format": {
+        "title": "Choose your residence",
+        "line": "Each residence has its own character. Pick one to see every room, or compare them side by side.",
+        "compare": "Compare both"
+      },
+      "pills": {
+        "title": "Every room type, one tap away",
+        "line": "Browse the room types across our residences and jump straight to the one that fits you.",
+        "count": "{count, plural, =1 {1 room} other {# rooms}}"
+      },
+      "why": {
+        "title": "Why residents choose us",
+        "line": "Furnished rooms, clear prices and a team that answers on WhatsApp. From the first viewing to move-in, everything is simple and personal.",
+        "rooms": "private rooms across our residences",
+        "residences": "residences, each managed directly by the owner",
+        "from": "monthly rent, starting from"
+      },
+      "places": {
+        "title": "Your place in {city}",
+        "line": "A home where comfort and calm come together, close to everything the city offers.",
+        "from": "Rooms from {price} / month",
+        "details": "See more details"
+      },
+      "steps": {
+        "title": "How to find your room",
+        "line": "No agents, no endless searching. Four simple steps, all on WhatsApp."
+      }
+    }
+  },
+  "residencePage": {
+    "meta": {
+      "title": "{name}, {city} | Furnished Rooms for Rent | Cherry Sky Living",
+      "description": "Furnished private rooms at {name}, {city}. See every room, price and photo, then ask us on WhatsApp."
+    },
+    "photoAlt": "{name}, photo {n}",
+    "facts": {
+      "rooms": "{count, plural, =1 {1 room} other {# rooms}}",
+      "sizes": "{range} m² rooms",
+      "transit": "{minutes} min to {place}"
+    },
+    "aboutTitle": "About the <em>residence</em>",
+    "readMore": "Read more",
+    "readLess": "Show less",
+    "card": {
+      "from": "from <strong>{price}</strong> / month",
+      "ask": "Ask us for prices",
+      "available": "{count, plural, =1 {1 room available} other {# rooms available}}",
+      "full": "Fully booked · waitlist open",
+      "check": "Check availability",
+      "reply": "We reply personally on WhatsApp during opening hours.",
+      "viewing": "Book a viewing",
+      "viewingMessage": "Hello Cherry Sky Living, I'd like to view the rooms at {name}.\n\nPreferred day and time: "
     },
     "rooms": {
-      "titleLead": "Pick your",
-      "titleAccent": "room type.",
-      "left": "{count, plural, one {# room left} other {# rooms left}}",
-      "soon": "Available soon",
-      "full": "Full",
-      "none": "The room list is being updated. Ask us on WhatsApp for the latest availability.",
-      "openGallery": "View photos of {name}",
-      "photoAlt": "{room} room at {name}",
-      "perMonth": "/month",
-      "ask": "Ask for price",
-      "gender": {
-        "putra": "Men only",
-        "putri": "Women only",
-        "campur": "Mixed"
+      "eyebrow": "Accommodation",
+      "title": "Choose your <em>room.</em>",
+      "filter": "Filter rooms",
+      "chip": {
+        "all": "All",
+        "private": "Private bathroom",
+        "now": "Available now"
       },
-      "whatsapp": "WhatsApp",
-      "survey": "Viewing",
-      "waitlist": "Notify me",
-      "galleryAlt": "Photo {n} of the {room} room",
-      "fullDetail": "See full details",
-      "aside": "Prices and availability come straight from our system — what you see is what is actually open."
+      "none": "No rooms match this filter.",
+      "view": "View {room}",
+      "viewShort": "View room",
+      "photoAlt": "{room} at {name}",
+      "available": "Available",
+      "waitlist": "Waitlist",
+      "occupants": "Up to {count, plural, =1 {1 guest} other {# guests}}",
+      "from": "from <strong>{price}</strong> / month",
+      "ask": "Contact",
+      "askMessage": "Hello Cherry Sky Living, I'm interested in the {room} at {name}.\n\nIs one available, and when is the earliest I could move in?",
+      "bed": {
+        "single": "Single bed",
+        "double": "Double bed",
+        "queen": "Queen bed",
+        "king": "King bed"
+      },
+      "bath": {
+        "private": "Private bathroom",
+        "shared": "Shared bathroom"
+      }
     },
-    "facilities": {
-      "titleLead": "Facilities",
-      "titleAccent": "you'll use every day.",
-      "aside": "All inside the building, so you never have to go out for the basics."
-    },
-    "closing": {
-      "eyebrow": "Good night from {name}",
-      "titleLead": "One sky,",
-      "titleAccent": "two ways home.",
-      "other": "See {name} too",
-      "continue": "Location & comparison"
+    "amenities": {
+      "eyebrow": "Amenities",
+      "title": "In the <em>residence.</em>",
+      "all": "Show all {count} amenities",
+      "less": "Show fewer"
     },
     "location": {
       "eyebrow": "Location",
-      "titleLead": "Close to daily life,",
-      "titleAccent": "easy to reach.",
-      "openMaps": "Open in Google Maps"
+      "title": "The <em>neighbourhood.</em>",
+      "maps": "Open in Google Maps",
+      "walk": "{minutes} min walk",
+      "drive": "{minutes} min drive",
+      "group": {
+        "transit": "Transit",
+        "offices": "Offices",
+        "daily": "Daily needs",
+        "dining": "Dining & leisure"
+      }
+    },
+    "terms": {
+      "eyebrow": "Good to know",
+      "title": "House rules & <em>terms.</em>",
+      "stayTitle": "Minimum stay",
+      "minStay": {
+        "week": "Stays from one week; monthly rent runs on calendar months.",
+        "month": "Stays from one month; rent runs on calendar months."
+      },
+      "payTitle": "Deposit & payment",
+      "deposit": "Refundable deposit: {amount}",
+      "depositAsk": "Ask us about the deposit",
+      "due": "Rent is due on day {day} of each month",
+      "lateFee": "Late payment: {amount} per day",
+      "rulesTitle": "House rules",
+      "pets": "Pets are allowed",
+      "noPets": "No pets",
+      "rulesAsk": "Ask us about the house rules",
+      "faq": "Full FAQ & house rules"
+    },
+    "other": {
+      "eyebrow": "Also at Cherry Sky",
+      "from": "from {price} / month",
+      "view": "View residence"
+    },
+    "cta": {
+      "title": "See it for <em>yourself.</em>",
+      "viewing": "Book a viewing",
+      "question": "Ask a question",
+      "questionMessage": "Hello Cherry Sky Living, I have a question about {name}:\n\n"
+    }
+  },
+  "roomPage": {
+    "meta": {
+      "title": "{room} at {name} | Furnished Room | Cherry Sky Living",
+      "titleSize": "{room} at {name} | {size} m² Furnished Room | Cherry Sky Living",
+      "description": "The {room} at {name}, {city}: photos, size, price and availability. Reserve or book a viewing on WhatsApp."
+    },
+    "photoAlt": "{room} at {name}, photo {n}",
+    "bed": {
+      "single": "Single bed",
+      "double": "Double bed",
+      "queen": "Queen bed",
+      "king": "King bed"
+    },
+    "bath": {
+      "private": "Private bathroom",
+      "shared": "Shared bathroom"
+    },
+    "occupants": "Up to {count, plural, =1 {1 guest} other {# guests}}",
+    "descTitle": "The <em>room</em>",
+    "inTitle": "In the <em>room</em>",
+    "priceTitle": "Pricing & <em>terms</em>",
+    "table": {
+      "stay": "Stay",
+      "monthly": "Monthly rate",
+      "deposit": "Deposit"
+    },
+    "stayLong": {
+      "1": "1 month",
+      "3": "3 months",
+      "6": "6 months",
+      "12": "12 months+"
+    },
+    "note": {
+      "week": "Stays from one week; rent runs on calendar months.",
+      "month": "Stays from one month; rent runs on calendar months.",
+      "due": "Rent is due on day {day} of each month."
+    },
+    "card": {
+      "price": "<strong>{price}</strong> / month",
+      "ask": "Ask us for the price",
+      "stayShort": {
+        "1": "1 mo",
+        "3": "3 mo",
+        "6": "6 mo",
+        "12": "12 mo+"
+      },
+      "availableNow": "Available now",
+      "fullNow": "Fully booked · join the waitlist",
+      "reserve": "Reserve now",
+      "waitlist": "Join waitlist",
+      "viewing": "Schedule a viewing",
+      "flexible": "a date to be agreed",
+      "reserveMessage": "Hello Cherry Sky Living, I'd like to rent the {room} at {name}.\n\nMove-in: {month}\nLength of stay: {months, plural, =1 {1 month} =12 {12 months or more} other {# months}}\n\nIs it available for these dates?",
+      "waitlistMessage": "Hello Cherry Sky Living, the {room} at {name} is full at the moment. Please let me know when one becomes available.\n\nPlanned move-in: ",
+      "viewingMessage": "Hello Cherry Sky Living, I'd like to view the {room} at {name}.\n\nPreferred day and time: ",
+      "smallPrint": "No payment online. Our team confirms everything with you on WhatsApp."
+    },
+    "other": {
+      "eyebrow": "More rooms",
+      "title": "Other rooms at <em>{name}</em>",
+      "from": "from {price} / month"
+    },
+    "cta": {
+      "title": "Not quite <em>right?</em>",
+      "back": "All rooms"
+    }
+  },
+  "residencesPage": {
+    "meta": {
+      "title": "Our Residences | Cherry Sky Living {city}",
+      "description": "Compare our residences in {city}: area, rooms, prices and what's included, side by side."
+    },
+    "eyebrow": "Our residences",
+    "title": "{count, plural, =1 {One residence,} =2 {Two residences,} other {# residences,}} <em>one</em> standard of living.",
+    "featuresLabel": "Residences",
+    "photoAlt": "{name}, photo {n}",
+    "showPhoto": "Show photo {n}",
+    "feature": {
+      "from": "from {price} / mo",
+      "available": "{count, plural, =1 {1 room available} other {# rooms available}}",
+      "full": "Fully booked",
+      "explore": "View residence",
+      "ask": "Ask a question",
+      "askMessage": "Hello Cherry Sky Living, I'm interested in {name}.\n\nWhich rooms are available, and what are the prices?"
     },
     "compare": {
-      "eyebrow": "Compare",
-      "titleLead": "Cherry or Sky?",
-      "titleAccent": "See the difference.",
-      "price": "Monthly rent",
+      "eyebrow": "Side by side",
+      "title": "Compare at a <em>glance.</em>",
+      "toggle": "Choose a residence",
+      "feature": "Feature",
+      "yes": "Yes",
+      "no": "No",
+      "area": "Area",
       "roomTypes": "Room types",
-      "available": "Available now",
-      "deposit": "Deposit",
-      "askUs": "Ask us",
-      "facilities": "Facilities",
-      "gender": "For",
-      "rules": "House rules",
-      "nearby": "Nearby",
-      "aside": "Not sure yet? Compare the two side by side."
+      "priceFrom": "Price from",
+      "perMonth": "{price} / month",
+      "sizes": "Room sizes",
+      "bathroom": "Private bathroom",
+      "bathSome": "Some rooms",
+      "bathPrivate": "Every room",
+      "bathShared": "Shared",
+      "kitchen": "Kitchen access",
+      "parking": "Parking",
+      "parkingOption": {
+        "car": "Car",
+        "motorbike": "Motorbike",
+        "both": "Car & motorbike",
+        "none": "None"
+      },
+      "housekeeping": "Housekeeping",
+      "pets": "Pets",
+      "transit": "Nearest transit",
+      "walk": "{minutes} min walk",
+      "drive": "{minutes} min drive",
+      "minStay": "Minimum stay",
+      "min": {
+        "week": "1 week",
+        "month": "1 month"
+      },
+      "unsure": "Still unsure? We'll recommend the best fit.",
+      "help": "Help me choose",
+      "unsureMessage": "Hello Cherry Sky Living, I'm deciding between {a} and {b}. Could you help me choose?\n\nWhat matters most to me: "
     },
-    "testimonials": {
-      "eyebrow": "From residents",
-      "titleLead": "They already",
-      "titleAccent": "feel at home.",
-      "google": "{rating} on Google ({count} reviews)"
+    "persona": {
+      "eyebrow": "Which is right for you",
+      "title": "Made for the way you <em>live.</em>",
+      "choose": "Choose {name} if you value…"
     },
-    "final": {
-      "eyebrow": "Ready to see a room?",
-      "titleLead": "Ask first,",
-      "titleAccent": "visit, then decide.",
-      "body": "Viewings {days}, {time}. Pick a time and we'll meet you there.",
-      "whatsapp": "Chat on WhatsApp",
-      "survey": "Book a viewing"
+    "map": {
+      "eyebrow": "Location",
+      "title": "Find us in the <em>city.</em>",
+      "directions": "Get directions"
     },
-    "sticky": {
-      "check": "Check availability"
-    },
-    "dock": {
-      "label": "Page navigation",
-      "choose": "Choose",
-      "rooms": "Rooms",
-      "facilities": "Facilities",
-      "location": "Location",
-      "faq": "FAQ"
+    "cta": {
+      "eyebrow": "Your next chapter",
+      "title": "Find your room at <em>Cherry Sky.</em>",
+      "button": "Enquire now"
     }
+  },
+  "livingPage": {
+    "meta": {
+      "title": "Living at Cherry Sky | Cherry Sky Living",
+      "description": "The spaces, amenities and everyday comfort shared across our residences."
+    },
+    "hero": {
+      "eyebrow": "The Cherry Sky experience",
+      "title": "Hotel comfort. <em>Home</em> at heart."
+    },
+    "philosophy": {
+      "label": "Our philosophy",
+      "text": "We take care of the details so your days feel lighter."
+    },
+    "spaces": {
+      "eyebrow": "Shared spaces",
+      "title": "Room to <em>breathe.</em>",
+      "alt": "{name}, photo {n}"
+    },
+    "matrix": {
+      "eyebrow": "Amenities",
+      "title": "Everything, <em>side by side.</em>",
+      "toggle": "Choose a residence",
+      "amenity": "Amenity",
+      "yes": "Available",
+      "no": "Not available"
+    },
+    "who": {
+      "eyebrow": "Who lives here",
+      "title": "Our <em>residents.</em>"
+    },
+    "cta": {
+      "eyebrow": "Your next chapter",
+      "title": "Ready to live the <em>Cherry Sky</em> way?",
+      "button": "Enquire now",
+      "message": "Hello Cherry Sky Living, I'd like to live at Cherry Sky.\n\nWhich rooms are available right now?"
+    }
+  },
+  "galleryPage": {
+    "meta": {
+      "title": "Gallery | Cherry Sky Living",
+      "description": "Every photo of our residences and rooms, in one place."
+    },
+    "eyebrow": "Gallery",
+    "title": "A closer <em>look.</em>",
+    "residence": "Residence",
+    "space": "Space",
+    "all": "All",
+    "grid": "Photos",
+    "spaces": {
+      "all": "All",
+      "rooms": "Rooms",
+      "building": "The building"
+    },
+    "altBuilding": "{name}, photo {n}",
+    "altRoom": "{room} at {name}, photo {n}",
+    "empty": "No photos here yet.",
+    "more": "Load more ({count})",
+    "viewRoom": "View this room",
+    "ask": "Ask about this",
+    "askMessage": "Hello Cherry Sky Living, I saw the photo of the {what} at {name} on your website.\n\nCould you tell me more about it?",
+    "cta": {
+      "eyebrow": "Book a viewing",
+      "title": "Seen enough to fall in <em>love?</em>",
+      "button": "Book a viewing"
+    }
+  },
+  "aboutPage": {
+    "meta": {
+      "title": "Our Story | Cherry Sky Living",
+      "description": "Who runs Cherry Sky, why it exists, and the standard you can expect."
+    },
+    "hero": {
+      "eyebrow": "Our story",
+      "title": "Where the city <em>softens.</em>"
+    },
+    "origin": {
+      "title": "Why we started <em>Cherry Sky</em>",
+      "photoAlt": "One of our residences"
+    },
+    "name": {
+      "label": "The name",
+      "quote": "Cherry Sky is that moment at dusk when the day lets go. We wanted a home that feels like that."
+    },
+    "values": {
+      "title": "Our <em>promise.</em>"
+    },
+    "numbers": {
+      "residences": "{count, plural, =1 {residence} other {residences}}",
+      "rooms": "{count, plural, =1 {private room} other {private rooms}}"
+    },
+    "cta": {
+      "eyebrow": "Visit us",
+      "title": "Come and <em>meet us.</em>",
+      "button": "Book a viewing"
+    }
+  },
+  "faqPage": {
+    "meta": {
+      "title": "FAQ & House Rules | Cherry Sky Living",
+      "description": "Answers about viewings, deposits, electricity, Wi-Fi, parking and house rules."
+    },
+    "eyebrow": "Good to know",
+    "title": "Questions, <em>answered.</em>",
+    "search": "Search questions…",
+    "categories": "Question categories",
+    "cat": {
+      "booking": "Booking & viewing",
+      "pricing": "Pricing & payment",
+      "living": "Living & services",
+      "rules": "House rules",
+      "moving": "Moving in & out"
+    },
+    "noResults": "No results. Ask us on WhatsApp instead.",
+    "askWhatsApp": "Ask us",
+    "askMessage": "Hello Cherry Sky Living, I have a question about: {q}\n\n",
+    "stillUnsure": "Still unsure? Ask us",
+    "rules": {
+      "eyebrow": "House rules",
+      "title": "Living <em>together.</em>",
+      "pets": "Pets are allowed",
+      "noPets": "No pets"
+    },
+    "still": {
+      "title": "Didn't find your <em>answer?</em>",
+      "message": "Hello Cherry Sky Living, I have a question that isn't in your FAQ:\n\n"
+    },
+    "hours": "We're on WhatsApp {days}, {time}."
+  },
+  "contactPage": {
+    "meta": {
+      "title": "Contact | Cherry Sky Living",
+      "description": "Message us on WhatsApp, see our hours, and plan a visit to either residence."
+    },
+    "hero": {
+      "title": "Let's find your <em>room.</em>",
+      "line": "Message us on WhatsApp and we'll reply personally."
+    },
+    "form": {
+      "title": "Plan your stay",
+      "subtitle": "Tell us a little, and we'll continue on WhatsApp."
+    },
+    "quick": {
+      "label": "Or just ask",
+      "availability": "Check availability",
+      "viewing": "Book a viewing",
+      "pricing": "Ask about pricing",
+      "availabilityMessage": "Hello Cherry Sky Living, I'm looking for a room.\n\nWhich rooms are available right now, and what are the prices?",
+      "viewingMessage": "Hello Cherry Sky Living, I'd like to view a room.\n\nWhich residences can I visit, and when are you available?",
+      "pricingMessage": "Hello Cherry Sky Living, could you send me the room prices for each residence?"
+    },
+    "hiMessage": "Hello Cherry Sky Living, ",
+    "copied": "Number copied",
+    "copyFailed": "Couldn't copy, please select the number instead",
+    "details": {
+      "title": "Contact details",
+      "tap": "Tap to chat",
+      "copy": "Copy number",
+      "call": "Call",
+      "qr": "QR code that opens our WhatsApp chat",
+      "scan": "Scan to chat on your phone",
+      "hours": "Hours",
+      "byAppointment": "Viewings by appointment"
+    },
+    "visit": {
+      "eyebrow": "Visit us",
+      "title": "Come and <em>see.</em>",
+      "walk": "{minutes} min walk",
+      "drive": "{minutes} min drive",
+      "parking": {
+        "car": "Car parking",
+        "motorbike": "Motorbike parking",
+        "both": "Car & motorbike parking",
+        "none": "No parking on site"
+      },
+      "directions": "Get directions",
+      "viewing": "Book a viewing",
+      "viewingMessage": "Hello Cherry Sky Living, I'd like to view the rooms at {name}.\n\nPreferred day and time: "
+    }
+  },
+  "legalPage": {
+    "home": "Home",
+    "contents": "Contents"
+  },
+  "notFoundPage": {
+    "title": "This room doesn't <em>exist</em>, yet.",
+    "line": "Let's get you back somewhere comfortable.",
+    "home": "Back to home",
+    "residences": "Explore residences",
+    "whatsapp": "Or ask us on WhatsApp",
+    "message": "Hello Cherry Sky Living, I couldn't find the page {path} on your website.\n\nWhat I was looking for: "
   }
 }

@@ -10,7 +10,7 @@ type ToastOptions = {
 function show(variant: ToastVariant, message: string, options?: ToastOptions) {
   const payload = {
     description: options?.description,
-    // Errors stay longer so they can be read (matches the CSS countdown).
+    // Errors stay longer so they can be read.
     duration: options?.duration ?? (variant === "error" ? 6000 : 4000),
   };
 

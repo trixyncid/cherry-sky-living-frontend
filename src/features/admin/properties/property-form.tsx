@@ -3,9 +3,11 @@
 import { useQueryClient } from "@tanstack/react-query";
 import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
+import { Icon } from "@/components/shared/Icon";
 import {
   AdminCurrencyInput,
   AdminField,
+  AdminSelect,
   adminInputClassName,
 } from "@/features/admin/components/admin-field";
 import {
@@ -15,6 +17,11 @@ import {
   AdminFormSection,
 } from "@/features/admin/components/admin-form-layout";
 import { AdminImageGallery } from "@/features/admin/components/admin-image-gallery";
+import {
+  BilingualList,
+  cleanList,
+  NearbyList,
+} from "@/features/admin/components/bilingual-list";
 import { PropertyPreview } from "@/features/admin/components/form-previews";
 import { adminPageIcons } from "@/features/admin/constants/nav-items";
 import {
@@ -38,6 +45,12 @@ import {
   uploadPropertyImage,
 } from "@/lib/api/admin/attachments";
 import { adminKeys } from "@/lib/query/keys";
+import type {
+  LocalizedText,
+  NearbyPlace,
+  ParkingOption,
+  PropertyGender,
+} from "@/lib/types/admin";
 import { cn } from "@/lib/utils";
 
 const BASE = "/admin/properties";
@@ -51,7 +64,27 @@ type FormState = {
   renewalConfirmDaysBeforeEnd: string;
   /** Optional; blank = not shown on the website. */
   depositAmount: string;
+  taglineId: string;
+  taglineEn: string;
+  gender: PropertyGender | "";
+  mapsUrl: string;
+  facilities: LocalizedText[];
+  rules: LocalizedText[];
+  descriptionId: string;
+  descriptionEn: string;
+  nearby: NearbyPlace[];
+  goodFor: LocalizedText[];
+  parking: ParkingOption | "";
+  kitchen: YesNo;
+  petsAllowed: YesNo;
+  housekeepingId: string;
+  housekeepingEn: string;
 };
+
+type YesNo = "" | "yes" | "no";
+const toYesNo = (v: boolean | null | undefined): YesNo =>
+  v == null ? "" : v ? "yes" : "no";
+const fromYesNo = (v: YesNo) => (v === "" ? null : v === "yes");
 
 const emptyForm: FormState = {
   name: "",
@@ -62,7 +95,82 @@ const emptyForm: FormState = {
   lateFeePerDay: "",
   renewalConfirmDaysBeforeEnd: "",
   depositAmount: "",
+  taglineId: "",
+  taglineEn: "",
+  gender: "",
+  mapsUrl: "",
+  facilities: [],
+  rules: [],
+  descriptionId: "",
+  descriptionEn: "",
+  nearby: [],
+  goodFor: [],
+  parking: "",
+  kitchen: "",
+  petsAllowed: "",
+  housekeepingId: "",
+  housekeepingEn: "",
 };
+
+/** Saved website fields, in form shape, for the dirty check. */
+function websiteOf(p: {
+  taglineId?: string | null;
+  taglineEn?: string | null;
+  gender?: PropertyGender | "" | null;
+  mapsUrl?: string | null;
+  facilities?: LocalizedText[];
+  rules?: LocalizedText[];
+  descriptionId?: string | null;
+  descriptionEn?: string | null;
+  nearby?: NearbyPlace[];
+  goodFor?: LocalizedText[];
+  parking?: ParkingOption | "" | null;
+  kitchen?: boolean | YesNo | null;
+  petsAllowed?: boolean | YesNo | null;
+  housekeepingId?: string | null;
+  housekeepingEn?: string | null;
+}) {
+  const yn = (v: boolean | YesNo | null | undefined): YesNo =>
+    typeof v === "string" ? v : toYesNo(v);
+  return {
+    taglineId: p.taglineId ?? "",
+    taglineEn: p.taglineEn ?? "",
+    gender: (p.gender ?? "") as PropertyGender | "",
+    mapsUrl: p.mapsUrl ?? "",
+    facilities: p.facilities ?? [],
+    rules: p.rules ?? [],
+    descriptionId: p.descriptionId ?? "",
+    descriptionEn: p.descriptionEn ?? "",
+    nearby: p.nearby ?? [],
+    goodFor: p.goodFor ?? [],
+    parking: (p.parking ?? "") as ParkingOption | "",
+    kitchen: yn(p.kitchen),
+    petsAllowed: yn(p.petsAllowed),
+    housekeepingId: p.housekeepingId ?? "",
+    housekeepingEn: p.housekeepingEn ?? "",
+  };
+}
+
+const cleanNearby = (items: NearbyPlace[]) =>
+  items
+    .map((i) => ({ ...i, id: i.id.trim(), en: i.en.trim() }))
+    .filter((i) => i.id || i.en);
+
+const websiteKey = (f: ReturnType<typeof websiteOf>) =>
+  JSON.stringify({
+    ...f,
+    taglineId: f.taglineId.trim(),
+    taglineEn: f.taglineEn.trim(),
+    mapsUrl: f.mapsUrl.trim(),
+    facilities: cleanList(f.facilities),
+    rules: cleanList(f.rules),
+    descriptionId: f.descriptionId.trim(),
+    descriptionEn: f.descriptionEn.trim(),
+    nearby: cleanNearby(f.nearby),
+    goodFor: cleanList(f.goodFor),
+    housekeepingId: f.housekeepingId.trim(),
+    housekeepingEn: f.housekeepingEn.trim(),
+  });
 
 /** Blank deposit = not set (null), not Rp 0. */
 function depositFromInput(value: string): number | null {
@@ -121,6 +229,7 @@ export function PropertyForm({ id }: { id?: string }) {
           property.depositAmount != null
             ? formatIdrInput(property.depositAmount)
             : "",
+        ...websiteOf(property),
       });
     }
   }, [property]);
@@ -134,7 +243,8 @@ export function PropertyForm({ id }: { id?: string }) {
     parseIdrInput(form.lateFeePerDay) !== (property.lateFeePerDay ?? 100000) ||
     form.renewalConfirmDaysBeforeEnd !==
       String(property.renewalConfirmDaysBeforeEnd ?? 5) ||
-    depositFromInput(form.depositAmount) !== (property.depositAmount ?? null);
+    depositFromInput(form.depositAmount) !== (property.depositAmount ?? null) ||
+    websiteKey(websiteOf(form)) !== websiteKey(websiteOf(property));
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -158,6 +268,21 @@ export function PropertyForm({ id }: { id?: string }) {
       lateFeePerDay: parseIdrInput(form.lateFeePerDay),
       renewalConfirmDaysBeforeEnd: Number(form.renewalConfirmDaysBeforeEnd),
       depositAmount: depositFromInput(form.depositAmount),
+      taglineId: form.taglineId.trim() || null,
+      taglineEn: form.taglineEn.trim() || null,
+      gender: form.gender || null,
+      mapsUrl: form.mapsUrl.trim() || null,
+      facilities: cleanList(form.facilities),
+      rules: cleanList(form.rules),
+      descriptionId: form.descriptionId.trim() || null,
+      descriptionEn: form.descriptionEn.trim() || null,
+      nearby: cleanNearby(form.nearby),
+      goodFor: cleanList(form.goodFor),
+      parking: form.parking || null,
+      kitchen: fromYesNo(form.kitchen),
+      petsAllowed: fromYesNo(form.petsAllowed),
+      housekeepingId: form.housekeepingId.trim() || null,
+      housekeepingEn: form.housekeepingEn.trim() || null,
     });
 
     if (!parsed.success) {
@@ -364,6 +489,237 @@ export function PropertyForm({ id }: { id?: string }) {
             </div>
           </AdminFormSection>
 
+          <AdminFormSection
+            icon="language"
+            title={tp("websiteTitle")}
+            hint={tp("websiteHint")}
+          >
+            <div className="grid gap-4 sm:grid-cols-2">
+              <AdminField label={tp("taglineId")} htmlFor="prop-tagline-id">
+                <input
+                  id="prop-tagline-id"
+                  maxLength={200}
+                  placeholder={tp("taglineIdPlaceholder")}
+                  className={adminInputClassName}
+                  value={form.taglineId}
+                  onChange={(e) =>
+                    setForm((f) => ({ ...f, taglineId: e.target.value }))
+                  }
+                />
+              </AdminField>
+              <AdminField label={tp("taglineEn")} htmlFor="prop-tagline-en">
+                <input
+                  id="prop-tagline-en"
+                  maxLength={200}
+                  placeholder={tp("taglineEnPlaceholder")}
+                  className={adminInputClassName}
+                  value={form.taglineEn}
+                  onChange={(e) =>
+                    setForm((f) => ({ ...f, taglineEn: e.target.value }))
+                  }
+                />
+              </AdminField>
+              <AdminField label={tp("gender")} htmlFor="prop-gender">
+                <AdminSelect
+                  id="prop-gender"
+                  value={form.gender}
+                  onChange={(e) =>
+                    setForm((f) => ({
+                      ...f,
+                      gender: e.target.value as FormState["gender"],
+                    }))
+                  }
+                >
+                  <option value="">{tp("genderNone")}</option>
+                  <option value="putra">{tp("genderPutra")}</option>
+                  <option value="putri">{tp("genderPutri")}</option>
+                  <option value="campur">{tp("genderCampur")}</option>
+                </AdminSelect>
+              </AdminField>
+              <AdminField label={tp("mapsUrl")} htmlFor="prop-maps">
+                <input
+                  id="prop-maps"
+                  type="url"
+                  inputMode="url"
+                  maxLength={500}
+                  placeholder="https://maps.app.goo.gl/…"
+                  className={adminInputClassName}
+                  value={form.mapsUrl}
+                  onChange={(e) =>
+                    setForm((f) => ({ ...f, mapsUrl: e.target.value }))
+                  }
+                />
+                <p className="mt-1 text-xs text-fg-muted">
+                  {tp("mapsUrlHint")}
+                </p>
+              </AdminField>
+              <AdminField
+                label={tp("facilities")}
+                htmlFor="prop-facilities"
+                className="sm:col-span-2"
+              >
+                <BilingualList
+                  id="prop-facilities"
+                  items={form.facilities}
+                  onChange={(facilities) =>
+                    setForm((f) => ({ ...f, facilities }))
+                  }
+                  placeholderId={tp("facilityIdPlaceholder")}
+                  placeholderEn={tp("facilityEnPlaceholder")}
+                  addLabel={tp("addFacility")}
+                  removeLabel={tp("removeRow")}
+                />
+              </AdminField>
+              <AdminField
+                label={tp("rules")}
+                htmlFor="prop-rules"
+                className="sm:col-span-2"
+              >
+                <BilingualList
+                  id="prop-rules"
+                  items={form.rules}
+                  onChange={(rules) => setForm((f) => ({ ...f, rules }))}
+                  placeholderId={tp("ruleIdPlaceholder")}
+                  placeholderEn={tp("ruleEnPlaceholder")}
+                  addLabel={tp("addRule")}
+                  removeLabel={tp("removeRow")}
+                />
+              </AdminField>
+            </div>
+          </AdminFormSection>
+
+          <AdminFormSection
+            icon="apartment"
+            title={tp("detailsTitle")}
+            hint={tp("detailsHint")}
+          >
+            <div className="grid gap-4 sm:grid-cols-2">
+              <AdminField label={tp("descriptionId")} htmlFor="prop-desc-id">
+                <textarea
+                  id="prop-desc-id"
+                  rows={4}
+                  maxLength={2000}
+                  className={adminInputClassName}
+                  value={form.descriptionId}
+                  onChange={(e) =>
+                    setForm((f) => ({ ...f, descriptionId: e.target.value }))
+                  }
+                />
+              </AdminField>
+              <AdminField label={tp("descriptionEn")} htmlFor="prop-desc-en">
+                <textarea
+                  id="prop-desc-en"
+                  rows={4}
+                  maxLength={2000}
+                  className={adminInputClassName}
+                  value={form.descriptionEn}
+                  onChange={(e) =>
+                    setForm((f) => ({ ...f, descriptionEn: e.target.value }))
+                  }
+                />
+              </AdminField>
+              <AdminField label={tp("parking")} htmlFor="prop-parking">
+                <AdminSelect
+                  id="prop-parking"
+                  value={form.parking}
+                  onChange={(e) =>
+                    setForm((f) => ({
+                      ...f,
+                      parking: e.target.value as FormState["parking"],
+                    }))
+                  }
+                >
+                  <option value="">{tp("notShown")}</option>
+                  {(["car", "motorbike", "both", "none"] as const).map((o) => (
+                    <option key={o} value={o}>
+                      {tp(`parkingOption.${o}`)}
+                    </option>
+                  ))}
+                </AdminSelect>
+              </AdminField>
+              {(["kitchen", "petsAllowed"] as const).map((key) => (
+                <AdminField key={key} label={tp(key)} htmlFor={`prop-${key}`}>
+                  <AdminSelect
+                    id={`prop-${key}`}
+                    value={form[key]}
+                    onChange={(e) =>
+                      setForm((f) => ({ ...f, [key]: e.target.value as YesNo }))
+                    }
+                  >
+                    <option value="">{tp("notShown")}</option>
+                    <option value="yes">{tp("yes")}</option>
+                    <option value="no">{tp("no")}</option>
+                  </AdminSelect>
+                </AdminField>
+              ))}
+              <AdminField label={tp("housekeepingId")} htmlFor="prop-hk-id">
+                <input
+                  id="prop-hk-id"
+                  maxLength={200}
+                  placeholder={tp("housekeepingIdPlaceholder")}
+                  className={adminInputClassName}
+                  value={form.housekeepingId}
+                  onChange={(e) =>
+                    setForm((f) => ({ ...f, housekeepingId: e.target.value }))
+                  }
+                />
+              </AdminField>
+              <AdminField label={tp("housekeepingEn")} htmlFor="prop-hk-en">
+                <input
+                  id="prop-hk-en"
+                  maxLength={200}
+                  placeholder={tp("housekeepingEnPlaceholder")}
+                  className={adminInputClassName}
+                  value={form.housekeepingEn}
+                  onChange={(e) =>
+                    setForm((f) => ({ ...f, housekeepingEn: e.target.value }))
+                  }
+                />
+              </AdminField>
+              <AdminField
+                label={tp("goodFor")}
+                htmlFor="prop-goodfor"
+                className="sm:col-span-2"
+              >
+                <BilingualList
+                  id="prop-goodfor"
+                  items={form.goodFor}
+                  onChange={(goodFor) => setForm((f) => ({ ...f, goodFor }))}
+                  placeholderId={tp("goodForIdPlaceholder")}
+                  placeholderEn={tp("goodForEnPlaceholder")}
+                  addLabel={tp("addGoodFor")}
+                  removeLabel={tp("removeRow")}
+                />
+              </AdminField>
+              <AdminField
+                label={tp("nearby")}
+                htmlFor="prop-nearby"
+                className="sm:col-span-2"
+              >
+                <NearbyList
+                  id="prop-nearby"
+                  items={form.nearby}
+                  onChange={(nearby) => setForm((f) => ({ ...f, nearby }))}
+                  labels={{
+                    nameId: tp("nearbyNameId"),
+                    nameEn: tp("nearbyNameEn"),
+                    minutes: tp("nearbyMinutes"),
+                    walk: tp("walk"),
+                    drive: tp("drive"),
+                    groups: {
+                      transit: tp("nearbyGroup.transit"),
+                      offices: tp("nearbyGroup.offices"),
+                      daily: tp("nearbyGroup.daily"),
+                      dining: tp("nearbyGroup.dining"),
+                    },
+                    add: tp("addNearby"),
+                    remove: tp("removeRow"),
+                  }}
+                />
+              </AdminField>
+            </div>
+          </AdminFormSection>
+
           <AdminFormActions
             cancelHref={BASE}
             cancelLabel={t("cancel")}
@@ -375,9 +731,7 @@ export function PropertyForm({ id }: { id?: string }) {
           />
         </form>
 
-        <aside
-          className={cn("space-y-4 lg:sticky lg:top-4", "max-lg:order-first")}
-        >
+        <aside className="space-y-4 lg:sticky lg:top-4">
           <PropertyPreview
             name={form.name}
             city={form.city}

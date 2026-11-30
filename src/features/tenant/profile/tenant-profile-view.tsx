@@ -2,6 +2,7 @@
 
 import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
+import { buttonClass } from "@/components/ds/Button";
 import { Icon } from "@/components/shared/Icon";
 import { PhoneNumbersField } from "@/components/shared/phone-numbers-field";
 import { ProfileAvatarPlaceholder } from "@/components/shared/profile-avatar-placeholder";
@@ -191,7 +192,7 @@ export function TenantProfileView() {
                 label={profile.name}
               />
               <div>
-                <span className="inline-flex rounded-full bg-brand-soft/80 px-2.5 py-1 text-xs font-semibold text-brand ring-1 ring-white/60 backdrop-blur-sm">
+                <span className="inline-flex rounded-full bg-ih-gray px-3 py-1 font-ih-sans text-[13px] font-medium text-ds-ink">
                   {th("roleTenant")}
                 </span>
                 <p className="mt-2 text-xs text-fg-muted">
@@ -277,7 +278,7 @@ export function TenantProfileView() {
                 <button
                   type="submit"
                   disabled={profilePending}
-                  className="admin-btn-primary rounded-md px-5 py-2.5 text-sm font-semibold disabled:opacity-50"
+                  className={buttonClass({})}
                 >
                   {profilePending ? t("saving") : t("save")}
                 </button>
@@ -361,7 +362,7 @@ export function TenantProfileView() {
                 <button
                   type="submit"
                   disabled={passwordPending}
-                  className="glass-control rounded-md px-5 py-2.5 text-sm font-semibold text-brand transition-colors hover:bg-white/80 disabled:opacity-50"
+                  className={buttonClass({ variant: "secondary" })}
                 >
                   {passwordPending
                     ? tp("updatingPassword")
@@ -402,14 +403,14 @@ function PasswordInput({
         type={show ? "text" : "password"}
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className={cn(adminInputClassName, "pr-10")}
+        className={cn(adminInputClassName, "pr-12")}
         autoComplete={autoComplete}
         required
       />
       <button
         type="button"
         onClick={onToggle}
-        className="absolute inset-y-0 right-0 flex items-center pr-3 text-fg-muted transition-colors hover:text-brand"
+        className="absolute inset-y-0 right-1 my-auto flex size-9 items-center justify-center rounded-full text-fg-muted transition-colors hover:bg-ih-gray hover:text-fg"
         aria-label={show ? hideLabel : showLabel}
       >
         <Icon name={show ? "visibility_off" : "visibility"} size={20} />

@@ -2,6 +2,8 @@
 
 import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
+import { buttonClass } from "@/components/ds/Button";
+import { SEGMENT_TRACK, segmentClass } from "@/components/ds/Fields";
 import { Icon } from "@/components/shared/Icon";
 import {
   showApiError,
@@ -135,15 +137,13 @@ export function TenantIdentitySection() {
             <legend className="mb-2 text-sm font-medium text-fg">
               {t("whichType")}
             </legend>
-            <div className="grid grid-cols-2 gap-2">
+            <div className={cn(SEGMENT_TRACK, "grid-cols-2")}>
               {(["ktp", "passport"] as const).map((option) => (
                 <label
                   key={option}
                   className={cn(
-                    "flex cursor-pointer items-center gap-2 rounded-md border px-3.5 py-3 text-sm font-medium transition-colors",
-                    type === option
-                      ? "border-brand bg-brand-soft text-brand"
-                      : "border-line-strong text-fg-2 hover:bg-hover",
+                    segmentClass(type === option),
+                    "flex cursor-pointer items-center justify-center gap-2 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-ds-ink/20",
                   )}
                 >
                   <input
@@ -157,6 +157,7 @@ export function TenantIdentitySection() {
                   <Icon
                     name={option === "ktp" ? "badge" : "travel_explore"}
                     size={18}
+                    weight={300}
                   />
                   {t(`types.${option}`)}
                 </label>
@@ -181,7 +182,7 @@ export function TenantIdentitySection() {
             type="button"
             disabled={upload.isPending}
             onClick={() => inputRef.current?.click()}
-            className="admin-btn-primary inline-flex h-11 w-full items-center justify-center gap-2 rounded-md px-5 text-sm font-medium disabled:opacity-60 sm:w-auto"
+            className={cn(buttonClass({}), "w-full sm:w-auto")}
           >
             <Icon
               name={upload.isPending ? "progress_activity" : "add_a_photo"}
@@ -200,7 +201,7 @@ export function TenantIdentitySection() {
         <button
           type="button"
           onClick={() => inputRef.current?.click()}
-          className="mt-4 text-sm font-medium text-brand underline-offset-4 hover:underline"
+          className="mt-4 font-ih-sans text-[14px] font-medium text-ds-ink underline decoration-ds-ink/30 underline-offset-[5px] hover:decoration-ds-ink"
         >
           {t("replaceChecked")}
         </button>

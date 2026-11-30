@@ -18,16 +18,12 @@ import { buildViewLeaseHref } from "@/features/admin/units/lib/lease-links";
 import { Link } from "@/i18n/routing";
 import { useKosts } from "@/lib/hooks/use-kost-data";
 import { contactSummary } from "@/lib/phone";
-import type {
-  AdminDashboardLeaseSummary,
-  LeaseStatus,
-} from "@/lib/types/admin";
+import type { AdminDashboardLeaseSummary } from "@/lib/types/admin";
 import { cn } from "@/lib/utils";
 import {
-  CashflowChart,
-  CollectionBars,
   card,
   KpiCard,
+  MonthBars,
   Segmented,
   Thumb,
 } from "./dashboard-widgets";
@@ -43,7 +39,6 @@ const LEASE_COLUMNS = [
 
 type QueueKind = "review" | "unpaidOverdue" | "renewal" | "expiring";
 type QueueTab = "all" | "payments" | "renewals";
-type StatusTab = "all" | LeaseStatus;
 
 /** Compact IDR that keeps a minus sign for negative nets. */
 function compact(amount: number) {
@@ -75,7 +70,6 @@ export function OverviewView() {
     useAdminPropertyFilter();
   const [series, setSeries] = useState<"income" | "expense">("income");
   const [queueTab, setQueueTab] = useState<QueueTab>("all");
-  const [statusTab, setStatusTab] = useState<StatusTab>("all");
 
   const dashboard = useAdminDashboard(propertyFilter || undefined);
   const leasesQuery = useLeases(
@@ -131,12 +125,15 @@ export function OverviewView() {
         : kind === "renewal" || kind === "expiring";
   const queueCount = (tab: QueueTab) =>
     queue.filter(({ kind }) => inTab(tab, kind)).length;
-  const visibleQueue = queue
-    .filter(({ kind }) => inTab(queueTab, kind))
-    .slice(0, 4);
+  const tabQueue = queue.filter(({ kind }) => inTab(queueTab, kind));
+  const visibleQueue = tabQueue.slice(0, 4);
+  const lastMonth = months.at(-1);
+  const seriesBars = months.slice(-6).map((m) => ({
+    month: m.month,
+    value: series === "income" ? m.income : m.expense,
+  }));
 
   const leases = [...(leasesQuery.data ?? [])]
-    .filter((l) => statusTab === "all" || l.status === statusTab)
     .sort((a, b) => b.createdAt.localeCompare(a.createdAt))
     .slice(0, 6);
 
@@ -195,121 +192,240 @@ export function OverviewView() {
         </div>
       </div>
 
-      <div className="flex flex-col gap-4 xl:grid xl:grid-cols-[minmax(0,1fr)_23rem]">
-        {/* ——— Left column ——— */}
-        <div className="contents xl:flex xl:min-w-0 xl:flex-col xl:gap-4">
-          <div className="order-1 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4 xl:order-none">
-            <KpiCard
-              icon={adminPageIcons.units}
-              tone="brand"
-              label={td("occupancy")}
-              value={`${Math.round(occupiedPct)}%`}
-              loading={loading}
-              badge={{
-                tone: "neutral",
-                text: td("vacantUnits", { count: portfolio?.vacantUnits ?? 0 }),
-              }}
-              note={t("occupancyHint", {
-                occupied: portfolio?.occupiedUnits ?? 0,
-                total: portfolio?.totalUnits ?? 0,
-              })}
-            />
-            <KpiCard
-              icon={adminPageIcons.bookkeeping}
-              label={td("netMonth")}
-              value={compact(collections?.monthNet ?? 0)}
-              loading={loading}
-              badge={
-                netChange === null
-                  ? undefined
-                  : {
-                      tone: netChange >= 0 ? "up" : "down",
-                      text: `${Math.abs(netChange).toFixed(Math.abs(netChange) < 10 ? 1 : 0)}%`,
-                    }
-              }
-              note={netChange === null ? td("noHistory") : td("vsLastMonth")}
-            />
-            <KpiCard
-              icon="account_balance_wallet"
-              label={td("receivables")}
-              value={formatIdrCompact(collections?.accountsReceivable ?? 0)}
-              loading={loading}
-              badge={{
-                tone:
-                  (collections?.unpaidOverdueCount ?? 0) > 0
-                    ? "down"
-                    : "neutral",
-                text: td("overdueCount", {
-                  count: collections?.unpaidOverdueCount ?? 0,
-                }),
-              }}
-            />
-            <KpiCard
-              icon={adminPageIcons.leases}
-              label={td("activeLeases")}
-              value={String(leaseStats?.activePaid ?? 0)}
-              loading={loading}
-              badge={{
-                tone: "neutral",
-                text: td("expiringCount", {
-                  count: leaseStats?.expiringSoonCount ?? 0,
-                }),
-              }}
-            />
-          </div>
+      {/* KPIs: neutral cards; colour only flags a problem. */}
+      <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
+        <KpiCard
+          icon={adminPageIcons.units}
+          label={td("occupancy")}
+          value={`${Math.round(occupiedPct)}%`}
+          loading={loading}
+          badge={{
+            tone: "neutral",
+            text: td("vacantUnits", { count: portfolio?.vacantUnits ?? 0 }),
+          }}
+          note={t("occupancyHint", {
+            occupied: portfolio?.occupiedUnits ?? 0,
+            total: portfolio?.totalUnits ?? 0,
+          })}
+        />
+        <KpiCard
+          icon={adminPageIcons.bookkeeping}
+          label={td("netMonth")}
+          value={compact(collections?.monthNet ?? 0)}
+          loading={loading}
+          badge={
+            netChange === null
+              ? undefined
+              : {
+                  tone: netChange >= 0 ? "up" : "down",
+                  text: `${Math.abs(netChange).toFixed(Math.abs(netChange) < 10 ? 1 : 0)}%`,
+                }
+          }
+          note={netChange === null ? td("noHistory") : td("vsLastMonth")}
+        />
+        <KpiCard
+          icon="account_balance_wallet"
+          label={td("receivables")}
+          value={formatIdrCompact(collections?.accountsReceivable ?? 0)}
+          loading={loading}
+          badge={{
+            tone:
+              (collections?.unpaidOverdueCount ?? 0) > 0 ? "down" : "neutral",
+            text: td("overdueCount", {
+              count: collections?.unpaidOverdueCount ?? 0,
+            }),
+          }}
+        />
+        <KpiCard
+          icon={adminPageIcons.leases}
+          label={td("activeLeases")}
+          value={String(leaseStats?.activePaid ?? 0)}
+          loading={loading}
+          badge={{
+            tone: "neutral",
+            text: td("expiringCount", {
+              count: leaseStats?.expiringSoonCount ?? 0,
+            }),
+          }}
+        />
+      </div>
 
-          <div className="order-4 grid gap-4 xl:order-none">
-            <section className={cn(card, "flex flex-col gap-5")}>
-              <div className="flex items-start justify-between gap-3">
-                <h2 className="text-lg font-semibold tracking-tight text-fg">
-                  {td("collections")}
-                </h2>
-                <span className="rounded-full bg-hover px-3 py-1.5 text-xs text-fg-muted">
-                  {td("last6")}
-                </span>
-              </div>
+      <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_23rem] xl:items-start">
+        {/* Needs attention: first on phones, right column on desktop. */}
+        <section
+          aria-labelledby="attention-title"
+          className={cn(
+            card,
+            "flex flex-col gap-4 xl:col-start-2 xl:row-start-1",
+          )}
+        >
+          <h2 id="attention-title" className="text-lg text-fg">
+            {td("attention")}
+          </h2>
+          {loading ? (
+            <p className="py-4 text-sm text-fg-muted">{t("loading")}</p>
+          ) : queue.length === 0 ? (
+            <p className="flex items-center gap-2 rounded-xl bg-success-soft p-4 text-sm text-success">
+              <Icon name="task_alt" size={20} className="shrink-0" />
+              {td("nothing")}
+            </p>
+          ) : (
+            <>
+              <Segmented
+                label={td("attention")}
+                value={queueTab}
+                onChange={setQueueTab}
+                options={(
+                  [
+                    ["all", td("tabAll")],
+                    ["payments", td("tabPayments")],
+                    ["renewals", td("tabRenewals")],
+                  ] as const
+                ).map(([id, label]) => ({
+                  id,
+                  label: `${label} ${queueCount(id)}`,
+                }))}
+              />
+              {visibleQueue.length === 0 ? (
+                <p className="py-2 text-sm text-fg-muted">{td("nothing")}</p>
+              ) : (
+                <ul className="flex flex-col divide-y divide-line">
+                  {visibleQueue.map(({ kind, lease }) => (
+                    <li key={`${kind}-${lease.invoice?.id ?? lease.id}`}>
+                      <Link
+                        href={buildViewLeaseHref(lease.id)}
+                        className="-mx-2 flex items-start gap-3 rounded-xl px-2 py-3 transition-colors hover:bg-subtle"
+                      >
+                        <Thumb
+                          src={thumbFor(lease.propertyId)}
+                          alt=""
+                          className="size-11"
+                        />
+                        <span className="min-w-0 flex-1">
+                          <span className="flex items-center justify-between gap-2">
+                            <span className="truncate text-[15px] font-medium text-fg">
+                              {lease.user?.name ||
+                                contactSummary(lease.user) ||
+                                "—"}
+                            </span>
+                            <span
+                              className={cn(
+                                "shrink-0 rounded-full px-2 py-0.5 text-xs font-medium",
+                                kind === "unpaidOverdue"
+                                  ? "bg-danger-soft text-danger"
+                                  : "bg-hover text-fg-2",
+                              )}
+                            >
+                              {t(`queues.kinds.${kind}`)}
+                            </span>
+                          </span>
+                          <span className="block truncate text-xs text-fg-muted">
+                            {lease.unit?.name ?? "—"}
+                            {lease.property?.name
+                              ? ` · ${lease.property.name}`
+                              : ""}
+                          </span>
+                          <span className="mt-1 block text-sm text-fg-2">
+                            {queueDetail(kind, lease)}
+                          </span>
+                        </span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              )}
+              {tabQueue.length > visibleQueue.length ? (
+                <Link
+                  href="/admin/leases"
+                  className="inline-flex items-center gap-1 self-start group text-sm font-medium text-fg"
+                >
+                  <span className="underline decoration-fg/30 underline-offset-4 group-hover:decoration-fg">
+                    {td("viewAllLeases")}
+                  </span>
+                  <Icon name="arrow_forward" size={16} />
+                </Link>
+              ) : null}
+            </>
+          )}
+        </section>
+
+        <div className="flex min-w-0 flex-col gap-4 xl:col-start-1 xl:row-start-1">
+          {/* Cash flow: one card, income or expenses, last 6 months. */}
+          <section
+            aria-labelledby="cashflow-title"
+            className={cn(card, "flex flex-col gap-5")}
+          >
+            <div className="flex flex-wrap items-start justify-between gap-3">
               <div>
-                <p className="text-sm text-fg-muted">{td("collectedOf")}</p>
-                <p className="mt-1 text-[clamp(1.6rem,2.2vw,2rem)] font-medium tracking-[-0.03em] text-fg tabular-nums">
-                  {loading
-                    ? "…"
-                    : formatIdrCompact(collections?.monthIncome ?? 0)}
-                  <span className="ml-1.5 text-base font-normal tracking-normal text-fg-muted">
+                <h2 id="cashflow-title" className="text-lg text-fg">
+                  {td("cashflow")}
+                </h2>
+                <p className="text-sm text-fg-muted">{td("last6")}</p>
+              </div>
+              <Segmented
+                label={td("cashflow")}
+                value={series}
+                onChange={setSeries}
+                options={[
+                  { id: "income", label: td("income") },
+                  { id: "expense", label: td("expenses") },
+                ]}
+              />
+            </div>
+            <div>
+              <p className="text-sm text-fg-muted">
+                {series === "income" ? td("collectedOf") : td("spentMonth")}
+              </p>
+              <p className="mt-1 font-[family-name:var(--font-outfit)] text-[clamp(1.75rem,2.4vw,2.25rem)] leading-tight tracking-[-0.02em] text-fg tabular-nums">
+                {loading
+                  ? "…"
+                  : formatIdrCompact(
+                      series === "income"
+                        ? (collections?.monthIncome ?? 0)
+                        : (lastMonth?.expense ?? 0),
+                    )}
+                {series === "income" ? (
+                  <span className="ml-2 font-[family-name:var(--font-manrope)] text-base tracking-normal text-fg-muted">
                     {td("contracted", {
                       amount: formatIdrCompact(
                         collections?.contractedActiveValue ?? 0,
                       ),
                     })}
                   </span>
-                </p>
-              </div>
-              <CollectionBars
-                months={months.slice(-6)}
+                ) : null}
+              </p>
+            </div>
+            {seriesBars.length > 0 ? (
+              <MonthBars
+                months={seriesBars}
                 monthLabel={monthLabel}
                 formatValue={formatIdrCompact}
               />
-            </section>
-          </div>
+            ) : (
+              <p className="py-6 text-sm text-fg-muted">
+                {t("charts.cashFlow.empty")}
+              </p>
+            )}
+          </section>
 
-          {/* Leases table (cards on phones) */}
+          {/* Recent leases (cards on phones, table from md) */}
           <section
-            className={cn(card, "order-5 flex flex-col gap-4 xl:order-none")}
+            aria-labelledby="recent-title"
+            className={cn(card, "flex flex-col gap-4")}
           >
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <h2 className="text-lg font-semibold tracking-tight text-fg">
-                {td("leases")}
+            <div className="flex items-center justify-between gap-3">
+              <h2 id="recent-title" className="text-lg text-fg">
+                {td("recentLeases")}
               </h2>
-              <Segmented
-                label={td("leases")}
-                value={statusTab}
-                onChange={setStatusTab}
-                options={[
-                  { id: "all", label: td("statusAll") },
-                  { id: "paid", label: td("statusPaid") },
-                  { id: "unpaid", label: td("statusUnpaid") },
-                  { id: "waiting_for_review", label: td("statusReview") },
-                ]}
-              />
+              <Link
+                href="/admin/leases"
+                className="inline-flex items-center gap-1 group text-sm font-medium text-fg"
+              >
+                <span className="underline decoration-fg/30 underline-offset-4 group-hover:decoration-fg">
+                  {td("viewAll")}
+                </span>
+                <Icon name="arrow_forward" size={16} />
+              </Link>
             </div>
             <ul className="flex flex-col divide-y divide-line md:hidden">
               {leasesQuery.isLoading ? (
@@ -430,150 +546,6 @@ export function OverviewView() {
                   )}
                 </tbody>
               </table>
-            </div>
-          </section>
-        </div>
-
-        {/* ——— Right column ——— */}
-        <div className="contents xl:flex xl:min-w-0 xl:flex-col xl:gap-4">
-          <section
-            className={cn(
-              card,
-              "order-2 flex flex-1 flex-col gap-4 xl:order-none",
-            )}
-          >
-            <h2 className="text-lg font-semibold tracking-tight text-fg">
-              {td("attention")}
-            </h2>
-            {/* Equal-width tabs that wrap instead of scrolling sideways in the narrow column. */}
-            <div
-              role="tablist"
-              aria-label={td("attention")}
-              className="grid grid-cols-3 gap-1 rounded-lg bg-hover p-1"
-            >
-              {(
-                [
-                  ["all", td("tabAll")],
-                  ["payments", td("tabPayments")],
-                  ["renewals", td("tabRenewals")],
-                ] as const
-              ).map(([id, label]) => {
-                const active = queueTab === id;
-                return (
-                  <button
-                    key={id}
-                    type="button"
-                    role="tab"
-                    aria-selected={active}
-                    onClick={() => setQueueTab(id)}
-                    className={cn(
-                      "flex min-w-0 flex-col items-center gap-0.5 rounded-md px-1.5 py-2 text-center text-[13px] leading-tight transition-colors",
-                      active
-                        ? "bg-panel font-medium text-fg shadow-[0_1px_2px_rgb(22_16_38/0.12)]"
-                        : "text-fg-2 hover:text-fg",
-                    )}
-                  >
-                    <span className="text-base font-semibold tabular-nums">
-                      {loading ? "–" : queueCount(id)}
-                    </span>
-                    <span className="break-words">{label}</span>
-                  </button>
-                );
-              })}
-            </div>
-            {loading ? (
-              <p className="py-6 text-sm text-fg-muted">{t("loading")}</p>
-            ) : visibleQueue.length === 0 ? (
-              <p className="flex items-center gap-2 rounded-xl bg-success-soft p-4 text-sm text-success">
-                <Icon name="task_alt" size={20} className="text-success" />
-                {td("nothing")}
-              </p>
-            ) : (
-              <ul className="flex flex-col gap-3">
-                {visibleQueue.map(({ kind, lease }) => (
-                  <li
-                    key={`${kind}-${lease.invoice?.id ?? lease.id}`}
-                    className="rounded-xl border border-line p-3 transition-colors hover:border-line-strong"
-                  >
-                    <div className="flex items-start gap-3">
-                      <Thumb
-                        src={thumbFor(lease.propertyId)}
-                        alt=""
-                        className="size-14"
-                      />
-                      <div className="min-w-0 flex-1">
-                        <p className="truncate text-[15px] font-medium text-fg">
-                          {lease.user?.name ||
-                            contactSummary(lease.user) ||
-                            "—"}
-                        </p>
-                        <p className="truncate text-xs text-fg-muted">
-                          {lease.unit?.name ?? "—"}
-                          {lease.property?.name
-                            ? ` · ${lease.property.name}`
-                            : ""}
-                        </p>
-                        <span
-                          className={cn(
-                            "mt-1.5 inline-block rounded-md border px-2 py-0.5 text-xs font-semibold",
-                            kind === "unpaidOverdue"
-                              ? "border-danger-soft bg-danger-soft text-danger"
-                              : "border-brand-line bg-brand-tint text-brand",
-                          )}
-                        >
-                          {t(`queues.kinds.${kind}`)}
-                        </span>
-                      </div>
-                    </div>
-                    <Link
-                      href={buildViewLeaseHref(lease.id)}
-                      className="mt-3 flex items-center justify-between rounded-lg bg-subtle px-3 py-2 text-sm text-fg-2 transition-colors hover:bg-brand-tint hover:text-brand"
-                    >
-                      {queueDetail(kind, lease)}
-                      <Icon name="north_east" size={16} />
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            )}
-            <Link
-              href="/admin/leases"
-              className="mt-auto inline-flex h-10 items-center justify-center gap-2 rounded-md border border-line-strong bg-panel px-5 text-sm font-medium text-fg transition-colors hover:border-fg hover:bg-hover"
-            >
-              {td("viewAllLeases")}
-              <Icon name="north_east" size={16} />
-            </Link>
-          </section>
-          <section className="relative order-3 overflow-hidden rounded-lg bg-ink p-5 text-white sm:p-6 xl:order-none">
-            <div className="relative flex items-center justify-between gap-3">
-              <h2 className="relative text-lg font-semibold tracking-tight">
-                {td("cashflow")}
-              </h2>
-              <Segmented
-                tone="dark"
-                label={td("cashflow")}
-                value={series}
-                onChange={setSeries}
-                options={[
-                  { id: "income", label: td("income") },
-                  { id: "expense", label: td("expenses") },
-                ]}
-              />
-            </div>
-            <div className="relative mt-5 rounded-xl border border-white/10 bg-white/[0.03] p-3">
-              {months.length > 0 ? (
-                <CashflowChart
-                  months={months}
-                  series={series}
-                  monthLabel={monthLabel}
-                  formatValue={formatIdrCompact}
-                  latestLabel={td("latest")}
-                />
-              ) : (
-                <p className="p-6 text-sm text-white/70">
-                  {t("charts.cashFlow.empty")}
-                </p>
-              )}
             </div>
           </section>
         </div>

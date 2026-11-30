@@ -13,7 +13,7 @@ import { generateWhatsAppURL } from "@/lib/utils/format";
 export type LoginPortal = "admin" | "tenant";
 
 /** Wordmark logo (burgundy on transparent), 720×205 px. */
-const LOGO_SRC = "/brand/invoice-logo.png";
+const LOGO_SRC = "/brand/cherry-sky-logo.png";
 
 type AdminLoginShellProps = {
   children: React.ReactNode;
@@ -50,7 +50,7 @@ export function AdminLoginShell({ children, portal }: AdminLoginShellProps) {
   );
 
   return (
-    <div className="min-h-dvh bg-white text-fg lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.08fr)]">
+    <div className="portal-ds min-h-dvh bg-white text-fg lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.08fr)]">
       {/* Phone header: photo strip */}
       <div className="relative h-44 overflow-hidden rounded-b-[2rem] bg-ink sm:h-52 lg:hidden">
         <Image
@@ -78,7 +78,7 @@ export function AdminLoginShell({ children, portal }: AdminLoginShellProps) {
               src={LOGO_SRC}
               alt="Cherry Sky Living"
               width={720}
-              height={205}
+              height={173}
               priority
               className="h-10 w-auto sm:h-11"
             />
@@ -226,7 +226,7 @@ export const LoginField = forwardRef<HTMLInputElement, LoginFieldProps>(
             ref={ref}
             id={id}
             className={cn(
-              "block h-[3.25rem] w-full rounded-2xl border border-line-strong bg-white pl-12 text-[15px] text-fg shadow-[0_1px_2px_rgb(22_16_38/0.04)] transition-[border-color,box-shadow] placeholder:text-fg-faint",
+              "block h-[44px] w-full rounded-full border border-line-strong bg-white pl-12 font-ih-sans text-[15px] text-fg shadow-[0_1px_2px_rgb(22_16_38/0.04)] transition-[border-color,box-shadow] placeholder:text-fg-faint",
               "hover:border-fg-faint focus:border-brand focus:outline-none focus:ring-4 focus:ring-brand/10",
               trailing ? "pr-12" : "pr-4",
               className,
@@ -261,42 +261,9 @@ export function PasswordToggle({
       type="button"
       onClick={onToggle}
       aria-label={visible ? hideLabel : showLabel}
-      className="flex size-10 items-center justify-center rounded-xl text-fg-muted transition-colors hover:bg-hover hover:text-fg"
+      className="flex size-9 items-center justify-center rounded-full text-fg-muted transition-colors hover:bg-hover hover:text-fg"
     >
       <Icon name={visible ? "visibility_off" : "visibility"} size={20} />
-    </button>
-  );
-}
-
-/** Primary sign-in button with a spinner while submitting. */
-export function LoginSubmit({
-  pending,
-  disabled,
-  label,
-  pendingLabel,
-}: {
-  pending: boolean;
-  disabled?: boolean;
-  label: string;
-  pendingLabel: string;
-}) {
-  return (
-    <button
-      type="submit"
-      disabled={disabled || pending}
-      className="group flex h-[3.25rem] w-full items-center justify-center gap-2 rounded-2xl bg-ink text-[15px] font-semibold text-white shadow-[0_10px_24px_-12px_rgb(22_16_38/0.6)] transition-[background-color,transform] hover:bg-brand active:scale-[0.99] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand/25 disabled:cursor-not-allowed disabled:opacity-60"
-    >
-      {pending ? (
-        <span className="size-4 animate-spin rounded-full border-2 border-white/30 border-t-white" />
-      ) : null}
-      {pending ? pendingLabel : label}
-      {!pending ? (
-        <Icon
-          name="arrow_forward"
-          size={18}
-          className="transition-transform group-hover:translate-x-0.5"
-        />
-      ) : null}
     </button>
   );
 }
