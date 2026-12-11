@@ -251,127 +251,132 @@ export function DateRangePicker({
       trigger={trigger}
       title={label ?? placeholder}
     >
-      {(isPhone) => (
-        <>
-          <div className="space-y-3 border-b border-line bg-white px-4 py-3.5">
-            <div className="flex items-center justify-between gap-3">
-              <p className="text-[0.65rem] font-semibold uppercase tracking-[0.14em] text-fg-muted">
-                {t("selected")}
-              </p>
-              <p className="text-xs font-medium text-brand">{stepHint}</p>
-            </div>
-            <div className="grid grid-cols-2 gap-2">
-              <div
-                className={cn(
-                  "rounded-xl border px-3 py-2.5 transition-colors",
-                  range?.from && !selectingEnd
-                    ? "border-brand/30 bg-white"
-                    : selectingEnd
-                      ? "border-line bg-white/70"
-                      : "border-brand/35 bg-white shadow-sm",
-                )}
-              >
-                <p className="text-[0.65rem] font-semibold uppercase tracking-[0.12em] text-fg-muted">
-                  {resolvedFromLabel}
-                </p>
-                <p
-                  className={cn(
-                    "mt-0.5 truncate text-sm font-semibold",
-                    range?.from ? "text-fg" : "text-fg-muted",
-                  )}
-                >
-                  {range?.from
-                    ? formatDate(range.from, appLocale)
-                    : t("pickStart")}
-                </p>
-              </div>
-              <div
-                className={cn(
-                  "rounded-xl border px-3 py-2.5 transition-colors",
-                  selectingEnd
-                    ? "border-brand/35 bg-white shadow-sm"
-                    : range?.to
-                      ? "border-brand/30 bg-white"
-                      : "border-line bg-white/70",
-                )}
-              >
-                <p className="text-[0.65rem] font-semibold uppercase tracking-[0.12em] text-fg-muted">
-                  {resolvedToLabel}
-                </p>
-                <p
-                  className={cn(
-                    "mt-0.5 truncate text-sm font-semibold",
-                    range?.to ? "text-fg" : "text-fg-muted",
-                  )}
-                >
-                  {range?.to ? formatDate(range.to, appLocale) : t("pickEnd")}
-                </p>
-              </div>
-            </div>
-          </div>
-          <div className="flex gap-1.5 overflow-x-auto border-b border-line px-3 py-2.5">
-            {(["thisMonth", "lastMonth", "last30", "next30"] as const).map(
-              (preset) => (
-                <button
-                  key={preset}
-                  type="button"
-                  onClick={() => applyPreset(preset)}
-                  className="shrink-0 whitespace-nowrap rounded-full border border-line bg-white px-3 py-1.5 text-sm text-fg-2 transition-colors hover:border-brand-line hover:text-brand"
-                >
-                  {t(`presets.${preset}`)}
-                </button>
-              ),
-            )}
-          </div>
-          <Calendar
-            mode="range"
-            locale={calendarLocale}
-            numberOfMonths={isPhone ? 1 : numberOfMonths}
-            resetOnSelect
-            selected={range}
-            onSelect={handleSelect}
-            month={month}
-            onMonthChange={setMonth}
-            className={cn(
-              "mx-auto rounded-none border-0 bg-transparent",
-              !isPhone && numberOfMonths > 1 && "sm:min-w-[34rem]",
-            )}
-          />
+      {(isPhone) => {
+        const box = (
+          label: string,
+          value: Date | undefined,
+          empty: string,
+          active: boolean,
+        ) => (
           <div
             className={cn(
-              "flex items-center justify-between gap-2 border-t border-line bg-white px-3 py-2.5",
-              isPhone && "sticky bottom-0 px-4 py-3",
+              "min-w-0 rounded-xl border px-3 py-2 transition-colors",
+              active ? "border-brand/35 bg-white shadow-sm" : "border-line",
             )}
           >
-            <div className="flex items-center gap-1">
-              <button
-                type="button"
-                onClick={handleClear}
-                className="rounded-full px-3.5 py-2 text-sm font-medium text-fg-2 transition-colors hover:bg-hover hover:text-brand"
-              >
-                {t("clear")}
-              </button>
-              <button
-                type="button"
-                onClick={handleToday}
-                className="rounded-full px-3.5 py-2 text-sm font-medium text-fg-2 transition-colors hover:bg-hover hover:text-brand"
-              >
-                {t("today")}
-              </button>
-            </div>
-            <button
-              type="button"
-              onClick={handleDone}
+            <p className="text-[0.65rem] font-semibold uppercase tracking-[0.12em] text-fg-muted">
+              {label}
+            </p>
+            <p
               className={cn(
-                "rounded-full bg-brand px-5 py-2 text-sm font-medium text-white shadow-sm transition-colors hover:bg-brand-hover",
-                isPhone && "h-11 px-7",
+                "mt-0.5 truncate text-sm font-semibold",
+                value ? "text-fg" : "text-fg-muted",
               )}
             >
-              {t("done")}
-            </button>
+              {value ? formatDate(value, appLocale) : empty}
+            </p>
           </div>
-        </>
-      )}
+        );
+        const presets = (
+          ["thisMonth", "lastMonth", "last30", "next30"] as const
+        ).map((preset) => (
+          <button
+            key={preset}
+            type="button"
+            onClick={() => applyPreset(preset)}
+            className={cn(
+              "rounded-full border border-line bg-white px-3 py-1.5 text-sm text-fg-2 transition-colors hover:border-brand-line hover:text-brand",
+              isPhone ? "whitespace-nowrap" : "w-full text-left",
+            )}
+          >
+            {t(`presets.${preset}`)}
+          </button>
+        ));
+        const selection = (
+          <>
+            {box(resolvedFromLabel, range?.from, t("pickStart"), !selectingEnd)}
+            {box(resolvedToLabel, range?.to, t("pickEnd"), selectingEnd)}
+          </>
+        );
+        return (
+          <>
+            {/* Desktop: selection + presets beside the calendar, so it fits without scrolling. */}
+            <div className={cn(!isPhone && "flex")}>
+              <div
+                className={cn(
+                  "flex flex-col gap-2.5 border-line bg-white px-3 py-3",
+                  isPhone ? "border-b" : "w-44 shrink-0 border-r",
+                )}
+              >
+                <p className="text-xs font-medium text-brand">{stepHint}</p>
+                <div
+                  className={cn(
+                    "gap-2",
+                    isPhone ? "grid grid-cols-2" : "flex flex-col",
+                  )}
+                >
+                  {selection}
+                </div>
+                <div
+                  className={cn(
+                    "gap-1.5",
+                    isPhone ? "flex flex-wrap" : "mt-1 flex flex-col",
+                  )}
+                >
+                  {presets}
+                </div>
+              </div>
+              <Calendar
+                mode="range"
+                locale={calendarLocale}
+                numberOfMonths={isPhone ? 1 : numberOfMonths}
+                resetOnSelect
+                selected={range}
+                onSelect={handleSelect}
+                month={month}
+                onMonthChange={setMonth}
+                className={cn(
+                  "mx-auto rounded-none border-0 bg-transparent",
+                  !isPhone && numberOfMonths > 1 && "sm:min-w-[34rem]",
+                )}
+              />
+            </div>
+            <div
+              className={cn(
+                "flex items-center justify-between gap-2 border-t border-line bg-white px-3 py-2.5",
+                isPhone && "sticky bottom-0 px-4 py-3",
+              )}
+            >
+              <div className="flex items-center gap-1">
+                <button
+                  type="button"
+                  onClick={handleClear}
+                  className="rounded-full px-3.5 py-2 text-sm font-medium text-fg-2 transition-colors hover:bg-hover hover:text-brand"
+                >
+                  {t("clear")}
+                </button>
+                <button
+                  type="button"
+                  onClick={handleToday}
+                  className="rounded-full px-3.5 py-2 text-sm font-medium text-fg-2 transition-colors hover:bg-hover hover:text-brand"
+                >
+                  {t("today")}
+                </button>
+              </div>
+              <button
+                type="button"
+                onClick={handleDone}
+                className={cn(
+                  "rounded-full bg-brand px-5 py-2 text-sm font-medium text-white shadow-sm transition-colors hover:bg-brand-hover",
+                  isPhone && "h-11 px-7",
+                )}
+              >
+                {t("done")}
+              </button>
+            </div>
+          </>
+        );
+      }}
     </PickerSurface>
   );
 }

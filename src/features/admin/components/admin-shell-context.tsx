@@ -1,5 +1,6 @@
 "use client";
 
+import { useQuery } from "@tanstack/react-query";
 import {
   createContext,
   useCallback,
@@ -7,13 +8,16 @@ import {
   useMemo,
   useState,
 } from "react";
+import type { NavAccess } from "@/features/admin/constants/nav-items";
 import type { AdminLookups } from "@/features/admin/hooks/use-admin-lookups";
 import {
   useProperties,
   useUnitTypes,
 } from "@/features/admin/hooks/use-admin-queries";
+import { getMyPermissions } from "@/lib/api/admin/roles";
+import { adminKeys } from "@/lib/query/keys";
 import type { Property, UnitType } from "@/lib/types/admin";
-import type { User } from "@/lib/types/auth";
+import { type User, UserRole } from "@/lib/types/auth";
 
 interface AdminShellContextValue {
   user: User;
@@ -24,6 +28,8 @@ interface AdminShellContextValue {
   properties: Property[];
   unitTypes: UnitType[];
   lookups: AdminLookups;
+  /** What this staff member may open (see nav-items canOpen). */
+  access: NavAccess;
 }
 
 const AdminShellContext = createContext<AdminShellContextValue | null>(null);
@@ -43,6 +49,18 @@ export function AdminShellProvider({
   const { data: properties = [] } = useProperties();
   const { data: unitTypes = [] } = useUnitTypes();
 
+  const isSuperadmin = user.role === UserRole.SUPERADMIN;
+  const { data: mine } = useQuery({
+    queryKey: [...adminKeys.all, "roles", "me"],
+    queryFn: getMyPermissions,
+    enabled: !isSuperadmin,
+    staleTime: 60_000,
+  });
+  const access = useMemo<NavAccess>(
+    () => ({ isSuperadmin, permissions: mine?.permissions ?? null }),
+    [isSuperadmin, mine],
+  );
+
   const lookups = useMemo<AdminLookups>(
     () => ({
       propertyById: new Map(properties.map((p) => [p.id, p])),
@@ -60,8 +78,9 @@ export function AdminShellProvider({
       properties,
       unitTypes,
       lookups,
+      access,
     }),
-    [user, mobileOpen, toggleMobile, properties, unitTypes, lookups],
+    [user, mobileOpen, toggleMobile, properties, unitTypes, lookups, access],
   );
 
   return (

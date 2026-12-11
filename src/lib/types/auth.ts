@@ -20,11 +20,17 @@ export enum UserRole {
   TENANT = "tenant",
   ADMIN = "admin",
   SUPERADMIN = "superadmin",
+  /** Staff limited by the access matrix (default: money pages). */
+  FINANCE = "finance",
 }
 
 export function isStaffRole(role: string): boolean {
   const normalized = role.trim().toLowerCase();
-  return normalized === UserRole.ADMIN || normalized === UserRole.SUPERADMIN;
+  return (
+    normalized === UserRole.ADMIN ||
+    normalized === UserRole.SUPERADMIN ||
+    normalized === UserRole.FINANCE
+  );
 }
 
 export interface LoginCredentials {

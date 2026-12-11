@@ -15,9 +15,10 @@ import {
 import { useAdminShell } from "@/features/admin/components/admin-shell-context";
 import { AdminSignOutDialog } from "@/features/admin/components/admin-sign-out-dialog";
 import {
-  adminCreateActions,
   adminNavGroupsForRole,
   adminPageIcons,
+  canOpen,
+  createActionsFor,
 } from "@/features/admin/constants/nav-items";
 import {
   activeNavHref,
@@ -26,7 +27,6 @@ import {
 } from "@/features/admin/lib/nav-state";
 import { Link, usePathname, useRouter } from "@/i18n/routing";
 import { signOutClient } from "@/lib/auth/sign-out-client";
-import { UserRole } from "@/lib/types/auth";
 import { cn } from "@/lib/utils";
 
 const sheetClass =
@@ -41,14 +41,15 @@ export function AdminMobileNav() {
   const tm = useTranslations("admin.mobile");
   const pathname = usePathname();
   const router = useRouter();
-  const { user } = useAdminShell();
+  const { user, access } = useAdminShell();
   const tasks = useAdminTasks();
   const current = activeNavHref(pathname);
   const [sheet, setSheet] = useState<"create" | "more" | null>(null);
   const [signOutOpen, setSignOutOpen] = useState(false);
   const [signingOut, setSigningOut] = useState(false);
 
-  const groups = adminNavGroupsForRole(user.role === UserRole.SUPERADMIN);
+  const groups = adminNavGroupsForRole(access);
+  const createActions = createActionsFor(access);
 
   const onTab = (href: string) => current === href;
   const inMore =
@@ -78,7 +79,7 @@ export function AdminMobileNav() {
             href: "/admin",
             active: onTab("/admin"),
           },
-          {
+          canOpen("leases", access) && {
             key: "leases",
             label: tm("leases"),
             icon: adminPageIcons.leases,
@@ -86,14 +87,14 @@ export function AdminMobileNav() {
             active: onTab("/admin/leases"),
             badge: tasks.payments.length,
           },
-          {
+          createActions.length > 0 && {
             key: "create",
             label: tm("create"),
             icon: "add",
             primary: true,
             onClick: () => setSheet("create"),
           },
-          {
+          canOpen("units", access) && {
             key: "units",
             label: tm("units"),
             icon: adminPageIcons.units,
@@ -108,7 +109,7 @@ export function AdminMobileNav() {
             badge: navTaskBadge("leaseRenewals", tasks),
             onClick: () => setSheet("more"),
           },
-        ]}
+        ].filter((tab) => tab !== false)}
       />
 
       {/* Quick create */}
@@ -128,7 +129,7 @@ export function AdminMobileNav() {
             {tm("createHint")}
           </SheetDescription>
           <div className="grid grid-cols-2 gap-2.5">
-            {adminCreateActions.map((a, i) => (
+            {createActions.map((a, i) => (
               <Link
                 key={a.key}
                 href={a.href}

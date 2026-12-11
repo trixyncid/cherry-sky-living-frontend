@@ -141,7 +141,10 @@ export function billStatus(bill: Bill, now: Date): BillStatus {
 
 function toneOf(bills: Bill[], now: Date): InvoiceTone {
   const today = toDateInputValue(now);
-  const unpaid = bills.filter((b) => b.status === "unpaid");
+  // Pending (on hold) is still owed.
+  const unpaid = bills.filter(
+    (b) => b.status === "unpaid" || b.status === "pending",
+  );
   if (unpaid.some((b) => b.daysLate > 0)) return "overdue";
   if (unpaid.some((b) => toDateInputValue(b.dueDate) <= today)) return "due";
   if (unpaid.length) return "upcoming";

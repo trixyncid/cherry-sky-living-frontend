@@ -8,6 +8,8 @@ export type TenantPaymentView = {
   lateFee: number;
   daysLate: number;
   dueDate: string | null;
+  /** Every bill due now is pending (on hold): the late fee isn't growing. */
+  onHold: boolean;
   /** Next bill that isn't due yet (shown once the tenant is up to date). */
   next: { amount: number; dueDate: string } | null;
 };
@@ -37,12 +39,16 @@ export function tenantPaymentView(
       daysLate: paid ? 0 : Math.max(0, lease.daysLate ?? 0),
       dueDate: lease.paymentDueDate ?? null,
       next: null,
+      onHold: lease.status === "pending",
     };
   }
 
   const open = invoices.filter((inv) => inv.status !== "paid");
   const dueUnpaid = open.filter(
-    (inv) => inv.status === "unpaid" && isDueToday(inv, now),
+    // Pending (on hold) is still owed by the tenant.
+    (inv) =>
+      (inv.status === "unpaid" || inv.status === "pending") &&
+      isDueToday(inv, now),
   );
   const inReview = open.filter((inv) => inv.status === "waiting_for_review");
   const sum = (rows: LeaseInvoice[], pick: (inv: LeaseInvoice) => number) =>
@@ -56,6 +62,7 @@ export function tenantPaymentView(
       daysLate: Math.max(...dueUnpaid.map((inv) => inv.daysLate)),
       dueDate: dueUnpaid[0]?.dueDate ?? null,
       next: null,
+      onHold: dueUnpaid.every((inv) => inv.status === "pending"),
     };
   }
   if (inReview.length > 0) {
@@ -66,6 +73,7 @@ export function tenantPaymentView(
       daysLate: 0,
       dueDate: inReview[0]?.dueDate ?? null,
       next: null,
+      onHold: false,
     };
   }
   const nextBill = open[0];
@@ -78,6 +86,7 @@ export function tenantPaymentView(
       daysLate: 0,
       dueDate: nextBill.dueDate,
       next: null,
+      onHold: false,
     };
   }
   return {
@@ -86,6 +95,7 @@ export function tenantPaymentView(
     lateFee: 0,
     daysLate: 0,
     dueDate: null,
+    onHold: false,
     next: nextBill
       ? { amount: nextBill.amount, dueDate: nextBill.dueDate }
       : null,

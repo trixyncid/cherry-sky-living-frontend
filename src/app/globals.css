@@ -1324,3 +1324,13 @@ body:has(.portal-ds) [data-radix-popper-content-wrapper] .glass-control {
 .portal-ds .glass-control > button:first-child {
   padding-left: 1.125rem;
 }
+
+/* Admin dashboard first-load bar: a short segment sliding across. */
+@keyframes dashboard-load {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(300%);
+  }
+}

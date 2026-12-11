@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-export const staffRoleSchema = z.enum(["admin", "superadmin"]);
+export const staffRoleSchema = z.enum(["admin", "superadmin", "finance"]);
 
 export type StaffFormMessages = {
   nameRequired: string;

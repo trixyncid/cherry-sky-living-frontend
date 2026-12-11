@@ -170,10 +170,21 @@ export function LedgerEntryForm({ id }: { id?: string }) {
         invalidateEntry();
         showApiSuccess(t("updated"));
       } else {
-        const created = await mutations.create.mutateAsync(payload);
-        // Files picked before saving upload on the edit page.
-        const files = queue.takeAll();
-        stashPendingUploads(`ledgerEntry:${created.id}`, files);
+        // The first photo is saved with the entry; any others upload on the edit page.
+        const [proof, ...files] = queue.items.map(({ file }) => file);
+        if (!proof) {
+          setFormError(tp("proofRequired"));
+          return;
+        }
+        const created = await mutations.create.mutateAsync({
+          ...payload,
+          file: proof,
+        });
+        queue.takeAll();
+        stashPendingUploads(
+          `ledgerEntry:${created.id}`,
+          files.map((file) => ({ file })),
+        );
         // Back to the list unless photos still have to upload (edit page does that).
         if (files.length > 0) {
           showApiSuccess(ta("savedUploading", { count: files.length }));
@@ -202,7 +213,8 @@ export function LedgerEntryForm({ id }: { id?: string }) {
 
   const photoCount = attachments.length;
   // Posted from a paid bill: the server refuses edits, so say so up front.
-  const locked = Boolean(entry?.invoiceId);
+  const fromDeposit = Boolean(entry?.pettyCashDepositId);
+  const locked = Boolean(entry?.invoiceId) || fromDeposit;
 
   return (
     <AdminDetailPage
@@ -227,7 +239,7 @@ export function LedgerEntryForm({ id }: { id?: string }) {
                 size={18}
                 className="mt-px shrink-0 text-brand"
               />
-              {tp("lockedBill")}
+              {fromDeposit ? tp("lockedDeposit") : tp("lockedBill")}
             </p>
           ) : null}
 

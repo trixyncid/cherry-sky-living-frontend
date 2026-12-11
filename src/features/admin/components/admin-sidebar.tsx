@@ -15,7 +15,6 @@ import {
 } from "@/features/admin/lib/nav-state";
 import { Link, usePathname, useRouter } from "@/i18n/routing";
 import { signOutClient } from "@/lib/auth/sign-out-client";
-import { UserRole } from "@/lib/types/auth";
 import { cn } from "@/lib/utils";
 
 const COLLAPSED_KEY = "admin.sidebarCollapsed";
@@ -45,7 +44,7 @@ export function AdminSidebar() {
   const t = useTranslations("admin");
   const pathname = usePathname();
   const router = useRouter();
-  const { user } = useAdminShell();
+  const { user, access } = useAdminShell();
   const tasks = useAdminTasks();
   const [collapsed, setCollapsed] = useState(false);
   const [signOutOpen, setSignOutOpen] = useState(false);
@@ -54,7 +53,7 @@ export function AdminSidebar() {
   useEffect(() => setCollapsed(readCollapsed()), []);
 
   const current = activeNavHref(pathname);
-  const groups = adminNavGroupsForRole(user.role === UserRole.SUPERADMIN);
+  const groups = adminNavGroupsForRole(access);
   const profileActive = pathname.startsWith("/admin/profile");
 
   function toggleCollapsed() {

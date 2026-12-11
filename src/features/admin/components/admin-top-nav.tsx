@@ -14,8 +14,8 @@ import { AdminNotifications } from "@/features/admin/components/admin-notificati
 import { useAdminShell } from "@/features/admin/components/admin-shell-context";
 import { AdminSignOutDialog } from "@/features/admin/components/admin-sign-out-dialog";
 import {
-  adminCreateActions,
   adminNavGroups,
+  createActionsFor,
 } from "@/features/admin/constants/nav-items";
 import { activeNavHref } from "@/features/admin/lib/nav-state";
 import { Avatar } from "@/features/admin/operations/ops-kit";
@@ -39,7 +39,8 @@ export function AdminTopNav() {
   const tm = useTranslations("admin.mobile");
   const pathname = usePathname();
   const router = useRouter();
-  const { user } = useAdminShell();
+  const { user, access } = useAdminShell();
+  const createActions = createActionsFor(access);
   const [createOpen, setCreateOpen] = useState(false);
   const [profileOpen, setProfileOpen] = useState(false);
   const [signOutOpen, setSignOutOpen] = useState(false);
@@ -96,7 +97,7 @@ export function AdminTopNav() {
   );
 
   return (
-    <header className="shrink-0 border-b border-line bg-panel/95 backdrop-blur-md">
+    <header className="relative z-30 shrink-0 border-b border-line bg-panel/95 backdrop-blur-md">
       <div className="flex h-16 items-center gap-3 px-4 sm:px-6 lg:px-8">
         {/* Phones: brand (the sidebar carries it on desktop). */}
         <Link
@@ -153,7 +154,7 @@ export function AdminTopNav() {
 
         <div className="ml-auto flex shrink-0 items-center gap-1.5 sm:gap-2">
           {/* Outline, so each page's own primary button stays the main action. */}
-          {isClient ? (
+          {createActions.length === 0 ? null : isClient ? (
             <Popover open={createOpen} onOpenChange={setCreateOpen}>
               <PopoverTrigger asChild>{createButton}</PopoverTrigger>
               <PopoverContent
@@ -163,7 +164,7 @@ export function AdminTopNav() {
                 <p className="px-3 pb-1 pt-2 text-xs font-medium uppercase tracking-[0.12em] text-fg-muted">
                   {tm("createTitle")}
                 </p>
-                {adminCreateActions.map((a) => (
+                {createActions.map((a) => (
                   <Link
                     key={a.key}
                     href={a.href}

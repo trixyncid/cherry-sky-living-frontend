@@ -77,7 +77,8 @@ function groupFor(lease: Lease): Group {
       : lease.status === "paid"
         ? "ok"
         : "due";
-  if (state === "overdue" || state === "due") return "due";
+  if (state === "overdue" || state === "due" || state === "pending")
+    return "due";
   if (state === "review") return "review";
   if (state === "upcoming") return "upcoming";
   return "ok";

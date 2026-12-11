@@ -44,7 +44,12 @@ export function AccountCreatedDialog({
   // Only rendered after a create, in the browser.
   const origin = typeof window === "undefined" ? "" : window.location.origin;
   const url = `${origin}/${locale}/${portal}/login`;
-  const message = t("message", { name, login, password, url });
+  const message = t(portal === "admin" ? "messageAdmin" : "message", {
+    name,
+    login,
+    password,
+    url,
+  });
 
   async function copy() {
     try {

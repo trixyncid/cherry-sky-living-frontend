@@ -392,9 +392,11 @@
       "tenantPoint2": "Kirim bukti bayar langsung dari HP",
       "tenantPoint3": "Perpanjang sewa tanpa ribet",
       "adminForgot": "Lupa kata sandi? Minta pemilik membuatkan kata sandi baru.",
-      "tenantForgot": "Lupa kata sandi atau tidak bisa masuk?",
+      "tenantForgot": "Masih tidak bisa masuk?",
       "tenantForgotAction": "Chat kami di WhatsApp",
-      "rights": "© {year} Cherry Sky Living"
+      "rights": "© {year} Cherry Sky Living",
+      "tenantSetPassword": "Pertama kali masuk atau lupa kata sandi?",
+      "tenantSetPasswordAction": "Atur kata sandi"
     },
     "phoneList": {
       "title": "Nomor telepon",
@@ -1140,6 +1142,7 @@
           "statusAll": "Semua",
           "statusPaid": "Lancar",
           "statusUnpaid": "Belum bayar",
+          "statusPending": "Tertunda",
           "statusReview": "Menunggu tinjauan",
           "colLease": "Sewa",
           "colUnit": "Kamar",
@@ -1154,8 +1157,12 @@
           "deadlinePassed": "Lewat batas konfirmasi ({date})",
           "spentMonth": "Pengeluaran bulan ini",
           "recentLeases": "Sewa terbaru",
-          "viewAll": "Lihat semua"
-        }
+          "viewAll": "Lihat semua",
+          "flowPeriod": "Pilih periode",
+          "periodIncome": "Pemasukan periode ini",
+          "periodExpense": "Pengeluaran periode ini"
+        },
+        "preparing": "Menyiapkan dasbor…"
       },
       "properties": {
         "title": "Gedung kost",
@@ -1518,14 +1525,13 @@
         "saveDetails": "Simpan detail",
         "searchPlaceholder": "Cari nama atau email…",
         "empty": "Tidak ada akun staf ditemukan.",
-        "joined": "Bergabung",
         "role": "Peran",
         "you": "Anda",
         "roles": {
           "admin": "Admin",
-          "superadmin": "Pemilik"
+          "superadmin": "Pemilik",
+          "finance": "Keuangan"
         },
-        "roleHint": "Pemilik bisa mengatur semua hal, termasuk akun staf. Staf hanya pekerjaan harian.",
         "password": "Kata sandi",
         "passwordHint": "Minimal 8 karakter. Staf akan memakai ini untuk masuk.",
         "showPassword": "Tampilkan kata sandi",
@@ -1536,29 +1542,28 @@
           "passwordMin": "Kata sandi minimal 8 karakter"
         },
         "emailExists": "Email ini sudah terdaftar.",
-        "forbiddenAction": "Anda tidak memiliki izin untuk melakukan tindakan ini.",
-        "status": "Status",
+        "forbiddenAction": "Anda tidak punya izin untuk melakukan ini.",
         "statusActive": "Aktif",
         "statusInactive": "Nonaktif",
         "activate": "Aktifkan",
-        "deactivate": "Nonaktifkan (tidak bisa masuk)",
+        "deactivate": "Nonaktifkan",
         "activateTitle": "Aktifkan akun staf?",
         "deactivateTitle": "Nonaktifkan akun staf?",
         "activateDescription": "“{name}” bisa masuk ke halaman admin lagi.",
-        "deactivateDescription": "\"{name}\" akan dikeluarkan dan tidak dapat masuk hingga diaktifkan kembali.",
+        "deactivateDescription": "“{name}” akan dikeluarkan dan tidak bisa masuk sampai diaktifkan lagi.",
         "activateSuccess": "Akun staf diaktifkan.",
         "deactivateSuccess": "Akun staf dinonaktifkan.",
         "deactivateBlocked": "Tidak bisa menonaktifkan Pemilik terakhir.",
         "deleteBlocked": "Akun staf ini sudah membuat atau memperbarui data dan tidak dapat dihapus. Nonaktifkan akun saja.",
         "deleteLastSuperadminBlocked": "Tidak bisa menghapus Pemilik terakhir.",
-        "deleteSelfBlocked": "Anda tidak dapat menghapus akun sendiri.",
+        "deleteSelfBlocked": "Anda tidak bisa menghapus akun sendiri.",
         "resetPassword": "Buat kata sandi baru",
-        "resetTitle": "Reset kata sandi staf?",
-        "resetDescription": "Ini akan membuat kata sandi sementara baru untuk \"{name}\" dan mengeluarkan mereka dari semua sesi aktif.",
-        "resetConfirm": "Reset kata sandi",
-        "resetting": "Mereset…",
-        "resetSuccess": "Kata sandi berhasil direset.",
-        "resetFailed": "Gagal mereset kata sandi.",
+        "resetTitle": "Buat kata sandi baru untuk staf?",
+        "resetDescription": "Kata sandi sementara baru akan dibuat untuk “{name}”, dan semua sesi masuknya akan diakhiri.",
+        "resetConfirm": "Buat kata sandi baru",
+        "resetting": "Membuat…",
+        "resetSuccess": "Kata sandi baru sudah dibuat.",
+        "resetFailed": "Gagal membuat kata sandi baru.",
         "resetResultTitle": "Kata sandi sementara",
         "resetResultDescription": "Salin kata sandi ini dan bagikan kepada staf dengan aman.",
         "temporaryPassword": "Kata sandi sementara",
@@ -1570,9 +1575,11 @@
         "ownRoleHint": "Anda tidak bisa mengubah peran akun sendiri.",
         "generatePassword": "Buat kata sandi otomatis",
         "accountTitle": "Akun",
-        "deactivateAsk": "Orang ini tidak akan bisa masuk lagi. Yakin?",
+        "deactivateAsk": "Orang ini tidak akan bisa masuk sampai diaktifkan lagi. Lanjutkan?",
         "activateAsk": "Izinkan orang ini masuk lagi?",
-        "deleteHint": "Hapus akun staf yang sudah tidak bekerja di sini. Kalau hanya cuti, cukup nonaktifkan."
+        "deleteHint": "Hapus akun staf yang sudah tidak bekerja di sini. Kalau hanya cuti, cukup nonaktifkan.",
+        "manage": "Kelola akun",
+        "superadminWarning": "Pemilik bisa membuka semua halaman, termasuk menambah, mengubah, dan menghapus akun staf. Berikan hanya ke orang yang benar-benar dipercaya."
       },
       "leases": {
         "title": "Perjanjian Sewa",
@@ -1798,6 +1805,7 @@
           "nothingDue": "Tidak ada tagihan",
           "state": {
             "overdue": "Terlambat",
+            "pending": "Tertunda",
             "review": "Bukti perlu dicek",
             "due": "Jatuh tempo hari ini",
             "current": "Lancar",
@@ -1815,6 +1823,9 @@
           "actions": "Aksi untuk tagihan {n}",
           "markReview": "Bukti diterima, cek nanti",
           "markUnpaid": "Tandai belum bayar",
+          "markPending": "Tandai tertunda",
+          "editPendingReason": "Ubah alasan tertunda",
+          "pendingReason": "Alasan tertunda:",
           "waiveFee": "Bebaskan denda",
           "unwaiveFee": "Kenakan denda lagi",
           "switchTitle": "Ubah ke {cycle}?",
@@ -1850,6 +1861,14 @@
             "body": "Penyewa tidak perlu membayar denda tagihan ini. Jumlah denda dan hari terlambat tetap tercatat di riwayat pembayaran penyewa.",
             "reason": "Alasan (opsional)",
             "confirm": "Bebaskan denda"
+          },
+          "pendingDialog": {
+            "title": "Tandai tagihan {n} tertunda",
+            "body": "Tagihan ini masih harus dibayar, tapi ditahan dulu: tidak dihitung terlambat dan denda keterlambatan berhenti selama tertunda. Tulis alasannya supaya tim lain paham.",
+            "bodyPaid": "Tagihan ini sudah lunas. Kalau ditandai tertunda, pemasukannya dibatalkan dari pembukuan sampai dikonfirmasi lagi.",
+            "reason": "Alasan",
+            "reasonPlaceholder": "Contoh: penyewa minta mundur bayar sampai tanggal 20",
+            "confirm": "Simpan"
           },
           "recordPayment": "Catat pembayaran",
           "cycleCurrent": "Cara bayar: {cycle}.",
@@ -2011,7 +2030,7 @@
         "detailsHint": "Jenis, jumlah, dan kapan terjadi.",
         "photosTitle": "Kwitansi",
         "photosHint": "Bukti langsung diunggah saat ditambahkan.",
-        "photosHintCreate": "Tambahkan foto bukti sekarang. Foto tersimpan bersama catatan.",
+        "photosHintCreate": "Wajib — tambahkan atau ambil foto bukti sebelum menyimpan. Pemilik bisa memeriksanya nanti.",
         "createdStayToUpload": "Entri disimpan.",
         "saveDetails": "Simpan detail",
         "saveAndAddPhotos": "Simpan",
@@ -2049,7 +2068,10 @@
         "savedEntry": "Catatan disimpan.",
         "deleteHint": "Hapus catatan ini kalau salah dicatat.",
         "notes": "Catatan",
-        "notesPlaceholder": "mis. Bayar listrik Oktober"
+        "notesPlaceholder": "mis. Bayar listrik Oktober",
+        "proofRequired": "Wajib: unggah foto bukti dulu sebelum menyimpan.",
+        "fromDeposit": "Setoran kas kecil",
+        "lockedDeposit": "Catatan ini dibuat otomatis dari setoran kas kecil, jadi tidak bisa diubah di sini. Coret setorannya di Kas kecil."
       },
       "inventory": {
         "portfolio": "Portofolio",
@@ -2148,7 +2170,8 @@
         "rolesGuide": "Siapa bisa apa",
         "roleCan": {
           "superadmin": "Semua akses, termasuk menambah, mengubah, dan menghapus akun staf.",
-          "admin": "Pekerjaan harian: properti, kamar, sewa, perpanjangan, penyewa, dan pembukuan."
+          "admin": "Sesuai hak akses yang diatur Pemilik. Bawaan: semua pekerjaan harian — properti, kamar, sewa, penyewa, dan pembukuan.",
+          "finance": "Sesuai hak akses yang diatur Pemilik. Bawaan: dasbor, rekening bank, dan kas kecil."
         },
         "superadminOnly": "Hanya Pemilik yang bisa mengubah akun staf.",
         "colDue": "Jatuh tempo",
@@ -2165,7 +2188,10 @@
         "whereFrom": "Sumber pemasukan",
         "whereTo": "Ke mana uang keluar",
         "journal": "Jurnal",
-        "entriesCount": "{count} transaksi"
+        "entriesCount": "{count} transaksi",
+        "colEntry": "Keterangan",
+        "colIn": "Masuk",
+        "colOut": "Keluar"
       },
       "pettyCash": {
         "title": "Kas kecil",
@@ -2197,7 +2223,7 @@
           "top_up": "Uang diambil dari bank dan dimasukkan ke laci. Jangan lupa catat juga sebagai uang keluar di Rekening bank.",
           "expense": "Uang tunai dibelanjakan — tambahkan foto bukti.",
           "cash_in": "Uang tunai diterima, mis. penyewa membayar tunai.",
-          "return_to_bank": "Uang dari laci disetor ke bank. Jangan lupa catat juga sebagai uang masuk di Rekening bank."
+          "return_to_bank": "Uang dari laci disetor ke bank. Untuk uang dari penyewa, centang catatannya di daftar Kas kecil agar otomatis masuk Rekening bank. Setoran di sini perlu dicatat juga di Rekening bank."
         },
         "columns": {
           "date": "Tanggal",
@@ -2252,7 +2278,7 @@
           "propertyRequired": "Pilih kas properti yang mana.",
           "receiptsTitle": "Bukti",
           "receiptsHint": "Bukti langsung diunggah saat ditambahkan.",
-          "receiptsHintCreate": "Tambahkan atau foto bukti sekarang — diunggah saat disimpan.",
+          "receiptsHintCreate": "Wajib — tambahkan atau ambil foto bukti sebelum menyimpan. Pemilik bisa memeriksanya nanti.",
           "save": "Simpan catatan",
           "saveChanges": "Simpan perubahan",
           "created": "Catatan kas disimpan.",
@@ -2260,14 +2286,34 @@
           "balanceAfter": "Setelah catatan ini: {amount}",
           "lockedBill": "Catatan ini berasal dari tagihan yang dibayar tunai. Ubah dari jadwal pembayaran sewa.",
           "lockedCount": "Hitungan kas tidak bisa diubah. Batalkan lalu hitung ulang.",
-          "voidedNotice": "Catatan ini dibatalkan dan tidak dihitung lagi."
+          "voidedNotice": "Catatan ini dibatalkan dan tidak dihitung lagi.",
+          "proofRequired": "Wajib: unggah foto bukti dulu sebelum menyimpan."
         },
         "emptyBalance": "Kosong",
         "countNow": "Hitung uang sekarang",
         "balanceAfter": "Sisa: {amount}",
         "periodAll": "Semua tanggal",
         "searchPlaceholder": "Cari keterangan…",
-        "countShort": "Hitung"
+        "countShort": "Hitung",
+        "deposit": {
+          "select": "Pilih untuk disetor ke bank",
+          "selected": "{count} dipilih · {amount}",
+          "clear": "Kosongkan",
+          "action": "Setor ke bank",
+          "otherProperty": "Setoran hanya bisa dari satu properti",
+          "deposited": "Sudah disetor",
+          "carried": "{count, plural, other {# catatan disetor}}",
+          "dialogTitle": "Setor ke bank",
+          "dialogDescription": "Uang tunai yang dipilih keluar dari laci dan otomatis dicatat sebagai uang masuk di Rekening bank.",
+          "total": "Total disetor",
+          "entries": "{count, plural, other {# catatan}}",
+          "date": "Tanggal setor",
+          "note": "Catatan (opsional)",
+          "slip": "Foto bukti setor",
+          "slipHint": "Wajib — foto slip setoran dari bank.",
+          "confirm": "Setor {amount}",
+          "done": "Setoran dicatat dan masuk ke Rekening bank"
+        }
       },
       "activity": {
         "title": "Riwayat perubahan",
@@ -2321,10 +2367,54 @@
         },
         "roles": {
           "superadmin": "Pemilik",
-          "admin": "Staf"
+          "admin": "Staf",
+          "finance": "Keuangan"
         },
         "today": "Hari ini",
         "yesterday": "Kemarin"
+      },
+      "recap": {
+        "title": "Rekapan",
+        "hint": "Tutup periode pembukuan untuk merangkum dan menyimpannya terpisah. Jurnal di atas lalu hanya menampilkan periode yang masih berjalan.",
+        "openSince": "Periode berjalan sejak {date}. Periode sebelumnya tersimpan di bawah.",
+        "empty": "Belum ada rekapan.",
+        "create": "Buat rekapan",
+        "createTitle": "Buat rekapan",
+        "createDescription": "Pilih rentang tanggal. Sistem merangkum semua transaksi di periode ini dan memisahkannya dari jurnal.",
+        "from": "Dari tanggal",
+        "fromFixed": "Otomatis: sehari setelah rekapan terakhir",
+        "to": "Sampai tanggal",
+        "confirm": "Simpan rekapan",
+        "created": "Rekapan disimpan",
+        "entries": "{count} transaksi",
+        "opening": "Saldo awal",
+        "closing": "Saldo akhir",
+        "income": "Uang masuk",
+        "expense": "Uang keluar",
+        "net": "Hasil bersih",
+        "breakdown": "Rincian",
+        "noEntries": "Tidak ada transaksi di periode ini.",
+        "view": "Lihat transaksi",
+        "delete": "Hapus rekapan",
+        "deleteConsequence": "Transaksinya tidak ikut terhapus — periode ini kembali tampil di jurnal.",
+        "deleted": "Rekapan dihapus",
+        "deleteFailed": "Gagal menghapus rekapan",
+        "createdBy": "Dibuat oleh {name} · {date}",
+        "showingOpen": "Menampilkan periode berjalan sejak {date}",
+        "period": "Periode",
+        "futureEnd": "Tanggal akhir tidak boleh melewati hari ini.",
+        "download": "Unduh PDF",
+        "generating": "Menyiapkan PDF…",
+        "downloadFailed": "Gagal membuat PDF",
+        "pdfTitleBank": "Rekapan Rekening Bank",
+        "pdfTitlePetty": "Rekapan Kas Kecil",
+        "pdfGenerated": "Dibuat {date} oleh {name}",
+        "pdfTransactions": "Transaksi",
+        "pdfDate": "Tanggal",
+        "pdfEntry": "Keterangan",
+        "pdfIn": "Masuk",
+        "pdfOut": "Keluar",
+        "pdfTotal": "Total"
       }
     },
     "mobile": {
@@ -2446,7 +2536,54 @@
       "copied": "Tersalin",
       "whatsapp": "Kirim lewat WhatsApp",
       "done": "Selesai",
-      "message": "Halo {name}, akun Cherry Sky Living Anda sudah dibuat.\n\nMasuk di: {url}\nNomor HP atau email: {login}\nKata sandi sementara: {password}\n\nMohon ganti kata sandi setelah masuk, dan jangan bagikan pesan ini."
+      "message": "Halo {name}, akun Cherry Sky Living Anda sudah dibuat.\n\nMasuk di: {url}\nNomor HP atau email: {login}\nKata sandi sementara: {password}\n\nMohon ganti kata sandi setelah masuk, dan jangan bagikan pesan ini.",
+      "messageAdmin": "Halo {name}, akun admin Cherry Sky Living Anda sudah dibuat.\n\nMasuk di: {url}\nEmail: {login}\nKata sandi sementara: {password}\n\nMohon ganti kata sandi setelah masuk, dan jangan bagikan pesan ini."
+    },
+    "access": {
+      "title": "Hak akses per peran",
+      "hint": "Atur halaman yang bisa dilihat atau diubah tiap peran staf. Pemilik selalu punya semua akses.",
+      "area": "Bagian",
+      "loadFailed": "Gagal memuat hak akses",
+      "saved": "Hak akses disimpan",
+      "saveFailed": "Gagal menyimpan hak akses",
+      "levels": {
+        "none": "Tanpa akses",
+        "data": "Data saja",
+        "view": "Hanya lihat",
+        "edit": "Bisa ubah"
+      },
+      "areas": {
+        "overview": "Dasbor",
+        "inventory": "Properti & kamar",
+        "leases": "Sewa & perpanjangan",
+        "users": "Penyewa",
+        "bookkeeping": "Rekening bank",
+        "pettyCash": "Kas kecil"
+      },
+      "areaHints": {
+        "overview": "Ringkasan, arus kas, dan calon penyewa",
+        "inventory": "Kost, tipe kamar, kamar, dan harga",
+        "leases": "Kontrak, tagihan, konfirmasi bayar, perpanjangan",
+        "users": "Akun dan data penyewa",
+        "bookkeeping": "Jurnal bank dan rekapan",
+        "pettyCash": "Uang tunai, hitung laci, dan rekapan"
+      },
+      "footnote": "Staf dan Riwayat perubahan hanya untuk pemilik. Perubahan berlaku dalam ±1 menit untuk staf yang sedang masuk.",
+      "noAccessTitle": "Anda tidak punya akses ke halaman ini",
+      "noAccessHint": "Minta pemilik membuka akses lewat Staf → Hak akses per peran. Halaman yang bisa Anda buka:",
+      "levelHints": {
+        "none": "Menu tidak muncul",
+        "data": "Halaman tidak muncul, tapi datanya bisa dipakai di halaman lain",
+        "view": "Bisa membuka, tidak bisa mengubah",
+        "edit": "Bisa membuka dan mengubah"
+      },
+      "resetDefaults": "Kembalikan bawaan",
+      "isDefault": "Sesuai bawaan",
+      "changed": "belum disimpan",
+      "unsaved": "{count, plural, other {# perubahan belum disimpan}}",
+      "discard": "Batalkan",
+      "save": "Simpan perubahan",
+      "saving": "Menyimpan…"
     }
   },
   "tenant": {
@@ -2564,7 +2701,7 @@
           "titleReview": "Pembayaran sedang ditinjau",
           "titlePaid": "Sewa ini sudah lunas",
           "hintDue": "Bayar total di bawah untuk periode sewa ini. Denda berlaku setelah tanggal jatuh tempo.",
-          "hintOverdue": "Pembayaran ini terlambat {days} hari. Total di bawah sudah termasuk denda yang terakumulasi.",
+          "hintOverdue": "Pembayaran ini sudah lewat jatuh tempo. Total di bawah sudah termasuk denda.",
           "hintReview": "Pembayaran Anda sedang dicek oleh kantor. Total tetap menampilkan denda yang terakumulasi sampai dikonfirmasi.",
           "hintPaid": "Tidak ada pembayaran lanjutan untuk periode sewa ini.",
           "totalToPay": "Total yang harus dibayar",
@@ -2588,6 +2725,7 @@
           "paidOn": "Dibayar {date}",
           "statusPaid": "Lunas",
           "statusUnpaid": "Belum bayar",
+          "statusPending": "Tertunda",
           "statusReview": "Sedang dicek",
           "feeWaived": "denda dibebaskan",
           "lateFee": "denda {amount}",
@@ -2755,17 +2893,17 @@
         "paid": "Lunas",
         "review": "Sedang dicek",
         "due": "Jatuh tempo",
-        "upcoming": "{count, plural, one {Jatuh tempo besok} other {Jatuh tempo # hari lagi}}"
+        "upcoming": "{count, plural, one {Jatuh tempo besok} other {Jatuh tempo # hari lagi}}",
+        "hold": "Ditunda"
       },
-      "rent": "Sewa",
-      "lateFeeLabel": "Denda",
       "moveIn": "Masuk",
       "moveOut": "Keluar",
       "help": {
         "title": "Butuh bantuan?",
         "body": "Ada pertanyaan soal kamar, tagihan, atau perbaikan? Kirim pesan ke pengelola lewat WhatsApp."
       },
-      "waProofNoDate": "Halo Cherry Sky Living, saya {name}, penghuni kamar {unit} di {property}.\n\nSaya sudah membayar {amount}. Bukti transfer saya kirim setelah pesan ini.\n\nMohon dicek dan dikonfirmasi."
+      "waProofNoDate": "Halo Cherry Sky Living, saya {name}, penghuni kamar {unit} di {property}.\n\nSaya sudah membayar {amount}. Bukti transfer saya kirim setelah pesan ini.\n\nMohon dicek dan dikonfirmasi.",
+      "rentPlusFee": "Sewa {rent} + denda {fee}"
     },
     "mobile": {
       "home": "Beranda",
@@ -2803,6 +2941,56 @@
       "reminderBody": "Pengelola perlu foto identitas setiap penghuni. Hanya butuh 1 menit.",
       "reminderRejectedTitle": "Foto identitas perlu diganti",
       "reminderRejectedBody": "Pengelola minta foto ulang. Ketuk untuk melihat alasannya."
+    },
+    "account": {
+      "activateTitle": "Atur kata sandi",
+      "activateSubtitle": "Pertama kali masuk atau lupa kata sandi? Masukkan nomor HP yang terdaftar di kost.",
+      "phoneLabel": "Nomor telepon",
+      "next": "Lanjut",
+      "checking": "Memeriksa…",
+      "changePhone": "Ganti nomor",
+      "needsEmailHint": "Akun Anda belum punya email. Masukkan email aktif — kami kirim tautan untuk konfirmasi dan membuat kata sandi. Email ini juga dipakai jika nanti Anda lupa kata sandi.",
+      "emailLabel": "Email",
+      "emailPlaceholder": "anda@contoh.com",
+      "hasEmailHint": "Kami akan mengirim tautan untuk membuat kata sandi baru ke {email}.",
+      "send": "Kirim tautan",
+      "sending": "Mengirim…",
+      "sentTitle": "Cek email Anda",
+      "sentSubtitle": "Tautan untuk membuat kata sandi sudah dikirim.",
+      "sentBody": "Kami mengirim tautan ke {email}. Buka dalam 1 jam untuk membuat kata sandi. Tidak ada di kotak masuk? Cek folder spam.",
+      "resend": "Kirim ulang",
+      "resendIn": "Kirim ulang dalam {seconds} dtk",
+      "notFound": "Nomor ini belum terdaftar. Pakai nomor yang Anda berikan ke pengelola kost, atau chat kami di WhatsApp.",
+      "emailTaken": "Email ini sudah dipakai akun lain. Pakai email lain.",
+      "tooSoon": "Tunggu sebentar sebelum meminta email lagi.",
+      "invalid": "Periksa lagi nomor atau email Anda.",
+      "failed": "Gagal mengirim. Coba lagi.",
+      "backToLogin": "Kembali ke halaman masuk",
+      "setTitle": "Buat kata sandi",
+      "setSubtitle": "Minimal 8 karakter. Setelah ini Anda langsung masuk.",
+      "passwordLabel": "Kata sandi baru",
+      "confirmLabel": "Ulangi kata sandi",
+      "tooShort": "Minimal 8 karakter.",
+      "mismatch": "Kata sandi tidak sama.",
+      "save": "Simpan & masuk",
+      "saving": "Menyimpan…",
+      "expired": "Tautan ini sudah kedaluwarsa atau sudah dipakai.",
+      "requestNew": "Minta tautan baru",
+      "conflict": "Akun ini sudah punya email, atau email ini sudah dipakai akun lain. Minta tautan baru.",
+      "saved": "Kata sandi disimpan. Selamat datang!",
+      "savedSignIn": "Kata sandi disimpan. Silakan masuk."
+    },
+    "lateFee": {
+      "lateTitle": "Terlambat {count} hari",
+      "lateBody": "Denda bertambah {perDay} setiap hari sampai tagihan lunas. Bayar hari ini supaya tidak bertambah lagi.",
+      "lateBodyNoFee": "Tagihan ini sudah lewat jatuh tempo. Mohon segera dibayar.",
+      "maths": "{count, plural, other {# hari}} × {perDay}",
+      "holdTitle": "Denda dihentikan sementara",
+      "holdBody": "Pengelola menunda tagihan ini, jadi tidak ada denda yang bertambah selama ditunda.",
+      "holdBodyFee": "Pengelola menunda tagihan ini, jadi denda tidak bertambah selama ditunda. Denda {amount} yang sudah ada tetap ditagihkan.",
+      "soonToday": "Jatuh tempo hari ini",
+      "soonTitle": "{count, plural, other {Jatuh tempo # hari lagi}}",
+      "soonBody": "Bayar paling lambat {date}. Setelah itu, denda {perDay} per hari mulai berlaku."
     }
   },
   "location": {

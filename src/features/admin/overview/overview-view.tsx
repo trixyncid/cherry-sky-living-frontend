@@ -2,8 +2,10 @@
 
 import { useLocale, useTranslations } from "next-intl";
 import { useMemo, useState } from "react";
+import { BrandMark } from "@/components/shared/BrandMark";
 import { Icon } from "@/components/shared/Icon";
 import { AdminAlert } from "@/features/admin/components/admin-alert";
+import { AdminDateRangePicker } from "@/features/admin/components/admin-field";
 import { useAdminShell } from "@/features/admin/components/admin-shell-context";
 import { PropertyFilter } from "@/features/admin/components/property-filter";
 import { LeaseStandingBadge } from "@/features/admin/components/status-badge";
@@ -12,8 +14,13 @@ import { useAdminPropertyFilter } from "@/features/admin/hooks/use-admin-propert
 import {
   useAdminDashboard,
   useLeases,
+  useLedgerEntries,
 } from "@/features/admin/hooks/use-admin-queries";
-import { formatDate, formatIdrCompact } from "@/features/admin/lib/format";
+import {
+  formatDate,
+  formatIdrCompact,
+  toDateInputValue,
+} from "@/features/admin/lib/format";
 import { buildViewLeaseHref } from "@/features/admin/units/lib/lease-links";
 import { Link } from "@/i18n/routing";
 import { useKosts } from "@/lib/hooks/use-kost-data";
@@ -70,12 +77,25 @@ export function OverviewView() {
     useAdminPropertyFilter();
   const [series, setSeries] = useState<"income" | "expense">("income");
   const [queueTab, setQueueTab] = useState<QueueTab>("all");
+  // Arus kas period; the default (no dates) is the last 6 months from the dashboard.
+  const [flowFrom, setFlowFrom] = useState("");
+  const [flowTo, setFlowTo] = useState("");
+  const periodOn = Boolean(flowFrom && flowTo && flowFrom <= flowTo);
+  const periodEntries = useLedgerEntries(
+    {
+      propertyId: propertyFilter || undefined,
+      startDate: flowFrom,
+      endDate: flowTo,
+    },
+    periodOn,
+  );
 
   const dashboard = useAdminDashboard(propertyFilter || undefined);
   const leasesQuery = useLeases(
     propertyFilter ? { propertyId: propertyFilter } : undefined,
   );
-  const { data: kosts = [] } = useKosts();
+  const kostsQuery = useKosts();
+  const kosts = kostsQuery.data ?? [];
   const data = dashboard.data;
   const loading = dashboard.isLoading;
 
@@ -128,10 +148,26 @@ export function OverviewView() {
   const tabQueue = queue.filter(({ kind }) => inTab(queueTab, kind));
   const visibleQueue = tabQueue.slice(0, 4);
   const lastMonth = months.at(-1);
-  const seriesBars = months.slice(-6).map((m) => ({
+  const periodMonths = useMemo(
+    () =>
+      periodOn
+        ? bucketByMonth(
+            (periodEntries.data?.data ?? []).filter((e) => !e.reversedAt),
+            flowFrom,
+            flowTo,
+          )
+        : [],
+    [periodOn, periodEntries.data, flowFrom, flowTo],
+  );
+  const seriesBars = (periodOn ? periodMonths : months.slice(-6)).map((m) => ({
     month: m.month,
     value: series === "income" ? m.income : m.expense,
   }));
+  const periodTotal = periodMonths.reduce(
+    (sum, m) => sum + (series === "income" ? m.income : m.expense),
+    0,
+  );
+  const flowLoading = periodOn ? periodEntries.isLoading : loading;
 
   const leases = [...(leasesQuery.data ?? [])]
     .sort((a, b) => b.createdAt.localeCompare(a.createdAt))
@@ -166,6 +202,17 @@ export function OverviewView() {
     }
     return td("endsOn", { date: formatDate(lease.endDate, locale) });
   };
+
+  // Hold the page until the first load is complete; later refetches (e.g. a
+  // property filter change) keep the page and use the in-place loaders.
+  const [ready, setReady] = useState(false);
+  const firstLoadDone =
+    isClient &&
+    !dashboard.isLoading &&
+    !leasesQuery.isLoading &&
+    !kostsQuery.isLoading;
+  if (firstLoadDone && !ready) setReady(true);
+  if (!ready) return <DashboardLoading label={t("preparing")} />;
 
   return (
     <div className="space-y-5">
@@ -271,21 +318,58 @@ export function OverviewView() {
             </p>
           ) : (
             <>
-              <Segmented
-                label={td("attention")}
-                value={queueTab}
-                onChange={setQueueTab}
-                options={(
+              <div
+                role="tablist"
+                aria-label={td("attention")}
+                className="grid grid-cols-3 gap-1 rounded-2xl border border-line bg-hover p-1"
+              >
+                {(
                   [
                     ["all", td("tabAll")],
                     ["payments", td("tabPayments")],
                     ["renewals", td("tabRenewals")],
                   ] as const
-                ).map(([id, label]) => ({
-                  id,
-                  label: `${label} ${queueCount(id)}`,
-                }))}
-              />
+                ).map(([id, label]) => {
+                  const active = queueTab === id;
+                  const count = queueCount(id);
+                  return (
+                    <button
+                      key={id}
+                      type="button"
+                      role="tab"
+                      aria-selected={active}
+                      onClick={() => setQueueTab(id)}
+                      className={cn(
+                        "flex min-w-0 flex-col items-center justify-center rounded-xl px-1 py-2 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand",
+                        active
+                          ? "bg-white shadow-[0_1px_3px_rgb(22_16_38/0.18)]"
+                          : "hover:bg-white/60",
+                      )}
+                    >
+                      <span
+                        className={cn(
+                          "font-[family-name:var(--font-outfit)] text-lg leading-none tabular-nums",
+                          active
+                            ? "text-fg"
+                            : count > 0
+                              ? "text-fg-2"
+                              : "text-fg-faint",
+                        )}
+                      >
+                        {count}
+                      </span>
+                      <span
+                        className={cn(
+                          "mt-1 w-full truncate text-center text-xs",
+                          active ? "font-medium text-fg" : "text-fg-muted",
+                        )}
+                      >
+                        {label}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
               {visibleQueue.length === 0 ? (
                 <p className="py-2 text-sm text-fg-muted">{td("nothing")}</p>
               ) : (
@@ -360,31 +444,55 @@ export function OverviewView() {
                 <h2 id="cashflow-title" className="text-lg text-fg">
                   {td("cashflow")}
                 </h2>
-                <p className="text-sm text-fg-muted">{td("last6")}</p>
+                <p className="text-sm text-fg-muted">
+                  {periodOn
+                    ? `${formatDate(flowFrom, locale)} – ${formatDate(flowTo, locale)}`
+                    : td("last6")}
+                </p>
               </div>
-              <Segmented
-                label={td("cashflow")}
-                value={series}
-                onChange={setSeries}
-                options={[
-                  { id: "income", label: td("income") },
-                  { id: "expense", label: td("expenses") },
-                ]}
-              />
+              <div className="flex flex-wrap items-center gap-2">
+                <AdminDateRangePicker
+                  from={flowFrom}
+                  to={flowTo}
+                  onChange={({ from, to }) => {
+                    setFlowFrom(from);
+                    setFlowTo(to);
+                  }}
+                  placeholder={td("flowPeriod")}
+                  className="w-60"
+                />
+                <Segmented
+                  label={td("cashflow")}
+                  value={series}
+                  onChange={setSeries}
+                  options={[
+                    { id: "income", label: td("income") },
+                    { id: "expense", label: td("expenses") },
+                  ]}
+                />
+              </div>
             </div>
             <div>
               <p className="text-sm text-fg-muted">
-                {series === "income" ? td("collectedOf") : td("spentMonth")}
+                {periodOn
+                  ? series === "income"
+                    ? td("periodIncome")
+                    : td("periodExpense")
+                  : series === "income"
+                    ? td("collectedOf")
+                    : td("spentMonth")}
               </p>
               <p className="mt-1 font-[family-name:var(--font-outfit)] text-[clamp(1.75rem,2.4vw,2.25rem)] leading-tight tracking-[-0.02em] text-fg tabular-nums">
-                {loading
+                {flowLoading
                   ? "…"
                   : formatIdrCompact(
-                      series === "income"
-                        ? (collections?.monthIncome ?? 0)
-                        : (lastMonth?.expense ?? 0),
+                      periodOn
+                        ? periodTotal
+                        : series === "income"
+                          ? (collections?.monthIncome ?? 0)
+                          : (lastMonth?.expense ?? 0),
                     )}
-                {series === "income" ? (
+                {series === "income" && !periodOn ? (
                   <span className="ml-2 font-[family-name:var(--font-manrope)] text-base tracking-normal text-fg-muted">
                     {td("contracted", {
                       amount: formatIdrCompact(
@@ -559,4 +667,49 @@ function getGreeting(): string {
   if (hour < 12) return "morning";
   if (hour < 17) return "afternoon";
   return "evening";
+}
+
+/** Income / expense per Jakarta month, every month of the range included (empty ones as 0). */
+function bucketByMonth(
+  entries: { date: string; type: "income" | "expense"; amount: number }[],
+  from: string,
+  to: string,
+) {
+  const months = new Map<
+    string,
+    { month: string; income: number; expense: number }
+  >();
+  let [y, m] = from.split("-").map(Number) as [number, number];
+  const last = to.slice(0, 7);
+  for (;;) {
+    const key = `${y}-${String(m).padStart(2, "0")}`;
+    months.set(key, { month: key, income: 0, expense: 0 });
+    if (key >= last) break;
+    m += 1;
+    if (m > 12) {
+      m = 1;
+      y += 1;
+    }
+  }
+  for (const e of entries) {
+    // Stored as Jakarta midnight (UTC the day before), so key by the Jakarta day.
+    const bucket = months.get(toDateInputValue(e.date).slice(0, 7));
+    if (bucket) bucket[e.type] += e.amount;
+  }
+  return [...months.values()];
+}
+
+function DashboardLoading({ label }: { label: string }) {
+  return (
+    <output
+      aria-live="polite"
+      className="flex min-h-[60vh] flex-col items-center justify-center gap-5"
+    >
+      <BrandMark className="size-16 animate-pulse motion-reduce:animate-none" />
+      <div className="h-1 w-40 overflow-hidden rounded-full bg-brand-soft">
+        <div className="h-full w-1/3 animate-[dashboard-load_1.2s_ease-in-out_infinite] rounded-full bg-brand motion-reduce:w-full motion-reduce:animate-none" />
+      </div>
+      <p className="text-sm text-fg-muted">{label}</p>
+    </output>
+  );
 }

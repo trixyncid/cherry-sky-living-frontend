@@ -3,15 +3,6 @@
 import { useLocale, useTranslations } from "next-intl";
 import { useCallback, useMemo, useState } from "react";
 import { Icon } from "@/components/shared/Icon";
-import { Button } from "@/components/ui/button";
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog";
 import { AdminAlert } from "@/features/admin/components/admin-alert";
 import { AdminSelect } from "@/features/admin/components/admin-field";
 import { AdminPageHeader } from "@/features/admin/components/admin-page-header";
@@ -19,14 +10,9 @@ import { AdminPagination } from "@/features/admin/components/admin-pagination";
 import { useAdminShell } from "@/features/admin/components/admin-shell-context";
 import { AdminToolbar } from "@/features/admin/components/admin-toolbar";
 import { adminPageIcons } from "@/features/admin/constants/nav-items";
-import { AdminDeleteDialog } from "@/features/admin/crud/admin-delete-dialog";
 import { getStaffUserSortValue } from "@/features/admin/crud/admin-table-sort";
 import { useClientTable } from "@/features/admin/crud/use-client-table";
-import { useDeleteDialog } from "@/features/admin/crud/use-delete-dialog";
-import {
-  useStaffUserMutations,
-  useStaffUsers,
-} from "@/features/admin/hooks/use-admin-queries";
+import { useStaffUsers } from "@/features/admin/hooks/use-admin-queries";
 import {
   EmptyPanel,
   panel,
@@ -34,37 +20,43 @@ import {
 } from "@/features/admin/inventory/inventory-kit";
 import { getErrorMessage } from "@/features/admin/lib/errors";
 import { formatDate } from "@/features/admin/lib/format";
-import {
-  showApiError,
-  showApiSuccess,
-} from "@/features/admin/lib/show-api-error";
 import { Avatar, StatusDot } from "@/features/admin/operations/ops-kit";
-import { StaffResetPasswordDialog } from "@/features/admin/staff/staff-reset-password-dialog";
+import { RolePermissionsPanel } from "@/features/admin/staff/role-permissions-panel";
 import { Link } from "@/i18n/routing";
-import { ApiError } from "@/lib/api/errors";
 import type { StaffUser } from "@/lib/types/admin";
 import { UserRole } from "@/lib/types/auth";
 import { cn } from "@/lib/utils";
 
 const BASE = "/admin/staff";
 
+const ROLES = ["superadmin", "admin", "finance"] as const;
+
+const ROLE_ICON = {
+  superadmin: "shield_person",
+  admin: "badge",
+  finance: "payments",
+} as const;
+
 export function StaffList() {
   const t = useTranslations("admin.crud");
   const tp = useTranslations("admin.pages.staff");
+  const tt = useTranslations("admin.toolbar");
+  const to = useTranslations("admin.pages.operations");
+  const locale = useLocale();
   const { user: currentUser } = useAdminShell();
+  const isSuperadmin = currentUser.role === UserRole.SUPERADMIN;
   const [search, setSearch] = useState("");
-  const [resetUser, setResetUser] = useState<StaffUser | null>(null);
-  const [toggleUser, setToggleUser] = useState<StaffUser | null>(null);
-  const deleteDialog = useDeleteDialog<StaffUser>();
   const { data = [], isLoading, error } = useStaffUsers(search || undefined);
-  const mutations = useStaffUserMutations();
 
+  // Role first, then name, so a page never splits a role group out of order.
   const getSortValue = useCallback(
-    (item: StaffUser, key: string) => getStaffUserSortValue(item, key),
+    (item: StaffUser, key: string) =>
+      key === "group"
+        ? `${ROLES.indexOf(item.role)} ${item.name.toLocaleLowerCase()}`
+        : getStaffUserSortValue(item, key),
     [],
   );
 
-  const tt = useTranslations("admin.toolbar");
   const [roleFilter, setRoleFilter] = useState<"" | StaffUser["role"]>("");
   const [activeFilter, setActiveFilter] = useState<"" | "active" | "inactive">(
     "",
@@ -78,59 +70,12 @@ export function StaffList() {
       ),
     [data, roleFilter, activeFilter],
   );
+  // One source for every count on the page: what the search + filters show.
+  const countOf = (role: StaffUser["role"]) =>
+    visible.filter((u) => u.role === role).length;
 
   const { page, setPage, pageData, total, pageSize, setPageSize } =
-    useClientTable(visible, getSortValue, { defaultSortKey: "name" });
-
-  async function confirmToggleActive() {
-    if (!toggleUser) return;
-    const nextActive = !toggleUser.isActive;
-    try {
-      await mutations.setActive.mutateAsync({
-        id: toggleUser.id,
-        isActive: nextActive,
-      });
-      showApiSuccess(
-        nextActive ? tp("activateSuccess") : tp("deactivateSuccess"),
-      );
-      setToggleUser(null);
-    } catch (err) {
-      const msg =
-        err instanceof ApiError && err.code === "CONFLICT"
-          ? tp("deactivateBlocked")
-          : err instanceof ApiError && err.code === "FORBIDDEN"
-            ? tp("forbiddenAction")
-            : getErrorMessage(err, t("saveFailed"));
-      showApiError(err, msg);
-    }
-  }
-
-  async function confirmDelete() {
-    if (!deleteDialog.item) return;
-    try {
-      await mutations.remove.mutateAsync(deleteDialog.item.id);
-      showApiSuccess(t("deleted"));
-      deleteDialog.close();
-    } catch (err) {
-      const msg =
-        err instanceof ApiError && err.code === "CONFLICT"
-          ? err.message.toLowerCase().includes("last superadmin")
-            ? tp("deleteLastSuperadminBlocked")
-            : tp("deleteBlocked")
-          : err instanceof ApiError && err.code === "FORBIDDEN"
-            ? tp("forbiddenAction")
-            : err instanceof ApiError && err.code === "BAD_REQUEST"
-              ? tp("deleteSelfBlocked")
-              : getErrorMessage(err, t("deleteFailed"));
-      showApiError(err, msg);
-    }
-  }
-
-  const pending = mutations.setActive.isPending;
-  const deletePending = mutations.remove.isPending;
-  const isSuperadmin = currentUser.role === UserRole.SUPERADMIN;
-  const to = useTranslations("admin.pages.operations");
-  const locale = useLocale();
+    useClientTable(visible, getSortValue, { defaultSortKey: "group" });
 
   return (
     <>
@@ -178,6 +123,7 @@ export function StaffList() {
                     <option value="">{tt("all")}</option>
                     <option value="superadmin">{tp("roles.superadmin")}</option>
                     <option value="admin">{tp("roles.admin")}</option>
+                    <option value="finance">{tp("roles.finance")}</option>
                   </AdminSelect>
                 ),
               },
@@ -214,22 +160,22 @@ export function StaffList() {
           ) : visible.length === 0 ? (
             <EmptyPanel icon={adminPageIcons.staff} title={tp("empty")} />
           ) : (
-            (["superadmin", "admin"] as const).map((role) => {
+            ROLES.map((role) => {
               const members = pageData.filter((u) => u.role === role);
               if (members.length === 0) return null;
               return (
                 <section key={role}>
-                  <h3 className="mb-3 flex items-center gap-2 text-[15px] font-medium text-fg">
+                  <h2 className="mb-3 flex items-center gap-2 text-[15px] font-medium text-fg">
                     <Icon
-                      name={role === "superadmin" ? "shield_person" : "badge"}
+                      name={ROLE_ICON[role]}
                       size={18}
                       className="text-brand"
                     />
                     {tp(`roles.${role}`)}
                     <span className="rounded-full bg-white px-2 py-0.5 text-sm font-normal text-fg-muted">
-                      {members.length}
+                      {countOf(role)}
                     </span>
-                  </h3>
+                  </h2>
                   <div className="grid gap-3 sm:grid-cols-2">
                     {members.map((user) => {
                       const isSelf = user.id === currentUser.id;
@@ -278,49 +224,13 @@ export function StaffList() {
                             </div>
                           </div>
                           {isSuperadmin ? (
-                            <div className="flex items-center gap-2 border-t border-line pt-3">
-                              <Link
-                                href={`${BASE}/${user.id}/edit`}
-                                className="inline-flex h-10 flex-1 items-center justify-center gap-1.5 rounded-md border border-line bg-white px-4 text-sm font-medium text-fg hover:border-brand-line hover:text-brand"
-                              >
-                                <Icon name="edit" size={16} />
-                                {t("editTitle")}
-                              </Link>
-                            </div>
-                          ) : null}
-                          {isSuperadmin ? (
-                            <div className="flex flex-wrap gap-x-4 gap-y-1 text-sm">
-                              <button
-                                type="button"
-                                onClick={() => setResetUser(user)}
-                                className="font-medium text-fg-2 underline-offset-4 hover:text-brand hover:underline"
-                              >
-                                {tp("resetPassword")}
-                              </button>
-                              {/* Your own account: these would lock you out. */}
-                              {!isSelf ? (
-                                <>
-                                  <button
-                                    type="button"
-                                    onClick={() => setToggleUser(user)}
-                                    className="font-medium text-fg-2 underline-offset-4 hover:text-brand hover:underline"
-                                  >
-                                    {user.isActive
-                                      ? tp("deactivate")
-                                      : tp("activate")}
-                                  </button>
-                                  <button
-                                    type="button"
-                                    onClick={() =>
-                                      deleteDialog.openDelete(user)
-                                    }
-                                    className="font-medium text-danger underline-offset-4 hover:underline"
-                                  >
-                                    {tp("deleteAccount")}
-                                  </button>
-                                </>
-                              ) : null}
-                            </div>
+                            <Link
+                              href={`${BASE}/${user.id}/edit`}
+                              className="inline-flex h-10 items-center justify-center gap-1.5 rounded-md border border-line bg-white px-4 text-sm font-medium text-fg hover:border-brand-line hover:text-brand"
+                            >
+                              <Icon name="edit" size={16} />
+                              {tp("manage")}
+                            </Link>
                           ) : null}
                         </article>
                       );
@@ -344,22 +254,19 @@ export function StaffList() {
         </div>
 
         {/* Who can do what */}
-        <aside className="h-fit rounded-lg bg-ink p-5 text-white lg:sticky lg:top-0">
+        <aside className="h-fit rounded-lg bg-ink p-5 text-white">
           <p className="text-sm text-white/70">{to("rolesGuide")}</p>
           <ul className="mt-3 space-y-3">
-            {(["superadmin", "admin"] as const).map((role) => (
+            {ROLES.map((role) => (
               <li
                 key={role}
                 className="rounded-2xl border border-white/10 bg-white/[0.06] p-4"
               >
                 <p className="flex items-center gap-2 font-medium">
-                  <Icon
-                    name={role === "superadmin" ? "shield_person" : "badge"}
-                    size={18}
-                  />
+                  <Icon name={ROLE_ICON[role]} size={18} />
                   {tp(`roles.${role}`)}
                   <span className="ml-auto text-sm tabular-nums text-white/70">
-                    {data.filter((u) => u.role === role).length}
+                    {countOf(role)}
                   </span>
                 </p>
                 <p className="mt-1.5 text-sm text-white/75">
@@ -374,61 +281,7 @@ export function StaffList() {
         </aside>
       </div>
 
-      <StaffResetPasswordDialog
-        user={resetUser}
-        open={resetUser !== null}
-        onOpenChange={(open) => !open && setResetUser(null)}
-      />
-
-      <Dialog
-        open={toggleUser !== null}
-        onOpenChange={(open) => !open && setToggleUser(null)}
-      >
-        <DialogContent showCloseButton={!pending}>
-          <DialogHeader>
-            <DialogTitle>
-              {toggleUser?.isActive
-                ? tp("deactivateTitle")
-                : tp("activateTitle")}
-            </DialogTitle>
-            <DialogDescription>
-              {toggleUser?.isActive
-                ? tp("deactivateDescription", { name: toggleUser?.name ?? "" })
-                : tp("activateDescription", { name: toggleUser?.name ?? "" })}
-            </DialogDescription>
-          </DialogHeader>
-          <DialogFooter>
-            <Button
-              type="button"
-              variant="outline"
-              disabled={pending}
-              onClick={() => setToggleUser(null)}
-            >
-              {t("cancel")}
-            </Button>
-            <Button
-              type="button"
-              variant={toggleUser?.isActive ? "destructive" : "default"}
-              disabled={pending || !toggleUser}
-              onClick={() => void confirmToggleActive()}
-            >
-              {pending
-                ? t("saving")
-                : toggleUser?.isActive
-                  ? tp("deactivate")
-                  : tp("activate")}
-            </Button>
-          </DialogFooter>
-        </DialogContent>
-      </Dialog>
-
-      <AdminDeleteDialog
-        open={deleteDialog.open}
-        onOpenChange={(open) => !open && deleteDialog.close()}
-        itemName={deleteDialog.item?.name ?? ""}
-        onConfirm={confirmDelete}
-        pending={deletePending}
-      />
+      {isSuperadmin ? <RolePermissionsPanel /> : null}
     </>
   );
 }

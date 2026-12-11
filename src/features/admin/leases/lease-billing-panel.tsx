@@ -93,6 +93,7 @@ export function LeaseBillingPanel({ lease }: { lease: Lease }) {
   const [selected, setSelected] = useState<Set<string>>(new Set());
   const [payOpen, setPayOpen] = useState(false);
   const [waiveFor, setWaiveFor] = useState<LeaseInvoice | null>(null);
+  const [holdFor, setHoldFor] = useState<LeaseInvoice | null>(null);
   const [switchTo, setSwitchTo] = useState<LeaseBillingCycle | null>(null);
   const [menuFor, setMenuFor] = useState<string | null>(null);
 
@@ -358,6 +359,14 @@ export function LeaseBillingPanel({ lease }: { lease: Lease }) {
                         </a>
                       ) : null}
                     </div>
+                    {inv.status === "pending" && inv.pendingReason ? (
+                      <p className="mt-2 rounded-lg bg-brand-soft px-3 py-2 text-xs text-fg-2">
+                        <span className="font-medium text-brand">
+                          {t("pendingReason")}
+                        </span>{" "}
+                        {inv.pendingReason}
+                      </p>
+                    ) : null}
                   </div>
                   <Popover
                     open={menuFor === inv.id}
@@ -397,6 +406,19 @@ export function LeaseBillingPanel({ lease }: { lease: Lease }) {
                           {t("markUnpaid")}
                         </button>
                       )}
+                      <button
+                        type="button"
+                        className={menuItem}
+                        onClick={() => {
+                          setMenuFor(null);
+                          setHoldFor(inv);
+                        }}
+                      >
+                        <Icon name="pause_circle" size={17} />
+                        {inv.status === "pending"
+                          ? t("editPendingReason")
+                          : t("markPending")}
+                      </button>
                       {canWaive ? (
                         <button
                           type="button"
@@ -469,6 +491,13 @@ export function LeaseBillingPanel({ lease }: { lease: Lease }) {
         lease={lease}
         invoice={waiveFor}
         onClose={() => setWaiveFor(null)}
+      />
+
+      <PendingDialog
+        key={holdFor?.id ?? "none"}
+        lease={lease}
+        invoice={holdFor}
+        onClose={() => setHoldFor(null)}
       />
 
       <Dialog
@@ -838,6 +867,79 @@ function WaiveFeeDialog({
             onClick={() => void submit()}
           >
             {tw("confirm")}
+          </button>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
+  );
+}
+
+/** Put a bill on hold (or edit why it is on hold): a reason is required. */
+function PendingDialog({
+  lease,
+  invoice,
+  onClose,
+}: {
+  lease: Lease;
+  invoice: LeaseInvoice | null;
+  onClose: () => void;
+}) {
+  const t = useTranslations("admin.pages.leases.billing");
+  const tp = useTranslations("admin.pages.leases.billing.pendingDialog");
+  const tc = useTranslations("admin.crud");
+  const mutations = useLeaseMutations();
+  const [reason, setReason] = useState(invoice?.pendingReason ?? "");
+  const paid = invoice?.status === "paid";
+
+  async function submit() {
+    if (!invoice || !reason.trim()) return;
+    try {
+      await mutations.setInvoicePending.mutateAsync({
+        id: lease.id,
+        invoiceId: invoice.id,
+        status: "pending",
+        reason: reason.trim(),
+      });
+      showApiSuccess(t("updated"));
+      onClose();
+    } catch (err) {
+      showApiError(err, tc("saveFailed"));
+    }
+  }
+
+  return (
+    <Dialog open={invoice !== null} onOpenChange={(o) => !o && onClose()}>
+      <DialogContent>
+        <DialogHeader>
+          <DialogTitle>
+            {tp("title", { n: invoice?.sequence ?? 0 })}
+          </DialogTitle>
+          <DialogDescription>
+            {paid ? tp("bodyPaid") : tp("body")}
+          </DialogDescription>
+        </DialogHeader>
+        <AdminField label={tp("reason")} htmlFor="pending-reason" required>
+          <textarea
+            id="pending-reason"
+            className={cn(adminInputClassName, "h-auto min-h-24 py-2")}
+            placeholder={tp("reasonPlaceholder")}
+            value={reason}
+            maxLength={500}
+            required
+            onChange={(e) => setReason(e.target.value)}
+          />
+        </AdminField>
+        <DialogFooter>
+          <button type="button" className={secondaryBtn} onClick={onClose}>
+            {tc("cancel")}
+          </button>
+          <button
+            type="button"
+            className={primaryBtn}
+            disabled={!reason.trim() || mutations.setInvoicePending.isPending}
+            onClick={() => void submit()}
+          >
+            {tp("confirm")}
           </button>
         </DialogFooter>
       </DialogContent>
