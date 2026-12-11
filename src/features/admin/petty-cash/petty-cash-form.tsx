@@ -195,13 +195,23 @@ export function PettyCashForm({ id }: { id?: string }) {
         await mutations.update.mutateAsync({ id, ...payload });
         showApiSuccess(t("updated"));
       } else {
+        // The first photo is saved with the entry; any others upload on the edit page.
+        const [proof, ...files] = queue.items.map(({ file }) => file);
+        if (!proof) {
+          setFormError(tf("proofRequired"));
+          return;
+        }
         const created = await mutations.create.mutateAsync({
           ...payload,
           type: form.type,
           propertyId: form.propertyId,
+          file: proof,
         });
-        const files = queue.takeAll();
-        stashPendingUploads(`pettyCash:${created.id}`, files);
+        queue.takeAll();
+        stashPendingUploads(
+          `pettyCash:${created.id}`,
+          files.map((file) => ({ file })),
+        );
         showApiSuccess(
           files.length > 0
             ? ta("savedUploading", { count: files.length })

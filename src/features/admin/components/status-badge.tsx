@@ -61,6 +61,10 @@ const leaseStyles: Record<LeaseStatus, { pill: string; dot: string }> = {
     pill: "bg-danger-soft text-danger ring-danger/20",
     dot: "bg-danger",
   },
+  pending: {
+    pill: "bg-brand-soft text-brand ring-brand-line",
+    dot: "bg-brand",
+  },
   waiting_for_review: {
     pill: "bg-warning-soft text-warning ring-warning/25",
     dot: "bg-warning",
@@ -69,10 +73,11 @@ const leaseStyles: Record<LeaseStatus, { pill: string; dot: string }> = {
 
 const leaseLabelKeys: Record<
   LeaseStatus,
-  "statusPaid" | "statusUnpaid" | "statusReview"
+  "statusPaid" | "statusUnpaid" | "statusPending" | "statusReview"
 > = {
   paid: "statusPaid",
   unpaid: "statusUnpaid",
+  pending: "statusPending",
   waiting_for_review: "statusReview",
 };
 
@@ -142,6 +147,10 @@ const billingStyles: Record<LeaseBillingState, { pill: string; dot: string }> =
     overdue: {
       pill: "bg-danger-soft text-danger ring-danger/20",
       dot: "bg-danger",
+    },
+    pending: {
+      pill: "bg-brand-soft text-brand ring-brand-line",
+      dot: "bg-brand",
     },
     review: {
       pill: "bg-warning-soft text-warning ring-warning/25",

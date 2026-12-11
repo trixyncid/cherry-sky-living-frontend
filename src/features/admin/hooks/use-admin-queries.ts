@@ -26,6 +26,7 @@ import {
 import {
   countPettyCash,
   createPettyCashEntry,
+  depositPettyCash,
   getPettyCashEntry,
   listPettyCash,
   type PettyCashFilters,
@@ -44,6 +45,12 @@ import {
   listProperties,
   updateProperty,
 } from "@/lib/api/admin/properties";
+import {
+  createRecap,
+  deleteRecap,
+  listRecaps,
+  type RecapBook,
+} from "@/lib/api/admin/recaps";
 import {
   createStaffUser,
   deleteStaffUser,
@@ -372,7 +379,7 @@ export function useStaffUserMutations() {
         id: string;
         name: string;
         email: string;
-        role: "admin" | "superadmin";
+        role: "admin" | "superadmin" | "finance";
       }) => updateStaffUser(id, input),
       onSuccess: invalidate,
     }),
@@ -419,11 +426,13 @@ export function useLeaseMutations() {
         id,
         invoiceId,
         status,
+        reason,
       }: {
         id: string;
         invoiceId: string;
-        status: "unpaid" | "waiting_for_review";
-      }) => setLeaseInvoicePending(id, invoiceId, status),
+        status: "unpaid" | "pending" | "waiting_for_review";
+        reason?: string;
+      }) => setLeaseInvoicePending(id, invoiceId, status, reason),
       onSuccess: invalidate,
     }),
     setLateFeeWaiver: useMutation({
@@ -585,10 +594,52 @@ export function usePettyCashMutations() {
       onSuccess: invalidate,
     }),
     count: useMutation({ mutationFn: countPettyCash, onSuccess: invalidate }),
+    // Also posts bank income, so the journal and dashboard refresh too.
+    deposit: useMutation({
+      mutationFn: depositPettyCash,
+      onSuccess: () => {
+        invalidate();
+        void qc.invalidateQueries({ queryKey: adminKeys.ledgerEntries.all() });
+        void qc.invalidateQueries({ queryKey: adminKeys.dashboard.all() });
+      },
+    }),
     void: useMutation({
       mutationFn: ({ id, reason }: { id: string; reason?: string }) =>
         voidPettyCashEntry(id, reason),
+      onSuccess: () => {
+        invalidate();
+        // Voiding a deposit also reverses its bank income.
+        void qc.invalidateQueries({ queryKey: adminKeys.ledgerEntries.all() });
+        void qc.invalidateQueries({ queryKey: adminKeys.dashboard.all() });
+      },
+    }),
+  };
+}
+
+/** Nested under the book's own key, so entry changes refresh the recap totals too. */
+function recapKey(book: RecapBook) {
+  return book === "bank"
+    ? ([...adminKeys.ledgerEntries.all(), "recaps"] as const)
+    : ([...adminKeys.pettyCash.all(), "recaps"] as const);
+}
+
+export function useRecaps(book: RecapBook) {
+  return useQuery({
+    queryKey: recapKey(book),
+    queryFn: () => listRecaps(book),
+  });
+}
+
+export function useRecapMutations(book: RecapBook) {
+  const qc = useQueryClient();
+  const invalidate = () =>
+    void qc.invalidateQueries({ queryKey: recapKey(book) });
+  return {
+    create: useMutation({
+      mutationFn: (input: { startDate?: string; endDate: string }) =>
+        createRecap({ book, ...input }),
       onSuccess: invalidate,
     }),
+    remove: useMutation({ mutationFn: deleteRecap, onSuccess: invalidate }),
   };
 }

@@ -11,6 +11,7 @@ import { getErrorMessage } from "@/features/admin/lib/errors";
 import { formatDate, formatIdrTable } from "@/features/admin/lib/format";
 import { daysUntil, TermProgress } from "@/features/admin/operations/ops-kit";
 import { useIsClient } from "@/features/admin/overview/use-is-client";
+import { LateFeeNotice } from "@/features/tenant/components/late-fee-notice";
 import { useTenantShell } from "@/features/tenant/components/tenant-shell-context";
 import { useTenantLeases } from "@/features/tenant/hooks/use-tenant-queries";
 import { LeaseRenewalPrompt } from "@/features/tenant/leases/lease-renewal-prompt";
@@ -25,7 +26,7 @@ import { cn } from "@/lib/utils";
 import { generateWhatsAppURL } from "@/lib/utils/format";
 
 type Phase = "current" | "upcoming" | "past";
-type PayTone = "paid" | "review" | "late" | "due" | "upcoming";
+type PayTone = "paid" | "review" | "hold" | "late" | "due" | "upcoming";
 
 const CARD = cn(panel, "flex flex-col p-5 sm:p-7");
 const CARD_TITLE =
@@ -33,6 +34,7 @@ const CARD_TITLE =
 const TONE: Record<PayTone, string> = {
   paid: "bg-success-soft text-success",
   review: "bg-ih-gray text-fg-2",
+  hold: "bg-ih-gray text-fg-2",
   late: "bg-danger-soft text-danger",
   due: "bg-warning-soft text-warning",
   upcoming: "bg-ih-gray text-fg-2",
@@ -156,11 +158,13 @@ export function TenantHome() {
       ? "paid"
       : payment.status === "waiting_for_review"
         ? "review"
-        : payment.daysLate > 0
-          ? "late"
-          : dueIn !== null && dueIn > 0
-            ? "upcoming"
-            : "due";
+        : payment.onHold
+          ? "hold"
+          : payment.daysLate > 0
+            ? "late"
+            : dueIn !== null && dueIn > 0
+              ? "upcoming"
+              : "due";
   const toneLabel =
     tone === "late"
       ? t("lateBy", { count: payment.daysLate })
@@ -293,16 +297,22 @@ export function TenantHome() {
                 </p>
               ) : null}
               {lateFee > 0 ? (
-                <dl className="mt-4 space-y-1.5 rounded-2xl bg-ih-gray p-4 text-[14px]">
-                  <div className="flex justify-between">
-                    <dt className="text-fg-muted">{t("rent")}</dt>
-                    <dd className="tabular-nums">{idr(payment.amount)}</dd>
-                  </div>
-                  <div className="flex justify-between text-danger">
-                    <dt>{t("lateFeeLabel")}</dt>
-                    <dd className="tabular-nums">{idr(lateFee)}</dd>
-                  </div>
-                </dl>
+                <p className="mt-1 text-[14px] text-fg-muted tabular-nums">
+                  {t("rentPlusFee", {
+                    rent: idr(payment.amount),
+                    fee: idr(lateFee),
+                  })}
+                </p>
+              ) : null}
+              {tone !== "review" ? (
+                <LateFeeNotice
+                  className="mt-4"
+                  daysLate={payment.daysLate}
+                  lateFee={lateFee}
+                  perDay={lease.lateFeePerDay ?? 0}
+                  dueDate={payment.dueDate}
+                  onHold={payment.onHold}
+                />
               ) : null}
               <div className="mt-6">
                 {tone === "review" ? (

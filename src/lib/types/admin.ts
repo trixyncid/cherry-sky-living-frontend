@@ -1,6 +1,6 @@
 export type UnitStatus = "vacant" | "occupied";
 
-export type LeaseStatus = "paid" | "unpaid" | "waiting_for_review";
+export type LeaseStatus = "paid" | "unpaid" | "pending" | "waiting_for_review";
 
 export type LedgerEntryType = "income" | "expense";
 
@@ -208,7 +208,7 @@ export interface TenantUserDetail extends TenantUser {
 }
 
 export interface StaffUser extends UnitUserRef {
-  role: "admin" | "superadmin";
+  role: "admin" | "superadmin" | "finance";
   isActive: boolean;
   emailVerified: boolean;
   image: string | null;
@@ -283,6 +283,10 @@ export interface PettyCashEntry {
   invoiceId: string | null;
   reversedAt: string | null;
   voidReason: string | null;
+  /** Cash in: the bank deposit that carried it to the bank. */
+  depositId: string | null;
+  /** Deposits: how many cash-in rows they carried (0 for anything else). */
+  _count?: { depositedEntries: number };
   /** Box balance after this entry (list responses only). */
   balanceAfter?: number;
   property?: { id: string; name: string };
@@ -324,6 +328,8 @@ export interface LeaseInvoice {
   discount?: number;
   dueDate: string;
   status: LeaseInvoiceStatus;
+  /** Why the bill is on hold; set only while status is pending. */
+  pendingReason?: string | null;
   paidAt: string | null;
   /** Set once paid; cash → booked in the property's petty cash. */
   paymentMethod?: LeasePaymentMethod | null;
@@ -345,12 +351,13 @@ export interface LeaseInvoice {
 }
 
 /**
- * Where the tenant stands today: overdue · review (receipt to check) · due
+ * Where the tenant stands today: overdue · pending (on hold, with a reason) · review (receipt to check) · due
  * (due today) · current (paid so far, more bills to come) · paid (all bills)
  * · upcoming (nothing due yet).
  */
 export type LeaseBillingState =
   | "overdue"
+  | "pending"
   | "review"
   | "due"
   | "current"
@@ -447,6 +454,8 @@ export interface LedgerEntry {
   leaseId?: string | null;
   /** Set when a paid bill posted this row; the server refuses edits and deletes. */
   invoiceId?: string | null;
+  /** Posted by a petty cash bank deposit: changed by voiding that deposit. */
+  pettyCashDepositId?: string | null;
   /** Soft-void timestamp; excluded from income summaries when set. */
   reversedAt?: string | null;
   property?: Pick<Property, "id" | "name" | "city">;

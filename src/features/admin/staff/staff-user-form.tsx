@@ -3,6 +3,7 @@
 import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 import { Icon } from "@/components/shared/Icon";
+import { Skeleton } from "@/components/ui/skeleton";
 import { AccountCreatedDialog } from "@/features/admin/components/account-created-dialog";
 import { AdminAlert } from "@/features/admin/components/admin-alert";
 import {
@@ -42,8 +43,29 @@ import { useRouter } from "@/i18n/routing";
 import { ApiError } from "@/lib/api/errors";
 import type { StaffUser } from "@/lib/types/admin";
 import { UserRole } from "@/lib/types/auth";
+import { cn } from "@/lib/utils";
 
 const BASE = "/admin/staff";
+
+type FieldErrors = Partial<Record<"name" | "email" | "password", string>>;
+
+const fieldErrorsOf = (issues: { path: PropertyKey[]; message: string }[]) => {
+  const out: FieldErrors = {};
+  for (const i of issues) {
+    const key = i.path[0] as keyof FieldErrors;
+    out[key] ??= i.message;
+  }
+  return out;
+};
+
+function FieldError({ id, message }: { id: string; message?: string }) {
+  if (!message) return null;
+  return (
+    <p id={id} className="mt-1 text-xs text-danger">
+      {message}
+    </p>
+  );
+}
 
 const emptyCreateForm: CreateStaffUserValues = {
   name: "",
@@ -80,6 +102,7 @@ export function StaffUserForm({ id }: { id?: string }) {
     CreateStaffUserValues | UpdateStaffUserValues
   >(isEdit ? emptyEditForm : emptyCreateForm);
   const [formError, setFormError] = useState<string | null>(null);
+  const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
 
   useEffect(() => {
     if (staffUser) {
@@ -100,6 +123,7 @@ export function StaffUserForm({ id }: { id?: string }) {
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     setFormError(null);
+    setFieldErrors({});
 
     if (isEdit && id) {
       const parsed = updateStaffUserSchema({
@@ -107,7 +131,7 @@ export function StaffUserForm({ id }: { id?: string }) {
         emailInvalid: tp("validation.emailInvalid"),
       }).safeParse(form);
       if (!parsed.success) {
-        setFormError(parsed.error.issues[0]?.message ?? t("saveFailed"));
+        setFieldErrors(fieldErrorsOf(parsed.error.issues));
         return;
       }
 
@@ -138,7 +162,7 @@ export function StaffUserForm({ id }: { id?: string }) {
       passwordMin: tp("validation.passwordMin"),
     }).safeParse(form);
     if (!parsed.success) {
-      setFormError(parsed.error.issues[0]?.message ?? t("saveFailed"));
+      setFieldErrors(fieldErrorsOf(parsed.error.issues));
       return;
     }
 
@@ -175,7 +199,11 @@ export function StaffUserForm({ id }: { id?: string }) {
 
   if (isEdit && isLoading) {
     return (
-      <p className="p-8 text-center text-sm text-fg-muted">{t("loading")}</p>
+      <div className="space-y-4 p-8" aria-busy="true">
+        <span className="sr-only">{t("loading")}</span>
+        <Skeleton className="h-8 w-64" />
+        <Skeleton className="h-56 w-full max-w-3xl" />
+      </div>
     );
   }
 
@@ -214,10 +242,15 @@ export function StaffUserForm({ id }: { id?: string }) {
                 autoComplete="name"
                 className={adminInputClassName}
                 value={form.name}
+                aria-invalid={!!fieldErrors.name}
+                aria-describedby={
+                  fieldErrors.name ? "staff-name-error" : undefined
+                }
                 onChange={(e) =>
                   setForm((f) => ({ ...f, name: e.target.value }))
                 }
               />
+              <FieldError id="staff-name-error" message={fieldErrors.name} />
             </AdminField>
             <AdminField label={t("email")} htmlFor="staff-email" required>
               <input
@@ -227,10 +260,15 @@ export function StaffUserForm({ id }: { id?: string }) {
                 autoComplete="email"
                 className={adminInputClassName}
                 value={form.email}
+                aria-invalid={!!fieldErrors.email}
+                aria-describedby={
+                  fieldErrors.email ? "staff-email-error" : undefined
+                }
                 onChange={(e) =>
                   setForm((f) => ({ ...f, email: e.target.value }))
                 }
               />
+              <FieldError id="staff-email-error" message={fieldErrors.email} />
             </AdminField>
             <AdminField label={tp("role")} htmlFor="staff-role" required>
               <AdminSelect
@@ -246,6 +284,7 @@ export function StaffUserForm({ id }: { id?: string }) {
                 disabled={!isSuperadmin || isOwnAccount}
               >
                 <option value="admin">{tp("roles.admin")}</option>
+                <option value="finance">{tp("roles.finance")}</option>
                 {isSuperadmin ? (
                   <option value="superadmin">{tp("roles.superadmin")}</option>
                 ) : null}
@@ -254,8 +293,16 @@ export function StaffUserForm({ id }: { id?: string }) {
                 <p className="mt-1 text-xs text-fg-muted">
                   {tp("ownRoleHint")}
                 </p>
-              ) : !isSuperadmin ? (
-                <p className="mt-1 text-xs text-fg-muted">{tp("roleHint")}</p>
+              ) : form.role === "superadmin" &&
+                staffUser?.role !== "superadmin" ? (
+                <p className="mt-1.5 flex gap-1.5 rounded-md bg-warning-soft px-3 py-2 text-xs text-fg-2">
+                  <Icon
+                    name="warning"
+                    size={16}
+                    className="shrink-0 text-warning"
+                  />
+                  {tp("superadminWarning")}
+                </p>
               ) : null}
             </AdminField>
           </div>
@@ -279,6 +326,10 @@ export function StaffUserForm({ id }: { id?: string }) {
                 onChange={(password) => setForm((f) => ({ ...f, password }))}
                 showLabel={tp("showPassword")}
                 hideLabel={tp("hidePassword")}
+              />
+              <FieldError
+                id="staff-password-error"
+                message={fieldErrors.password}
               />
               <button
                 type="button"
@@ -399,7 +450,12 @@ function StaffAccountActions({ user }: { user: StaffUser }) {
                 type="button"
                 disabled={mutations.setActive.isPending}
                 onClick={() => void toggleActive()}
-                className="inline-flex h-10 items-center rounded-md bg-ink px-4 font-medium text-white disabled:opacity-50"
+                className={cn(
+                  "inline-flex h-10 items-center rounded-md px-4 font-medium text-white disabled:opacity-50",
+                  user.isActive
+                    ? "bg-danger hover:bg-danger/90"
+                    : "bg-brand hover:bg-brand-hover",
+                )}
               >
                 {user.isActive ? tp("deactivate") : tp("activate")}
               </button>

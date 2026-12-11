@@ -17,6 +17,7 @@ import {
   AdminToolbar,
   usePropertyToolbarFilter,
 } from "@/features/admin/components/admin-toolbar";
+import { RecapSection } from "@/features/admin/components/recap-section";
 import { adminPageIcons } from "@/features/admin/constants/nav-items";
 import { AdminDeleteDialog } from "@/features/admin/crud/admin-delete-dialog";
 import { getLedgerEntrySortValue } from "@/features/admin/crud/admin-table-sort";
@@ -28,6 +29,7 @@ import {
   useLeases,
   useLedgerEntries,
   useLedgerEntryMutations,
+  useRecaps,
 } from "@/features/admin/hooks/use-admin-queries";
 import {
   EmptyPanel,
@@ -53,6 +55,10 @@ import { cn } from "@/lib/utils";
 
 const BASE = "/admin/bookkeeping";
 
+/** Same widths in the column header and every row, so amounts line up. */
+const amountCol = "w-[4.75rem] shrink-0 text-right tabular-nums sm:w-32";
+const actionCol = "flex w-10 shrink-0 justify-end sm:w-[5.5rem]";
+
 type TypeFilter = "" | LedgerEntryType;
 
 function isDateInRange(
@@ -77,6 +83,10 @@ export function BookkeepingList() {
   const [search, setSearch] = useState("");
   const tb = useTranslations("admin.pages.ledger");
   const locale = useLocale();
+  // With no dates picked, show only the open period (after the last recap).
+  const { data: recapData } = useRecaps("bank");
+  const pickedDates = Boolean(startDate || endDate);
+  const fromDate = pickedDates ? startDate : (recapData?.nextStartDate ?? "");
 
   const dateRangeError = useMemo(() => {
     if (startDate && endDate && startDate > endDate) {
@@ -89,10 +99,10 @@ export function BookkeepingList() {
     () => ({
       ...(propertyFilter ? { propertyId: propertyFilter } : {}),
       ...(typeFilter ? { type: typeFilter } : {}),
-      ...(!dateRangeError && startDate ? { startDate } : {}),
+      ...(!dateRangeError && fromDate ? { startDate: fromDate } : {}),
       ...(!dateRangeError && endDate ? { endDate } : {}),
     }),
-    [propertyFilter, typeFilter, startDate, endDate, dateRangeError],
+    [propertyFilter, typeFilter, fromDate, endDate, dateRangeError],
   );
 
   const {
@@ -133,13 +143,13 @@ export function BookkeepingList() {
       (l) => l.status === "paid" && !postedRentLeaseIds.has(l.id),
     );
     const inRange =
-      startDate || endDate
+      fromDate || endDate
         ? paidLeases.filter((lease) =>
-            isDateInRange(lease.startDate, startDate, endDate),
+            isDateInRange(lease.startDate, fromDate, endDate),
           )
         : paidLeases;
     return sumPaidLeaseIncome(inRange);
-  }, [leases, startDate, endDate, postedRentLeaseIds]);
+  }, [leases, fromDate, endDate, postedRentLeaseIds]);
   const summary = useMemo(
     () => ({
       income: ledgerSummary.income + leaseIncome,
@@ -166,8 +176,8 @@ export function BookkeepingList() {
         ),
       )
       .filter((row): row is LedgerEntry => row != null)
-      .filter((row) => isDateInRange(row.date, startDate, endDate));
-  }, [leases, typeFilter, tp, lookups, startDate, endDate, postedRentLeaseIds]);
+      .filter((row) => isDateInRange(row.date, fromDate, endDate));
+  }, [leases, typeFilter, tp, lookups, fromDate, endDate, postedRentLeaseIds]);
 
   const allEntries = useMemo(
     () => [...leaseIncomeEntries, ...activeEntries],
@@ -240,8 +250,8 @@ export function BookkeepingList() {
   }, [pageData]);
 
   const periodLabel =
-    startDate || endDate
-      ? `${startDate ? formatDate(startDate, locale) : "…"} – ${endDate ? formatDate(endDate, locale) : "…"}`
+    fromDate || endDate
+      ? `${fromDate ? formatDate(fromDate, locale) : "…"} – ${endDate ? formatDate(endDate, locale) : "…"}`
       : tb("allTime");
   const tt = useTranslations("admin.toolbar");
   const propertyToolbar = usePropertyToolbarFilter(
@@ -419,6 +429,14 @@ export function BookkeepingList() {
               {tb("entriesCount", { count: total })}
             </span>
           </header>
+          {/* Accounting layout: money in on the left, money out on the right. */}
+          <div className="flex items-center gap-2 border-b border-line px-5 py-2 text-xs font-medium text-fg-muted sm:gap-3">
+            <span className="hidden w-10 sm:block" />
+            <span className="flex-1">{tb("colEntry")}</span>
+            <span className={cn(amountCol, "text-success")}>{tb("colIn")}</span>
+            <span className={cn(amountCol, "text-danger")}>{tb("colOut")}</span>
+            <span className={actionCol} />
+          </div>
           {days.map((g) => (
             <div key={g.day}>
               <div className="flex items-center justify-between bg-subtle px-5 py-2 text-sm">
@@ -445,13 +463,16 @@ export function BookkeepingList() {
                   // Rent rows (computed, or posted from a paid bill) are changed on the lease.
                   const fromLease =
                     isLeaseIncomeEntry(entry.id) || Boolean(entry.invoiceId);
+                  const fromDeposit = Boolean(entry.pettyCashDepositId);
                   const receipts = entry.attachments?.length ?? 0;
                   return (
                     <li
                       key={entry.id}
-                      className="flex items-center gap-3 px-5 py-3"
+                      className="flex items-center gap-2 px-5 py-3 sm:gap-3"
                     >
-                      <TypeIcon type={entry.type} />
+                      <span className="hidden sm:block">
+                        <TypeIcon type={entry.type} />
+                      </span>
                       <div className="min-w-0 flex-1">
                         <p className="truncate text-[15px] font-medium text-fg">
                           {entry.description}
@@ -472,52 +493,61 @@ export function BookkeepingList() {
                               {tp("fromLease")}
                             </span>
                           ) : null}
+                          {fromDeposit ? (
+                            <span className="rounded-full bg-brand-soft px-2 py-0.5 text-xs font-medium text-brand">
+                              {tp("fromDeposit")}
+                            </span>
+                          ) : null}
                         </p>
                       </div>
-                      <p
-                        className={cn(
-                          "shrink-0 text-right text-[15px] font-medium tabular-nums",
-                          entry.type === "income"
-                            ? "text-success"
-                            : "text-danger",
+                      {(["income", "expense"] as const).map((col) => (
+                        <p
+                          key={col}
+                          className={cn(
+                            amountCol,
+                            "text-sm font-medium sm:text-[15px]",
+                            col === "income" ? "text-success" : "text-danger",
+                          )}
+                        >
+                          {entry.type === col ? (
+                            <>
+                              <span className="sm:hidden">
+                                {rupiah(entry.amount)}
+                              </span>
+                              <span className="hidden sm:inline">
+                                Rp {formatIdrTable(entry.amount)}
+                              </span>
+                            </>
+                          ) : null}
+                        </p>
+                      ))}
+                      <span className={actionCol}>
+                        {fromLease || fromDeposit ? null : (
+                          <>
+                            <span className="hidden gap-1.5 sm:flex">
+                              <IconAction
+                                icon="edit"
+                                label={t("editTitle")}
+                                href={`${BASE}/${entry.id}/edit`}
+                              />
+                              <IconAction
+                                icon="delete"
+                                tone="danger"
+                                label={t("deleteConfirm")}
+                                onClick={() => deleteDialog.openDelete(entry)}
+                                disabled={pending}
+                              />
+                            </span>
+                            <span className="sm:hidden">
+                              <IconAction
+                                icon="chevron_right"
+                                label={t("editTitle")}
+                                href={`${BASE}/${entry.id}/edit`}
+                              />
+                            </span>
+                          </>
                         )}
-                      >
-                        {entry.type === "income" ? "+" : "−"}
-                        <span className="sm:hidden">
-                          {rupiah(entry.amount)}
-                        </span>
-                        <span className="hidden sm:inline">
-                          {" "}
-                          Rp {formatIdrTable(entry.amount)}
-                        </span>
-                      </p>
-                      {fromLease ? (
-                        <span className="hidden w-[5.5rem] sm:block" />
-                      ) : (
-                        <div className="hidden shrink-0 gap-1.5 sm:flex">
-                          <IconAction
-                            icon="edit"
-                            label={t("editTitle")}
-                            href={`${BASE}/${entry.id}/edit`}
-                          />
-                          <IconAction
-                            icon="delete"
-                            tone="danger"
-                            label={t("deleteConfirm")}
-                            onClick={() => deleteDialog.openDelete(entry)}
-                            disabled={pending}
-                          />
-                        </div>
-                      )}
-                      {!fromLease ? (
-                        <span className="sm:hidden">
-                          <IconAction
-                            icon="chevron_right"
-                            label={t("editTitle")}
-                            href={`${BASE}/${entry.id}/edit`}
-                          />
-                        </span>
-                      ) : null}
+                      </span>
                     </li>
                   );
                 })}
@@ -537,6 +567,16 @@ export function BookkeepingList() {
           ) : null}
         </section>
       )}
+
+      <RecapSection
+        book="bank"
+        onView={(from, to) => {
+          setStartDate(from);
+          setEndDate(to);
+          setPage(1);
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }}
+      />
 
       <AdminDeleteDialog
         open={deleteDialog.open}

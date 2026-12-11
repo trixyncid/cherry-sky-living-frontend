@@ -174,15 +174,19 @@ export async function confirmLeaseInvoices(
   return res.data;
 }
 
-/** Reject a payment (→ unpaid) or mark a receipt as received (→ in review). */
+/**
+ * Reject a payment (→ unpaid), put it on hold with a reason (→ pending) or
+ * mark a receipt as received (→ in review).
+ */
 export async function setLeaseInvoicePending(
   id: string,
   invoiceId: string,
-  status: "unpaid" | "waiting_for_review",
+  status: "unpaid" | "pending" | "waiting_for_review",
+  reason?: string,
 ): Promise<Lease> {
   const res = await apiFetch<ApiDataResponse<Lease>>(
     `/admin/leases/${id}/invoices/${invoiceId}/pending`,
-    { method: "POST", body: { status } },
+    { method: "POST", body: { status, reason } },
   );
   return res.data;
 }

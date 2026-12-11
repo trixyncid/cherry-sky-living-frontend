@@ -1,3 +1,4 @@
+import { AdminAccessGate } from "@/features/admin/components/admin-access-gate";
 import { AdminMobileNav } from "@/features/admin/components/admin-mobile-nav";
 import { AdminShellProvider } from "@/features/admin/components/admin-shell-context";
 import { AdminSidebar } from "@/features/admin/components/admin-sidebar";
@@ -23,7 +24,7 @@ export function AdminShell({ children, user }: AdminShellProps) {
             <AdminTopNav />
             <main className="min-h-0 flex-1 overflow-y-auto overscroll-contain">
               <div className="mx-auto w-full max-w-[1400px] px-4 pb-32 pt-6 sm:px-6 lg:px-8 lg:pb-12 lg:pt-8">
-                {children}
+                <AdminAccessGate>{children}</AdminAccessGate>
               </div>
             </main>
           </div>

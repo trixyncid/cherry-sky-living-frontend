@@ -1,3 +1,5 @@
+import type { AccessArea, Permissions } from "@/lib/api/admin/roles";
+
 export type AdminNavPageKey =
   | "overview"
   | "properties"
@@ -158,35 +160,95 @@ export const adminNavItems: AdminNavItem[] = adminNavGroups.flatMap(
   (g) => g.items,
 );
 
+/** Access-matrix area behind each page; null = superadmin only. */
+export const navArea: Record<AdminNavPageKey, AccessArea | null> = {
+  overview: "overview",
+  properties: "inventory",
+  unitTypes: "inventory",
+  units: "inventory",
+  pricing: "inventory",
+  leases: "leases",
+  leaseRenewals: "leases",
+  users: "users",
+  bookkeeping: "bookkeeping",
+  pettyCash: "pettyCash",
+  staff: null,
+  activity: null,
+};
+
 /** Quick-create shortcuts (top bar "Create" menu and the phone "+" sheet). */
 export const adminCreateActions = [
-  { href: "/admin/leases/new", icon: "post_add", key: "newLease" },
+  {
+    href: "/admin/leases/new",
+    icon: "post_add",
+    key: "newLease",
+    area: "leases",
+  },
   {
     href: "/admin/bookkeeping/new?type=income",
     icon: "south_west",
     key: "recordIncome",
+    area: "bookkeeping",
   },
   {
     href: "/admin/bookkeeping/new?type=expense",
     icon: "north_east",
     key: "recordExpense",
+    area: "bookkeeping",
   },
   {
     href: "/admin/petty-cash/new?type=expense",
     icon: adminPageIcons.pettyCash,
     key: "cashExpense",
+    area: "pettyCash",
   },
-  { href: "/admin/users/new", icon: "person_add", key: "addTenant" },
-] as const;
+  {
+    href: "/admin/users/new",
+    icon: "person_add",
+    key: "addTenant",
+    area: "users",
+  },
+] as const satisfies readonly {
+  href: string;
+  icon: string;
+  key: string;
+  area: AccessArea;
+}[];
 
-/** Nav groups visible to a role (staff management is superadmin-only). */
-export function adminNavGroupsForRole(isSuperadmin: boolean): AdminNavGroup[] {
-  if (isSuperadmin) return adminNavGroups;
+/**
+ * What a signed-in staff member may open. `permissions` is null for the
+ * superadmin (everything) and while a staff member's access is loading
+ * (nothing gated yet: the server still refuses what isn't allowed).
+ */
+export type NavAccess = {
+  isSuperadmin: boolean;
+  permissions: Permissions | null;
+};
+
+export function canOpen(key: AdminNavPageKey, access: NavAccess): boolean {
+  const area = navArea[key];
+  if (area === null) return access.isSuperadmin;
+  return (
+    access.isSuperadmin ||
+    !access.permissions ||
+    access.permissions[area] === "view" ||
+    access.permissions[area] === "edit"
+  );
+}
+
+/** Nav groups visible to this staff member. */
+export function adminNavGroupsForRole(access: NavAccess): AdminNavGroup[] {
   return adminNavGroups
     .map((g) => ({
       ...g,
-      // Superadmin-only pages.
-      items: g.items.filter((i) => i.key !== "staff" && i.key !== "activity"),
+      items: g.items.filter((i) => canOpen(i.key, access)),
     }))
     .filter((g) => g.items.length > 0);
+}
+
+/** Create shortcuts the staff member can actually save. */
+export function createActionsFor(access: NavAccess) {
+  return adminCreateActions.filter(
+    (a) => access.isSuperadmin || access.permissions?.[a.area] === "edit",
+  );
 }

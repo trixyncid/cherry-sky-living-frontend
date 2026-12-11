@@ -392,9 +392,11 @@
       "tenantPoint2": "Send your payment receipt from your phone",
       "tenantPoint3": "Renew your lease without the paperwork",
       "adminForgot": "Forgot your password? Ask the owner or a super admin to reset it.",
-      "tenantForgot": "Forgot your password or can't sign in?",
+      "tenantForgot": "Still can't sign in?",
       "tenantForgotAction": "Message us on WhatsApp",
-      "rights": "© {year} Cherry Sky Living"
+      "rights": "© {year} Cherry Sky Living",
+      "tenantSetPassword": "First time signing in or forgot your password?",
+      "tenantSetPasswordAction": "Set your password"
     },
     "phoneList": {
       "title": "Phone numbers",
@@ -1140,6 +1142,7 @@
           "statusAll": "All",
           "statusPaid": "On track",
           "statusUnpaid": "Unpaid",
+          "statusPending": "Pending",
           "statusReview": "Awaiting review",
           "colLease": "Lease",
           "colUnit": "Unit",
@@ -1154,8 +1157,12 @@
           "deadlinePassed": "Confirmation deadline passed ({date})",
           "spentMonth": "Spent this month",
           "recentLeases": "Recent leases",
-          "viewAll": "View all"
-        }
+          "viewAll": "View all",
+          "flowPeriod": "Pick a period",
+          "periodIncome": "Income in this period",
+          "periodExpense": "Spent in this period"
+        },
+        "preparing": "Getting your dashboard ready…"
       },
       "properties": {
         "title": "Buildings",
@@ -1510,22 +1517,21 @@
         "description": "Manage admin portal accounts for your team.",
         "createTitle": "Add staff",
         "editTitle": "Edit staff",
-        "formDescription": "Create or update an admin portal account.",
+        "formDescription": "Create an admin portal account for someone who helps run the kost.",
         "editDescription": "Update this staff member’s name, email, or role.",
         "identityTitle": "Staff details",
-        "identityHint": "Account information for the admin portal.",
+        "identityHint": "Name and email used to sign in to the admin portal.",
         "credentialsTitle": "Sign-in password",
         "saveDetails": "Save details",
         "searchPlaceholder": "Search by name or email…",
         "empty": "No staff accounts found.",
-        "joined": "Joined",
         "role": "Role",
-        "you": "you",
+        "you": "You",
         "roles": {
           "admin": "Admin",
-          "superadmin": "Owner"
+          "superadmin": "Owner",
+          "finance": "Finance"
         },
-        "roleHint": "Only superadmin accounts can assign the superadmin role.",
         "password": "Password",
         "passwordHint": "Minimum 8 characters. The staff member will use this to sign in.",
         "showPassword": "Show password",
@@ -1536,43 +1542,44 @@
           "passwordMin": "Password must be at least 8 characters"
         },
         "emailExists": "This email is already registered.",
-        "forbiddenAction": "You do not have permission to perform this action.",
-        "status": "Status",
+        "forbiddenAction": "You don’t have permission to do this.",
         "statusActive": "Active",
         "statusInactive": "Inactive",
         "activate": "Activate",
-        "deactivate": "Deactivate (can’t sign in)",
+        "deactivate": "Deactivate",
         "activateTitle": "Activate staff account?",
         "deactivateTitle": "Deactivate staff account?",
-        "activateDescription": "\"{name}\" will be able to sign in to the admin portal again.",
-        "deactivateDescription": "\"{name}\" will be signed out and cannot sign in until reactivated.",
+        "activateDescription": "“{name}” will be able to sign in to the admin portal again.",
+        "deactivateDescription": "“{name}” will be signed out and can’t sign in until reactivated.",
         "activateSuccess": "Staff account activated.",
         "deactivateSuccess": "Staff account deactivated.",
-        "deactivateBlocked": "Cannot deactivate the last superadmin account.",
-        "deleteBlocked": "This staff account has created or updated records and cannot be deleted. Deactivate the account instead.",
-        "deleteLastSuperadminBlocked": "Cannot delete the last superadmin account.",
-        "deleteSelfBlocked": "You cannot delete your own account.",
-        "resetPassword": "New password",
+        "deactivateBlocked": "Can’t deactivate the last owner.",
+        "deleteBlocked": "This staff account has created or updated records, so it can’t be deleted. Deactivate it instead.",
+        "deleteLastSuperadminBlocked": "Can’t delete the last owner.",
+        "deleteSelfBlocked": "You can’t delete your own account.",
+        "resetPassword": "Reset password",
         "resetTitle": "Reset staff password?",
-        "resetDescription": "This will generate a new temporary password for \"{name}\" and sign them out of all active sessions.",
+        "resetDescription": "A new temporary password will be created for “{name}”, and all their sessions will be signed out.",
         "resetConfirm": "Reset password",
         "resetting": "Resetting…",
-        "resetSuccess": "Password reset successfully.",
-        "resetFailed": "Failed to reset password.",
+        "resetSuccess": "Password reset.",
+        "resetFailed": "Couldn’t reset password.",
         "resetResultTitle": "Temporary password",
         "resetResultDescription": "Copy this password and share it with the staff member securely.",
         "temporaryPassword": "Temporary password",
         "copyPassword": "Copy password",
         "copied": "Copied!",
         "done": "Done",
-        "lastSuperadminRole": "There must be at least one owner (superadmin). Make someone else an owner first.",
+        "lastSuperadminRole": "There must be at least one owner. Make someone else an owner first.",
         "deleteAccount": "Delete account",
         "ownRoleHint": "You can’t change your own role.",
         "generatePassword": "Generate a password",
         "accountTitle": "Account",
-        "deactivateAsk": "They won’t be able to sign in. Sure?",
+        "deactivateAsk": "They won’t be able to sign in until reactivated. Continue?",
         "activateAsk": "Let them sign in again?",
-        "deleteHint": "Delete accounts of staff who no longer work here. For a break, just deactivate."
+        "deleteHint": "Delete accounts of staff who no longer work here. For a break, just deactivate.",
+        "manage": "Manage account",
+        "superadminWarning": "Owners can open every page, including adding, editing and deleting staff accounts. Only give this to someone you fully trust."
       },
       "leases": {
         "title": "Lease Agreements",
@@ -1798,6 +1805,7 @@
           "nothingDue": "Nothing due",
           "state": {
             "overdue": "Overdue",
+            "pending": "Pending",
             "review": "Receipt to check",
             "due": "Due today",
             "current": "Up to date",
@@ -1815,6 +1823,9 @@
           "actions": "Actions for bill {n}",
           "markReview": "Receipt received, check later",
           "markUnpaid": "Mark as unpaid",
+          "markPending": "Mark as pending",
+          "editPendingReason": "Edit pending reason",
+          "pendingReason": "Pending because:",
           "waiveFee": "Waive late fee",
           "unwaiveFee": "Charge late fee again",
           "switchTitle": "Change to {cycle}?",
@@ -1850,6 +1861,14 @@
             "body": "The tenant won’t have to pay this bill’s late fee. The fee amount and days late stay on the tenant’s payment record.",
             "reason": "Reason (optional)",
             "confirm": "Waive late fee"
+          },
+          "pendingDialog": {
+            "title": "Mark bill {n} as pending",
+            "body": "This bill is still owed, but it's on hold: it won't show as overdue and the late fee stops growing while it's pending. Add the reason so the rest of the team knows why.",
+            "bodyPaid": "This bill is already paid. Marking it pending removes its income from the books until it's confirmed again.",
+            "reason": "Reason",
+            "reasonPlaceholder": "e.g. Tenant asked to pay on the 20th",
+            "confirm": "Save"
           },
           "recordPayment": "Record payment",
           "cycleCurrent": "Payment plan: {cycle}.",
@@ -2011,7 +2030,7 @@
         "detailsHint": "Type, amount, and when it happened.",
         "photosTitle": "Receipts",
         "photosHint": "Receipts upload as soon as you add them.",
-        "photosHintCreate": "Add or snap the receipt now — it uploads when you save the entry.",
+        "photosHintCreate": "Required — add or snap the proof before saving. The owner can check it later.",
         "createdStayToUpload": "Entry saved.",
         "saveDetails": "Save details",
         "saveAndAddPhotos": "Save entry",
@@ -2049,7 +2068,10 @@
         "savedEntry": "Entry saved.",
         "deleteHint": "Delete this entry if it was recorded by mistake.",
         "notes": "Notes",
-        "notesPlaceholder": "e.g. October electricity bill"
+        "notesPlaceholder": "e.g. October electricity bill",
+        "proofRequired": "Required: upload a photo of the proof before saving.",
+        "fromDeposit": "Petty cash deposit",
+        "lockedDeposit": "This entry was created automatically from a petty cash deposit, so it can’t be changed here. Void the deposit in Petty cash instead."
       },
       "inventory": {
         "portfolio": "Portfolio",
@@ -2148,9 +2170,10 @@
         "rolesGuide": "Who can do what",
         "roleCan": {
           "superadmin": "Everything, including adding, editing and removing staff accounts.",
-          "admin": "Day-to-day work: properties, rooms, leases, renewals, tenants and bookkeeping."
+          "admin": "Whatever access the owner sets. Default: all daily work — properties, rooms, leases, tenants and bookkeeping.",
+          "finance": "Whatever access the owner sets. Default: dashboard, bank account and petty cash."
         },
-        "superadminOnly": "Only a superadmin can change staff accounts.",
+        "superadminOnly": "Only the owner can change staff accounts.",
         "colDue": "Due now",
         "colUpcoming": "Not due yet",
         "endsOn": "Ends {date}",
@@ -2165,7 +2188,10 @@
         "whereFrom": "Where money comes from",
         "whereTo": "Where money goes",
         "journal": "Journal",
-        "entriesCount": "{count, plural, one {# entry} other {# entries}}"
+        "entriesCount": "{count, plural, one {# entry} other {# entries}}",
+        "colEntry": "Entry",
+        "colIn": "In",
+        "colOut": "Out"
       },
       "pettyCash": {
         "title": "Petty cash",
@@ -2197,7 +2223,7 @@
           "top_up": "Cash taken from the bank into the drawer. Also record it as money out in Bank account.",
           "expense": "Cash spent — add a photo of the receipt.",
           "cash_in": "Cash received, e.g. a tenant paying in cash.",
-          "return_to_bank": "Cash from the drawer deposited to the bank. Also record it as money in under Bank account."
+          "return_to_bank": "Cash from the drawer taken to the bank. For cash from tenants, tick the entries in the Petty cash list so they reach the bank account automatically. A deposit made here must also be recorded on the bank account."
         },
         "columns": {
           "date": "Date",
@@ -2252,7 +2278,7 @@
           "propertyRequired": "Choose which property's cash box.",
           "receiptsTitle": "Receipts",
           "receiptsHint": "Receipts upload as soon as you add them.",
-          "receiptsHintCreate": "Add or snap the receipt now — it uploads when you save.",
+          "receiptsHintCreate": "Required — add or snap the proof before saving. The owner can check it later.",
           "save": "Save entry",
           "saveChanges": "Save changes",
           "created": "Cash entry saved.",
@@ -2260,18 +2286,38 @@
           "balanceAfter": "After this entry: {amount}",
           "lockedBill": "This entry comes from a bill paid in cash. Change it from the lease's payment schedule.",
           "lockedCount": "A cash count can't be edited. Void it and count again.",
-          "voidedNotice": "This entry was voided and no longer counts."
+          "voidedNotice": "This entry was voided and no longer counts.",
+          "proofRequired": "Required: upload a photo of the proof before saving."
         },
         "emptyBalance": "Empty",
         "countNow": "Count the cash now",
         "balanceAfter": "Left: {amount}",
         "periodAll": "All dates",
         "searchPlaceholder": "Search description…",
-        "countShort": "Count"
+        "countShort": "Count",
+        "deposit": {
+          "select": "Select to deposit to the bank",
+          "selected": "{count} selected · {amount}",
+          "clear": "Clear",
+          "action": "Deposit to bank",
+          "otherProperty": "A deposit can only be from one property",
+          "deposited": "Deposited",
+          "carried": "{count, plural, one {# entry deposited} other {# entries deposited}}",
+          "dialogTitle": "Deposit to bank",
+          "dialogDescription": "The selected cash leaves the drawer and is recorded as money in on the bank account automatically.",
+          "total": "Total to deposit",
+          "entries": "{count, plural, one {# entry} other {# entries}}",
+          "date": "Deposit date",
+          "note": "Note (optional)",
+          "slip": "Deposit slip photo",
+          "slipHint": "Required — a photo of the bank's deposit slip.",
+          "confirm": "Deposit {amount}",
+          "done": "Deposit recorded and added to the bank account"
+        }
       },
       "activity": {
         "title": "Change history",
-        "description": "Every change made in the admin portal: who did it, what, and when. Only superadmins can see this.",
+        "description": "Every change made in the admin portal: who did it, what, and when. Only the owner can see this.",
         "empty": "No activity recorded yet.",
         "loadMore": "Load more",
         "loading": "Loading…",
@@ -2321,10 +2367,54 @@
         },
         "roles": {
           "superadmin": "Owner",
-          "admin": "Staff"
+          "admin": "Staff",
+          "finance": "Finance"
         },
         "today": "Today",
         "yesterday": "Yesterday"
+      },
+      "recap": {
+        "title": "Recaps",
+        "hint": "Close a bookkeeping period to summarise it and keep it separate. The journal above then only shows the open period.",
+        "openSince": "Open period since {date}. Earlier periods are kept below.",
+        "empty": "No recaps yet.",
+        "create": "New recap",
+        "createTitle": "New recap",
+        "createDescription": "Pick a date range. Every entry in it is summarised and kept apart from the journal.",
+        "from": "From",
+        "fromFixed": "Automatic: the day after the last recap",
+        "to": "To",
+        "confirm": "Save recap",
+        "created": "Recap saved",
+        "entries": "{count, plural, one {# entry} other {# entries}}",
+        "opening": "Opening balance",
+        "closing": "Closing balance",
+        "income": "Money in",
+        "expense": "Money out",
+        "net": "Net result",
+        "breakdown": "Breakdown",
+        "noEntries": "No entries in this period.",
+        "view": "View entries",
+        "delete": "Delete recap",
+        "deleteConsequence": "Its entries are not deleted — the period shows in the journal again.",
+        "deleted": "Recap deleted",
+        "deleteFailed": "Couldn't delete the recap",
+        "createdBy": "Created by {name} · {date}",
+        "showingOpen": "Showing the open period since {date}",
+        "period": "Period",
+        "futureEnd": "The end date can't be after today.",
+        "download": "Download PDF",
+        "generating": "Preparing PDF…",
+        "downloadFailed": "Couldn't create the PDF",
+        "pdfTitleBank": "Bank Account Recap",
+        "pdfTitlePetty": "Petty Cash Recap",
+        "pdfGenerated": "Created {date} by {name}",
+        "pdfTransactions": "Transactions",
+        "pdfDate": "Date",
+        "pdfEntry": "Description",
+        "pdfIn": "In",
+        "pdfOut": "Out",
+        "pdfTotal": "Total"
       }
     },
     "mobile": {
@@ -2446,7 +2536,54 @@
       "copied": "Copied",
       "whatsapp": "Send via WhatsApp",
       "done": "Done",
-      "message": "Hi {name}, your Cherry Sky Living account is ready.\n\nSign in at: {url}\nPhone or email: {login}\nTemporary password: {password}\n\nPlease change your password after you sign in, and don't share this message."
+      "message": "Hi {name}, your Cherry Sky Living account is ready.\n\nSign in at: {url}\nPhone or email: {login}\nTemporary password: {password}\n\nPlease change your password after you sign in, and don’t share this message.",
+      "messageAdmin": "Hi {name}, your Cherry Sky Living admin account is ready.\n\nSign in at: {url}\nEmail: {login}\nTemporary password: {password}\n\nPlease change your password after you sign in, and don’t share this message."
+    },
+    "access": {
+      "title": "Access per role",
+      "hint": "Choose which pages each staff role can view or change. The owner always has full access.",
+      "area": "Area",
+      "loadFailed": "Couldn’t load access settings",
+      "saved": "Access saved",
+      "saveFailed": "Couldn’t save access",
+      "levels": {
+        "none": "No access",
+        "data": "Data only",
+        "view": "View only",
+        "edit": "Can edit"
+      },
+      "areas": {
+        "overview": "Dashboard",
+        "inventory": "Properties & rooms",
+        "leases": "Leases & renewals",
+        "users": "Tenants",
+        "bookkeeping": "Bank account",
+        "pettyCash": "Petty cash"
+      },
+      "areaHints": {
+        "overview": "Summary, cash flow and leads",
+        "inventory": "Kosts, room types, rooms and prices",
+        "leases": "Contracts, bills, payment approval, renewals",
+        "users": "Tenant accounts and details",
+        "bookkeeping": "Bank journal and recaps",
+        "pettyCash": "Cash, drawer counts and recaps"
+      },
+      "footnote": "Staff and Activity are owner-only. Changes reach signed-in staff within about a minute.",
+      "noAccessTitle": "You don’t have access to this page",
+      "noAccessHint": "Ask the owner to open it under Staff → Access per role. Pages you can open:",
+      "levelHints": {
+        "none": "Menu is hidden",
+        "data": "Page is hidden, but its data can show on other pages",
+        "view": "Can open, can’t change",
+        "edit": "Can open and change"
+      },
+      "resetDefaults": "Reset to default",
+      "isDefault": "Using default",
+      "changed": "unsaved",
+      "unsaved": "{count, plural, one {# unsaved change} other {# unsaved changes}}",
+      "discard": "Discard",
+      "save": "Save changes",
+      "saving": "Saving…"
     }
   },
   "tenant": {
@@ -2564,7 +2701,7 @@
           "titleReview": "Payment under review",
           "titlePaid": "This lease is paid",
           "hintDue": "Pay the total below for this lease period. Late fees apply after the due date.",
-          "hintOverdue": "This payment is {days} day(s) overdue. The total below includes the accrued late fee.",
+          "hintOverdue": "This payment is past its due date. The total below includes the late fee.",
           "hintReview": "Your payment is being checked by the office. The total still shows any late fee accrued until it is confirmed.",
           "hintPaid": "No further payment is required for this lease period.",
           "totalToPay": "Total to pay",
@@ -2588,6 +2725,7 @@
           "paidOn": "Paid {date}",
           "statusPaid": "Paid",
           "statusUnpaid": "Unpaid",
+          "statusPending": "Pending",
           "statusReview": "Being checked",
           "feeWaived": "late fee waived",
           "lateFee": "late fee {amount}",
@@ -2755,17 +2893,17 @@
         "paid": "Paid",
         "review": "In review",
         "due": "Due now",
-        "upcoming": "{count, plural, one {Due tomorrow} other {Due in # days}}"
+        "upcoming": "{count, plural, one {Due tomorrow} other {Due in # days}}",
+        "hold": "On hold"
       },
-      "rent": "Rent",
-      "lateFeeLabel": "Late fee",
       "moveIn": "Move in",
       "moveOut": "Move out",
       "help": {
         "title": "Need anything?",
         "body": "Questions about your room, bills or repairs? Message management on WhatsApp."
       },
-      "waProofNoDate": "Hello Cherry Sky Living, I'm {name}, tenant of room {unit} at {property}.\n\nI've paid {amount}. I'll send the transfer receipt right after this message.\n\nCould you please confirm it?"
+      "waProofNoDate": "Hello Cherry Sky Living, I'm {name}, tenant of room {unit} at {property}.\n\nI've paid {amount}. I'll send the transfer receipt right after this message.\n\nCould you please confirm it?",
+      "rentPlusFee": "Rent {rent} + late fee {fee}"
     },
     "mobile": {
       "home": "Home",
@@ -2803,6 +2941,56 @@
       "reminderBody": "The manager needs an ID photo for everyone in the room. It takes a minute.",
       "reminderRejectedTitle": "Your ID photo needs replacing",
       "reminderRejectedBody": "The manager asked for a new photo. Tap to see why."
+    },
+    "account": {
+      "activateTitle": "Set your password",
+      "activateSubtitle": "First time signing in, or forgot your password? Enter the phone number registered with the kost.",
+      "phoneLabel": "Phone number",
+      "next": "Continue",
+      "checking": "Checking…",
+      "changePhone": "Change number",
+      "needsEmailHint": "Your account has no email yet. Enter one you use — we'll send a link to confirm it and create your password. It's also how you'll reset your password later.",
+      "emailLabel": "Email",
+      "emailPlaceholder": "you@example.com",
+      "hasEmailHint": "We'll send a link to create a new password to {email}.",
+      "send": "Send link",
+      "sending": "Sending…",
+      "sentTitle": "Check your email",
+      "sentSubtitle": "The link to create your password is on its way.",
+      "sentBody": "We sent a link to {email}. Open it within 1 hour to create your password. Not in your inbox? Check spam.",
+      "resend": "Send again",
+      "resendIn": "Send again in {seconds}s",
+      "notFound": "This number isn't registered. Use the number you gave the kost manager, or chat with us on WhatsApp.",
+      "emailTaken": "This email is already used by another account. Use a different one.",
+      "tooSoon": "Please wait a moment before asking for another email.",
+      "invalid": "Check your number or email.",
+      "failed": "Couldn't send. Please try again.",
+      "backToLogin": "Back to sign in",
+      "setTitle": "Create your password",
+      "setSubtitle": "At least 8 characters. You'll be signed in right after.",
+      "passwordLabel": "New password",
+      "confirmLabel": "Repeat password",
+      "tooShort": "At least 8 characters.",
+      "mismatch": "Passwords don't match.",
+      "save": "Save & sign in",
+      "saving": "Saving…",
+      "expired": "This link has expired or was already used.",
+      "requestNew": "Get a new link",
+      "conflict": "This account already has an email, or the email is used by another account. Get a new link.",
+      "saved": "Password saved. Welcome!",
+      "savedSignIn": "Password saved. Please sign in."
+    },
+    "lateFee": {
+      "lateTitle": "{count, plural, one {# day late} other {# days late}}",
+      "lateBody": "The late fee grows by {perDay} every day until the bill is paid. Pay today to stop it growing.",
+      "lateBodyNoFee": "This bill is past its due date. Please pay it as soon as you can.",
+      "maths": "{count, plural, one {# day} other {# days}} × {perDay}",
+      "holdTitle": "Late fee paused",
+      "holdBody": "The manager has put this bill on hold, so no late fee builds up while it's on hold.",
+      "holdBodyFee": "The manager has put this bill on hold, so the late fee stops growing while it's on hold. The {amount} fee already charged still applies.",
+      "soonToday": "Due today",
+      "soonTitle": "{count, plural, one {Due tomorrow} other {Due in # days}}",
+      "soonBody": "Pay by {date}. After that, a late fee of {perDay} a day applies."
     }
   },
   "location": {

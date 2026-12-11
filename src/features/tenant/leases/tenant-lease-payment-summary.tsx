@@ -3,6 +3,7 @@
 import { useLocale, useTranslations } from "next-intl";
 import { Icon } from "@/components/shared/Icon";
 import { formatDate, formatIdrTable } from "@/features/admin/lib/format";
+import { LateFeeNotice } from "@/features/tenant/components/late-fee-notice";
 import { tenantPaymentView } from "@/features/tenant/lib/payment-view";
 import type { Lease, LeaseInvoice } from "@/lib/types/admin";
 import { cn } from "@/lib/utils";
@@ -27,7 +28,7 @@ export function TenantLeasePaymentSummary({ lease }: { lease: Lease }) {
   const lateFee = view.lateFee;
   const totalDue = rentDue + lateFee;
   const daysLate = view.daysLate;
-  const isOverdue = tone !== "paid" && daysLate > 0;
+  const isOverdue = tone !== "paid" && daysLate > 0 && !view.onHold;
   const monthlyRate = lease.unitPricing?.price ?? null;
   const showRateNote =
     monthlyRate != null && monthlyRate > 0 && monthlyRate !== rentDue;
@@ -158,6 +159,16 @@ export function TenantLeasePaymentSummary({ lease }: { lease: Lease }) {
             </p>
           )}
         </div>
+        {tone === "due" ? (
+          <LateFeeNotice
+            className="mt-3"
+            daysLate={daysLate}
+            lateFee={lateFee}
+            perDay={lease.lateFeePerDay ?? 0}
+            dueDate={view.dueDate}
+            onHold={view.onHold}
+          />
+        ) : null}
       </div>
 
       <div className="relative px-5 py-4 sm:px-6">
@@ -260,6 +271,7 @@ function BreakdownRow({
 const billStatusClass: Record<LeaseInvoice["status"], string> = {
   paid: "bg-success-soft text-success",
   unpaid: "bg-brand-soft text-danger",
+  pending: "bg-hover text-fg-2",
   waiting_for_review: "bg-brand-soft text-brand",
 };
 
@@ -270,6 +282,7 @@ function BillSchedule({ invoices }: { invoices: LeaseInvoice[] }) {
   const statusLabel = {
     paid: tp("statusPaid"),
     unpaid: tp("statusUnpaid"),
+    pending: tp("statusPending"),
     waiting_for_review: tp("statusReview"),
   } as const;
 

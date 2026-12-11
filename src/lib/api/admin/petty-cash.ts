@@ -49,12 +49,19 @@ export type PettyCashInput = {
   date: string;
 };
 
-export async function createPettyCashEntry(
-  input: PettyCashInput,
-): Promise<PettyCashEntry> {
-  const res = await apiFetch<ApiDataResponse<PettyCashEntry>>(
+/** The proof photo is required and saved together with the entry. */
+export async function createPettyCashEntry({
+  file,
+  ...input
+}: PettyCashInput & { file: File }): Promise<PettyCashEntry> {
+  const form = new FormData();
+  for (const [key, value] of Object.entries(input)) {
+    if (value != null) form.set(key, String(value));
+  }
+  form.set("file", file);
+  const res = await apiFetchFormData<ApiDataResponse<PettyCashEntry>>(
     "/admin/petty-cash",
-    { method: "POST", body: input },
+    form,
   );
   return res.data;
 }
@@ -78,9 +85,38 @@ export async function countPettyCash(input: {
   countedAmount: number;
   note?: string;
 }): Promise<PettyCashEntry> {
-  const res = await apiFetch<ApiDataResponse<PettyCashEntry>>(
+  const form = new FormData();
+  form.set("propertyId", input.propertyId);
+  form.set("countedAmount", String(input.countedAmount));
+  if (input.note) form.set("note", input.note);
+  const res = await apiFetchFormData<ApiDataResponse<PettyCashEntry>>(
     "/admin/petty-cash/count",
-    { method: "POST", body: input },
+    form,
+  );
+  return res.data;
+}
+
+/**
+ * Deposit ticked "cash in" rows of one property to the bank. The server books
+ * one deposit for the total and posts matching income to the bank journal.
+ */
+export async function depositPettyCash(input: {
+  propertyId: string;
+  entryIds: string[];
+  date?: string;
+  note?: string;
+  /** Required photo of the deposit slip. */
+  file: File;
+}): Promise<PettyCashEntry> {
+  const form = new FormData();
+  form.set("propertyId", input.propertyId);
+  for (const id of input.entryIds) form.append("entryIds", id);
+  if (input.date) form.set("date", input.date);
+  if (input.note) form.set("note", input.note);
+  form.set("file", input.file);
+  const res = await apiFetchFormData<ApiDataResponse<PettyCashEntry>>(
+    "/admin/petty-cash/deposit",
+    form,
   );
   return res.data;
 }

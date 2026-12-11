@@ -18,6 +18,9 @@ const LOGO_SRC = "/brand/cherry-sky-logo.png";
 type AdminLoginShellProps = {
   children: React.ReactNode;
   portal: LoginPortal;
+  /** Override the sign-in heading (tenant account pages). */
+  title?: string;
+  subtitle?: string;
 };
 
 /**
@@ -25,7 +28,12 @@ type AdminLoginShellProps = {
  * switch, form, help) beside a black photo panel with a burgundy glow.
  * Phones: a compact photo header above the form.
  */
-export function AdminLoginShell({ children, portal }: AdminLoginShellProps) {
+export function AdminLoginShell({
+  children,
+  portal,
+  title,
+  subtitle,
+}: AdminLoginShellProps) {
   const t = useTranslations("common.loginShell");
   const tLogin = useTranslations(
     portal === "admin" ? "admin.login" : "tenant.login",
@@ -92,10 +100,10 @@ export function AdminLoginShell({ children, portal }: AdminLoginShellProps) {
         <div className="flex flex-1 items-start pb-8 pt-7 lg:items-center lg:py-10">
           <div className="mx-auto w-full max-w-[25rem]">
             <h1 className="text-[clamp(1.85rem,3.4vw,2.5rem)] font-medium leading-[1.1] tracking-[-0.035em] text-ink">
-              {t("welcome")}
+              {title ?? t("welcome")}
             </h1>
             <p className="mt-2 text-[15px] leading-relaxed text-fg-muted">
-              {tLogin("subtitle")}
+              {subtitle ?? tLogin("subtitle")}
             </p>
 
             <div className="mt-8">{children}</div>
@@ -111,24 +119,44 @@ export function AdminLoginShell({ children, portal }: AdminLoginShellProps) {
                   {t("adminForgot")}
                 </p>
               ) : (
-                <p className="flex items-start gap-2.5 text-fg-2">
-                  <Icon
-                    name="help"
-                    size={18}
-                    className="mt-0.5 shrink-0 text-brand"
-                  />
-                  <span>
-                    {t("tenantForgot")}{" "}
-                    <a
-                      href={helpUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="font-semibold text-brand underline-offset-2 hover:underline"
-                    >
-                      {t("tenantForgotAction")}
-                    </a>
-                  </span>
-                </p>
+                <div className="space-y-2">
+                  {title ? null : (
+                    <p className="flex items-start gap-2.5 text-fg-2">
+                      <Icon
+                        name="key"
+                        size={18}
+                        className="mt-0.5 shrink-0 text-brand"
+                      />
+                      <span>
+                        {t("tenantSetPassword")}{" "}
+                        <Link
+                          href="/tenant/activate"
+                          className="font-semibold text-brand underline-offset-2 hover:underline"
+                        >
+                          {t("tenantSetPasswordAction")}
+                        </Link>
+                      </span>
+                    </p>
+                  )}
+                  <p className="flex items-start gap-2.5 text-fg-2">
+                    <Icon
+                      name="help"
+                      size={18}
+                      className="mt-0.5 shrink-0 text-brand"
+                    />
+                    <span>
+                      {t("tenantForgot")}{" "}
+                      <a
+                        href={helpUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="font-semibold text-brand underline-offset-2 hover:underline"
+                      >
+                        {t("tenantForgotAction")}
+                      </a>
+                    </span>
+                  </p>
+                </div>
               )}
             </div>
           </div>
